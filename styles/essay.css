@@ -44,9 +44,7 @@
 
 /* ── Hero ─────────────────────────────────────────────── */
 .es-hero {
-  background:
-    radial-gradient(120% 60% at 100% 0%, var(--accent-soft), transparent 60%),
-    var(--paper);
+  background: var(--paper); /* plain, like the blog posts (no orange wash) */
   padding: 28px 0 12px;
 }
 
