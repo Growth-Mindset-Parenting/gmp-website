@@ -414,7 +414,6 @@ export const SCREEN_RESET = {
     links: [
       { label: 'Privacy policy', href: '/privacy/' },
       { label: 'Terms & conditions', href: '/terms/' },
-      { label: 'All courses', href: '/courses/' },
     ],
   },
 };

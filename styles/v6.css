@@ -68,6 +68,38 @@
   transition: color 0.15s;
 }
 .v6-nav-links a:hover { color: var(--accent); }
+/* "Courses" dropdown in the top menu */
+.v6-nav-menu { position: relative; }
+.v6-nav-menu-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: none; border: none; padding: 0; cursor: pointer;
+  font: inherit; color: var(--ink);
+  transition: color 0.15s;
+}
+.v6-nav-menu-btn:hover, .v6-nav-menu.is-open .v6-nav-menu-btn { color: var(--accent); }
+.v6-nav-menu-btn svg { transition: transform 0.15s; }
+.v6-nav-menu.is-open .v6-nav-menu-btn svg { transform: rotate(180deg); }
+.v6-nav-menu-list {
+  display: none;
+  position: absolute; top: 100%; left: -16px; z-index: 50;
+  min-width: 200px;
+  padding: 14px 0 8px; /* top padding bridges the gap so hover stays open */
+  background: transparent;
+}
+.v6-nav-menu.is-open .v6-nav-menu-list { display: block; }
+.v6-nav-menu-list::before {
+  content: ''; position: absolute; inset: 8px 0 0 0; z-index: -1;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+.v6-nav-links .v6-nav-menu-list a {
+  display: block;
+  padding: 10px 16px;
+  white-space: nowrap;
+}
+.v6-nav-menu-list a[aria-current="page"] { color: var(--accent); font-weight: 700; }
 .v6-nav-cta {
   font-family: var(--sans);
   font-weight: 600;

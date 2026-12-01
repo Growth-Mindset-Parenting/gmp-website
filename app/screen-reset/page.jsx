@@ -23,7 +23,7 @@ const currentPrice = cache(() => screenResetPriceAt());
 
 export const metadata = SCREEN_RESET_METADATA;
 
-// Structured data for search engines, the same shape as on /courses/. Only
+// Structured data for search engines. Only
 // what a visitor can read on the page, and no price: the price changes by
 // date, and a search result must never be left quoting the old one.
 // Sean is the `author`: on schema.org, `instructor` belongs to a scheduled
