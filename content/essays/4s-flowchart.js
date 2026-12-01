@@ -16,6 +16,7 @@ const WAITLIST_HREF = '/autopilot/?utm_source=website&utm_medium=essay&utm_campa
 
 export const FOUR_S_FLOWCHART_ESSAY = {
   slug: '4s-flowchart',
+  readMinutes: 5,
   eyebrow: 'The 4S Flowchart',
   titleLead: 'The',
   titleItalic: '4S Flowchart.',

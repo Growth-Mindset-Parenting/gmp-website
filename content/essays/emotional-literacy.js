@@ -19,6 +19,7 @@ const WAITLIST_HREF = '/autopilot/?utm_source=website&utm_medium=essay&utm_campa
 
 export const EMOTIONAL_LITERACY_ESSAY = {
   slug: 'emotional-literacy',
+  readMinutes: 5,
   forKids: true,
   kind: 'for you, not your parents', // the PDF's own tagline
   // Kids read this page; the Autopilot banner is for parents, so it stays off.

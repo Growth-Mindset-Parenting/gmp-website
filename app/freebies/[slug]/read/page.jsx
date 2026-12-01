@@ -71,7 +71,9 @@ function inline(text) {
 
 // Read time, worked out the same way as the blog posts
 // (scripts/newsletter-parse.mjs): words ÷ 200, rounded, at least 2.
+// An essay can set readMinutes to match how its emails describe it.
 function readMinutes(e) {
+  if (e.readMinutes) return e.readMinutes;
   const strings = [];
   const add = (v) => {
     if (typeof v === 'string') strings.push(v);
