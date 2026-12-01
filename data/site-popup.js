@@ -29,8 +29,8 @@ import { PRICES } from './screen-reset-sales';
 // only, off its own two dates in data/launch-schedule.js:
 //
 //   before Sat Nov 21, 00:00 Central   whatever Autopilot says (currently off)
-//   Nov 21 → end of Mon Nov 30         screenResetSale  ($67 + countdown)
-//   Tue Dec 1, 00:00 Central onward    nothing
+//   Nov 21 onward (no end date yet)    screenResetSale  ($67, "Holiday pricing")
+//   once SCREEN_RESET_SALE_ENDS is set  nothing
 //
 // There are two switches. Both need a deploy to take effect.
 
@@ -57,9 +57,12 @@ const AUTOPILOT_SCHEDULE = AUTOPILOT_OVERRIDE
   ? [[0, AUTOPILOT_OVERRIDE === 'off' ? null : AUTOPILOT_OVERRIDE]]
   : AUTOPILOT_DATED_SCHEDULE;
 
+// The end-of-sale row is left out while the sale has no end date (null).
+// It must be left out, not kept as [null, null]: phaseFrom treats null as 0,
+// which would turn the popup off straight away.
 const SCREEN_RESET_SCHEDULE = [
   [SCREEN_RESET_SALE_STARTS, 'screenResetSale'],
-  [SCREEN_RESET_SALE_ENDS, null],
+  ...(SCREEN_RESET_SALE_ENDS != null ? [[SCREEN_RESET_SALE_ENDS, null]] : []),
 ];
 
 // Autopilot's part of the calendar stops where The Screen Reset's starts.
@@ -163,12 +166,13 @@ export const POPUPS = {
     dismiss: 'No thanks, the chore chart is working great',
   },
 
-  // The Screen Reset launch price (Nov 21 → end of Nov 30, Central). Same
+  // The Screen Reset $67 price (from Nov 21; no end date yet, extended
+  // 2026-12-01). Same
   // trigger and once-per-visit rules as the others.
   screenResetSale: {
-    seenKey: 'gmp_popup_screen_reset_sale_seen',
+    seenKey: 'gmp_popup_screen_reset_sale_seen_2',
     variant: 'ink',
-    eyebrow: 'Black Friday price · through Monday, Nov 30',
+    eyebrow: 'Holiday pricing',
     headline: 'The Screen',
     headlineAccent: 'Reset.',
     body: 'A weekend course, built to help parents stop fighting over screens and teach their kid to put them down on their own.',
@@ -177,8 +181,8 @@ export const POPUPS = {
     // above the button. Both come from PRICES in data/screen-reset-sales.js.
     priceAnchor: PRICES.full,
     price: PRICES.sale,
-    // Days/hours/min/sec boxes counting to the end of the $67 price. The
-    // popup turns off at that same moment.
+    // Days/hours/min/sec boxes counting to the end of the $67 price, once
+    // it has an end date (null = no countdown). The popup turns off then.
     countdownTo: SCREEN_RESET_SALE_ENDS,
     href: '/screen-reset/?utm_source=website&utm_medium=popup&utm_campaign=screen-reset-launch',
     dismiss: 'No thanks, we’ll keep negotiating',

@@ -62,15 +62,22 @@ export function phaseFrom(schedule, now = Date.now()) {
 // banner and popup for The Screen Reset turn on at this moment.
 export const SCREEN_RESET_SALE_STARTS = Date.parse('2026-11-21T06:00:00Z');
 
-// The $67 launch price ends: Mon Nov 30 2026, end of day Central (the first
-// moment of Tue Dec 1). From here the price is $99 with no end date, the
-// countdown timers vanish, the popup turns off, and the banner switches to
-// its plain "See the course" version.
-export const SCREEN_RESET_SALE_ENDS = Date.parse('2026-12-01T06:00:00Z');
+// The $67 price ends: NOT SET. The sale was first planned to end Mon Nov 30
+// 2026, but Katie extended it on 2026-12-01 with no end date yet ("we don't
+// know how long"). While this is null the site stays on $67, with $99
+// crossed out, "Holiday pricing", and no countdowns anywhere.
+//
+// To end the sale: set this to the moment the $99 price starts, e.g.
+//   Date.parse('2027-01-05T06:00:00Z')  // end of Mon Jan 4, Central (CST)
+// and deploy. From that moment the price is $99, the popup turns off, and
+// the banner switches to its plain "See the course" version.
+export const SCREEN_RESET_SALE_ENDS = null;
 
 // Which price /screen-reset/ shows at a given moment: 'sale' ($67) or
 // 'full' ($99). Before the sale starts it is also 'sale', on purpose, so a
 // preview of the page before launch day shows the launch-day version.
+// With no end date set, it is always 'sale'.
 export function screenResetPriceAt(now = Date.now()) {
+  if (SCREEN_RESET_SALE_ENDS == null) return 'sale';
   return now >= SCREEN_RESET_SALE_ENDS ? 'full' : 'sale';
 }

@@ -3,7 +3,8 @@
 // from this page can be told apart from the banner and popup
 // (see lib/attribution.js and the GMP Link Tracker sheet, UTM tab).
 //
-// Copy source: Google Doc "Screen Time | Email Series", tab "Courses Page".
+// Copy source: Google Doc "Screen Time | Copy + Email Series", tab
+// "Courses + Thank-You Pages" (re-synced 2026-12-01).
 // Change the doc first, then this file.
 //
 // Screen Reset price: the card shows the same two states as the sales page
@@ -21,8 +22,8 @@ export const COURSES = {
     headlineAccent: 'middle school years.',
     paragraphs: [
       'I’m Sean Kane. I taught middle school for 14 years, and I’m raising three boys in Austin, Texas.',
-      'Most parenting advice is written for little kids. These courses are for what comes next: ages 9 to 14, when the reminders stop working, the screens take over, and the kid who used to tell you everything goes quiet.',
-      'Each course takes one problem at home and gives you a way to work on it with your kid, not on your kid. You get the why, in plain language. Then you get the exact steps.',
+      'Most parenting advice is written for little kids. These courses are for the messy middle, ages 9 to 14, when the reminders stop working, the screens take over, and the kid who used to tell you everything goes quiet.',
+      'Each course takes one problem at home and gives you a way to work on it with your kid, not on your kid or for your kid.',
     ],
   },
 
@@ -34,13 +35,13 @@ export const COURSES = {
       id: 'screen-reset',
       tone: 'sage',
       status: 'Open now',
-      format: 'Self-paced · Finish in one weekend · Kids 9 to 14',
+      format: 'Self-paced · Finish in one weekend · Boundaries Built Together',
       title: 'The Screen Reset',
       tagline: 'Stop fighting over screens. Build an agreement your kid helped write.',
       paragraphs: [
-        'The Screen Reset is a self-paced course for parents of kids 9 to 14. You can finish it in one weekend.',
-        'First you get clear on what screens are doing in your kid’s brain and where the real risks start. Then you sit down with your kid and build a family agreement together, one that says where, when and how screens get used in your house.',
-        'This is not a ban. The goal is a kid who can put it down on their own, even when you’re not in the room.',
+        'The Screen Reset is a self-paced course for parents and kids 8 to 15. You can finish it in one weekend.',
+        'First parents and kids get on the same page, about what screens are doing in our brains and where the real risks start. Then you sit down with your kid and build a family agreement together, one that says where, when and how screens get used in your house.',
+        'This is not a consequence system. This is a collaboration plan. The goal is a kid who can put it down on their own, even when you’re not in the room.',
       ],
       forTitle: 'It’s for you if',
       forItems: [
@@ -51,18 +52,16 @@ export const COURSES = {
       getTitle: 'What you get',
       getItems: [
         'The full lesson in two parts: Understand, then Implement',
-        '4 podcast episodes that go deeper',
+        '3 podcast episodes that go deeper',
         'The family agreement template',
-        'A screen-time inventory worksheet',
-        'A list of videos to watch with your kid',
-        'A guide to the tools',
+        'A Resource Guide',
       ],
       // Screen Reset only. `showPrice: true` tells the page to show the
       // price from PRICES, with $99 crossed out during the sale.
       showPrice: true,
       priceNote: {
-        sale: 'Black Friday price through Monday, November 30. One payment.',
-        full: 'One payment.',
+        sale: 'Holiday Pricing. One payment. Lifetime access.',
+        full: 'One payment. Lifetime access.',
       },
       fine: '14-day guarantee',
       cta: 'See The Screen Reset',

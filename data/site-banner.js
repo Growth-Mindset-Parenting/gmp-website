@@ -39,8 +39,8 @@ import { PRICES } from './screen-reset-sales';
 // its own two dates in data/launch-schedule.js:
 //
 //   before Sat Nov 21, 00:00 Central   whatever Autopilot says (currently off)
-//   Nov 21 → end of Mon Nov 30         screenResetSale  ($67 + countdown)
-//   Tue Dec 1, 00:00 Central onward    screenReset      (no price, stays on)
+//   Nov 21 onward (no end date yet)    screenResetSale  ($67, "Holiday pricing")
+//   once SCREEN_RESET_SALE_ENDS is set  screenReset      (no price, stays on)
 //
 // There are two switches. Both need a deploy to take effect.
 
@@ -68,9 +68,12 @@ const AUTOPILOT_SCHEDULE = AUTOPILOT_OVERRIDE
   ? [[0, AUTOPILOT_OVERRIDE === 'off' ? null : AUTOPILOT_OVERRIDE]]
   : AUTOPILOT_DATED_SCHEDULE;
 
+// The end-of-sale row is left out while the sale has no end date (null).
+// It must be left out, not kept as [null, …]: phaseFrom treats null as 0,
+// which would switch to the plain banner straight away.
 const SCREEN_RESET_SCHEDULE = [
   [SCREEN_RESET_SALE_STARTS, 'screenResetSale'],
-  [SCREEN_RESET_SALE_ENDS, 'screenReset'],
+  ...(SCREEN_RESET_SALE_ENDS != null ? [[SCREEN_RESET_SALE_ENDS, 'screenReset']] : []),
 ];
 
 // What the page actually follows: the dates, or the override. Autopilot's
@@ -144,23 +147,23 @@ export const BANNERS = {
     href: '/autopilot/?utm_source=website&utm_medium=banner&utm_campaign=autopilot-sales',
   },
 
-  // The Screen Reset, launch price: Sat Nov 21 00:00 Central until the end
-  // of Mon Nov 30 (SCREEN_RESET_SALE_ENDS). The countdown pill counts to
-  // that same moment, which is also when this banner hands over to the one
-  // below.
+  // The Screen Reset, $67 price: from Sat Nov 21 00:00 Central until
+  // SCREEN_RESET_SALE_ENDS (no end date yet; extended 2026-12-01). Once an
+  // end date is set, the countdown pill counts to it and this banner hands
+  // over to the one below.
   //
   // A banner with `price` shows, after its text: `priceAnchor` crossed out,
   // then `price`, then `priceSuffix`. So this one reads "… stop fighting over
-  // screens. $99 (crossed out) $67 through Nov 30." The two prices come from
+  // screens. $99 (crossed out) $67." The two prices come from
   // PRICES in data/screen-reset-sales.js, never typed here.
   screenResetSale: {
-    version: 'screen-reset-sale-2',
-    text: 'Black Friday: The Screen Reset, a weekend course to help parents stop fighting over screens.',
-    textShort: 'Black Friday: The Screen Reset,',
+    version: 'screen-reset-sale-3',
+    text: 'Holiday pricing: The Screen Reset, a weekend course to help parents stop fighting over screens.',
+    textShort: 'Holiday pricing: The Screen Reset,',
     priceAnchor: PRICES.full,
     price: PRICES.sale,
-    priceSuffix: 'through Nov 30.',
     cta: 'Get it now',
+    // Counts down only once the sale has an end date (null = no countdown).
     countdownTo: SCREEN_RESET_SALE_ENDS,
     countdownSuffix: 'left',
     href: '/screen-reset/?utm_source=website&utm_medium=banner&utm_campaign=screen-reset-launch',

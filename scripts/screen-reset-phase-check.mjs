@@ -3,7 +3,10 @@
 // banner and the popup.
 //
 // Nobody presses anything when the $67 price starts (Sat Nov 21 2026, 00:00
-// Central) or ends (end of Mon Nov 30) — the site reads the clock. So the
+// Central) — the site reads the clock. Since 2026-12-01 the sale has NO end
+// date (SCREEN_RESET_SALE_ENDS = null), so the site must stay on $67 with no
+// countdown, however far in the future. When an end date is set again, the
+// "sale has an end date" checks below start running. So the
 // only thing between a correct switch and a wrong one is this arithmetic,
 // and late November is Central STANDARD time (UTC-6), an hour different from
 // the October dates the Autopilot launch used.
@@ -38,17 +41,25 @@ const at = (central) => Date.parse(central);
 
 console.log('— the two dates —');
 check(schedule.SCREEN_RESET_SALE_STARTS === at('2026-11-21T00:00:00-06:00'), 'sale starts Sat Nov 21 2026, 00:00 Central (UTC-6)', new Date(schedule.SCREEN_RESET_SALE_STARTS).toISOString());
-check(schedule.SCREEN_RESET_SALE_ENDS === at('2026-12-01T00:00:00-06:00'), 'sale ends at the end of Mon Nov 30 2026, Central (UTC-6)', new Date(schedule.SCREEN_RESET_SALE_ENDS).toISOString());
+const OPEN_ENDED = schedule.SCREEN_RESET_SALE_ENDS == null;
+check(OPEN_ENDED || schedule.SCREEN_RESET_SALE_ENDS > schedule.SCREEN_RESET_SALE_STARTS, 'sale end is either not set, or after the start', OPEN_ENDED ? 'not set (open-ended sale)' : new Date(schedule.SCREEN_RESET_SALE_ENDS).toISOString());
 const centralDay = (ms) => new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(ms);
 console.log(`      sale starts, in Texas: ${centralDay(schedule.SCREEN_RESET_SALE_STARTS)}`);
-console.log(`      last minute of sale:   ${centralDay(schedule.SCREEN_RESET_SALE_ENDS - 60000)}`);
+if (!OPEN_ENDED) console.log(`      last minute of sale:   ${centralDay(schedule.SCREEN_RESET_SALE_ENDS - 60000)}`);
 
 // [moment in Central time, price, banner, popup, what it is]
 const CASES = [
   ['2026-11-20T12:00:00-06:00', 'sale', null, null, 'Fri Nov 20, 12:00 CST (day before; page previews the sale)'],
   ['2026-11-21T00:00:01-06:00', 'sale', 'screenResetSale', 'screenResetSale', 'Sat Nov 21, 00:00:01 CST (sale has just started)'],
-  ['2026-11-30T23:59:00-06:00', 'sale', 'screenResetSale', 'screenResetSale', 'Mon Nov 30, 23:59:00 CST (last minute of the sale)'],
-  ['2026-12-01T00:00:01-06:00', 'full', 'screenReset', null, 'Tue Dec 1, 00:00:01 CST (full price)'],
+  ...(OPEN_ENDED
+    ? [
+        ['2026-12-01T00:00:01-06:00', 'sale', 'screenResetSale', 'screenResetSale', 'Tue Dec 1, 00:00:01 CST (old end date passed; sale continues)'],
+        ['2027-06-01T12:00:00-05:00', 'sale', 'screenResetSale', 'screenResetSale', 'Jun 1 2027 (no end date set: still the sale)'],
+      ]
+    : [
+        [new Date(schedule.SCREEN_RESET_SALE_ENDS - 60000).toISOString(), 'sale', 'screenResetSale', 'screenResetSale', 'last minute of the sale'],
+        [new Date(schedule.SCREEN_RESET_SALE_ENDS + 1000).toISOString(), 'full', 'screenReset', null, 'one second after the sale ends (full price)'],
+      ]),
 ];
 
 // Runs the real before-paint banner script against a fake page, so the text
@@ -111,7 +122,7 @@ function everySalePriceIsAnchored(html, allow = []) {
   }
   return { ok: bare.length === 0, count: [...rest.matchAll(/\$67/g)].length, bare };
 }
-const SALE_WORDS = /\$67|Black Friday|Nov(ember)? 30/;
+const SALE_WORDS = /\$67|Black Friday|Holiday [Pp]ricing|Nov(ember)? 30/;
 const firstHit = (text, re) => { const m = text.match(re); return m ? `found "${text.slice(Math.max(0, m.index - 30), m.index + 30).trim()}"` : ''; };
 
 const overridden = banner.OVERRIDE || popup.OVERRIDE;
@@ -148,24 +159,27 @@ for (const [central, price, bannerPhase, popupPhase, label] of CASES) {
   const shownBanner = b ? bannerHtml(b) : '';
   const shownPopup = p ? popup.POPUPS[p] : null;
   if (price === 'sale') {
-    const faqLine = sales.SCREEN_RESET.faq.items.find((f) => f.saleOnly).a;
-    const sp = everySalePriceIsAnchored(salesHtml, [faqLine]);
-    check(sp.ok && sp.count >= 3, 'sales page: every $67 sits next to a crossed-out $99', `${sp.count} outside the FAQ answer${sp.bare.length ? ' | bare: ' + sp.bare[0] : ''}`);
-    check(salesHtml.includes(faqLine), 'sales page: the FAQ answer about the price is there');
-    check(/Black Friday/.test(words(salesHtml)), 'sales page: says Black Friday');
+    const sp = everySalePriceIsAnchored(salesHtml);
+    check(sp.ok && sp.count >= 3, 'sales page: every $67 sits next to a crossed-out $99', `${sp.count}${sp.bare.length ? ' | bare: ' + sp.bare[0] : ''}`);
+    check(/Holiday pricing/.test(words(salesHtml)), 'sales page: says Holiday pricing');
+    check(!/Black Friday|Nov(ember)? 30/.test(words(salesHtml + coursesHtml)), 'sales + courses pages: no Black Friday, no Nov 30', firstHit(words(salesHtml + coursesHtml), /Black Friday|Nov(ember)? 30/));
+    const hasCountdown = /ends in/.test(words(salesHtml));
+    check(hasCountdown === !OPEN_ENDED, `sales page: countdown ${OPEN_ENDED ? 'hidden (no end date)' : 'shown'}`);
     const cp = everySalePriceIsAnchored(coursesHtml);
     check(cp.ok && cp.count === 1, 'courses page: $99 crossed out next to $67', `count=${cp.count}`);
-    check(words(coursesHtml).includes(COURSES.courses[0].priceNote.sale), 'courses page: Black Friday price note', COURSES.courses[0].priceNote.sale);
+    check(words(coursesHtml).includes(COURSES.courses[0].priceNote.sale), 'courses page: Holiday Pricing note', COURSES.courses[0].priceNote.sale);
     if (b) {
       const bp = everySalePriceIsAnchored(shownBanner);
       // Two lines in the HTML (wide screens and phones), one shown at a time.
       check(bp.ok && bp.count === 2, 'banner: $99 crossed out next to $67, on both lines', `count=${bp.count}`);
-      check(/^ ?Black Friday: The Screen Reset, a weekend course to help parents stop fighting over screens\. \$99 \$67 through Nov 30\. Black Friday: The Screen Reset, \$99 \$67 through Nov 30\./.test(words(shownBanner)), 'banner: reads as approved', words(shownBanner).trim().slice(0, 60));
+      check(/^ ?Holiday pricing: The Screen Reset, a weekend course to help parents stop fighting over screens\. \$99 \$67 Holiday pricing: The Screen Reset, \$99 \$67 Get it now/.test(words(shownBanner)), 'banner: reads as approved', words(shownBanner).trim().slice(0, 90));
+      check(!/Black Friday|Nov(ember)? 30/.test(words(shownBanner)), 'banner: no Black Friday, no Nov 30');
     } else {
       check(shownBanner === '', 'no banner yet');
     }
     if (shownPopup) {
-      check(/^Black Friday price · through Monday, Nov 30$/.test(shownPopup.eyebrow), 'popup: Black Friday line', shownPopup.eyebrow);
+      check(shownPopup.eyebrow === 'Holiday pricing', 'popup: Holiday pricing line', shownPopup.eyebrow);
+      check(OPEN_ENDED ? shownPopup.countdownTo == null : shownPopup.countdownTo === schedule.SCREEN_RESET_SALE_ENDS, `popup: countdown ${OPEN_ENDED ? 'off' : 'on'}`);
       check(shownPopup.priceAnchor === '$99' && shownPopup.price === '$67', 'popup: $99 crossed out next to $67', `crossed-out=${shownPopup.priceAnchor} price=${shownPopup.price}`);
     } else {
       check(shownPopup === null, 'no popup yet');
@@ -187,9 +201,15 @@ const S = schedule.SCREEN_RESET_SALE_STARTS;
 const E = schedule.SCREEN_RESET_SALE_ENDS;
 check(banner.phaseAt(S - 1000) === null && popup.phaseAt(S - 1000) === null, 'one second before sale start: no banner, no popup');
 check(banner.phaseAt(S) === 'screenResetSale' && popup.phaseAt(S) === 'screenResetSale', 'at sale start: sale banner and sale popup');
-check(schedule.screenResetPriceAt(E - 1000) === 'sale' && banner.phaseAt(E - 1000) === 'screenResetSale' && popup.phaseAt(E - 1000) === 'screenResetSale', 'one second before sale end: still $67, sale banner, sale popup');
-check(schedule.screenResetPriceAt(E) === 'full' && banner.phaseAt(E) === 'screenReset' && popup.phaseAt(E) === null, 'at sale end: $99, plain banner, no popup');
-check(banner.phaseAt(at('2027-06-01T12:00:00-05:00')) === 'screenReset' && popup.phaseAt(at('2027-06-01T12:00:00-05:00')) === null && schedule.screenResetPriceAt(at('2027-06-01T12:00:00-05:00')) === 'full', 'six months later: still $99, plain banner, no popup');
+if (OPEN_ENDED) {
+  check(!banner.SCHEDULE.some(([start]) => start == null), 'banner schedule has no empty (null) switch time');
+  for (const far of ['2026-12-01T00:00:00-06:00', '2027-01-01T00:00:00-06:00', '2030-01-01T00:00:00-06:00']) {
+    check(schedule.screenResetPriceAt(at(far)) === 'sale' && banner.phaseAt(at(far)) === 'screenResetSale' && popup.phaseAt(at(far)) === 'screenResetSale', `no end date: still $67, sale banner, sale popup at ${far.slice(0, 10)}`);
+  }
+} else {
+  check(schedule.screenResetPriceAt(E - 1000) === 'sale' && banner.phaseAt(E - 1000) === 'screenResetSale' && popup.phaseAt(E - 1000) === 'screenResetSale', 'one second before sale end: still $67, sale banner, sale popup');
+  check(schedule.screenResetPriceAt(E) === 'full' && banner.phaseAt(E) === 'screenReset' && popup.phaseAt(E) === null, 'at sale end: $99, plain banner, no popup');
+}
 
 console.log('\n— sale copy vs full-price copy —');
 const strings = [];
@@ -204,16 +224,21 @@ const strings = [];
 })(sales.SCREEN_RESET, 'full', strings);
 // The countdown label only renders in the sale state (the component checks).
 const fullText = strings.filter((x) => x !== sales.SCREEN_RESET.hero.countdown.title).join(' | ');
-check(!/\$67|November 30|Nov 30/.test(fullText), 'full-price copy never mentions $67 or November 30', (fullText.match(/[^|]*(\$67|Nov(ember)? 30)[^|]*/) || [''])[0].trim());
+check(!/\$67|November 30|Nov 30|Holiday/.test(fullText), 'full-price copy never mentions $67, Holiday pricing or Nov 30', (fullText.match(/[^|]*(\$67|Holiday|Nov(ember)? 30)[^|]*/) || [''])[0].trim());
 check(/\$99/.test(fullText), 'full-price copy shows $99');
-check(!strings.includes('What happens to the price?'), 'full-price FAQ drops "What happens to the price?"');
+// The page drawn at full price, whatever today's date: ready for when the
+// sale ends.
+for (const [name, html] of [['sales page', pageHtml.sales('full')], ['courses page', pageHtml.courses('full')]]) {
+  check(!/<s\b/.test(html) && !SALE_WORDS.test(words(html)), `${name} at full price: nothing crossed out, no sale words`, firstHit(words(html), SALE_WORDS));
+}
 const eb = banner.BANNERS.screenReset;
 check(!/\$|Nov|\d{4}/.test(eb.text + eb.textShort) && !eb.countdownTo, 'plain banner has no price, date or countdown', eb.textShort);
-check(banner.BANNERS.screenResetSale.countdownTo === E && popup.POPUPS.screenResetSale.countdownTo === E, 'sale banner and popup count down to the sale end');
+check(banner.BANNERS.screenResetSale.countdownTo === E && popup.POPUPS.screenResetSale.countdownTo === E, OPEN_ENDED ? 'sale banner and popup have no countdown (no end date)' : 'sale banner and popup count down to the sale end');
 
 console.log('\n— pages that hide the banner and popup —');
 const mid = at('2026-11-25T12:00:00-06:00');
-const after = at('2026-12-05T12:00:00-06:00');
+// Four days after the sale ends, or Dec 5 2026 while there is no end date.
+const after = OPEN_ENDED ? at('2026-12-05T12:00:00-06:00') : schedule.SCREEN_RESET_SALE_ENDS + 4 * 86400000;
 for (const path of ['/screen-reset/', '/screen-reset/thank-you/', '/autopilot/', '/autopilot/thank-you/', '/autopilot/enroll-preview/', '/workshop/', '/workshop/thank-you/', '/workshop/replay/']) {
   check(runScript(mid, path)['data-banner'] === 'hidden' && runScript(after, path)['data-banner'] === 'hidden', `banner hidden on ${path}`);
   check(popup.HIDDEN_PATHS.screenResetSale.includes(path), `popup hidden on ${path}`);
@@ -225,7 +250,7 @@ check(shownBy(runScript(mid, '/screen-reset')) === null, 'banner hidden on /scre
 console.log('\n— dismissing the banner —');
 const saleCookie = `${BANNER_COOKIE}=${encodeURIComponent(versions.screenResetSale)}`;
 check(runScript(mid, '/about/', saleCookie)['data-banner'] === 'hidden', 'a dismissed sale banner stays hidden during the sale');
-check(shownBy(runScript(after, '/about/', saleCookie)) === 'screenReset', 'someone who dismissed the sale banner still sees the plain one');
+if (!OPEN_ENDED) check(shownBy(runScript(after, '/about/', saleCookie)) === 'screenReset', 'someone who dismissed the sale banner still sees the plain one');
 check(popup.POPUPS.screenResetSale.seenKey && !Object.entries(popup.POPUPS).some(([k, v]) => k !== 'screenResetSale' && v.seenKey === popup.POPUPS.screenResetSale.seenKey), 'the popup has its own seenKey', popup.POPUPS.screenResetSale.seenKey);
 
 console.log('\n— Autopilot is untouched —');

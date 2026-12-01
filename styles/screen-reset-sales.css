@@ -355,3 +355,9 @@
 @media (max-width: 480px) {
   .srs-thanks-login .aps-btn { width: 100%; justify-content: center; }
 }
+
+/* Subhead under "One lesson, two parts." and under the price-section
+   headline (copy added 2026-12-01). */
+.srs .srs-inside-sub { margin-top: 18px; max-width: 640px; }
+.srs .srs-pricing-sub { margin-top: 16px; max-width: 460px; }
+.srs .aps-check strong { font-weight: 700; }

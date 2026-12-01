@@ -15,7 +15,8 @@ import { Arrow, Check, Heading, NumberedRows } from './SalesPageParts';
 // system (styles/autopilot-sales.css, classes prefixed aps-); the few extras
 // this page needs are in styles/screen-reset-sales.css (prefixed srs-).
 //
-// `phase` is 'sale' ($67, countdown) or 'full' ($99, no countdown). It is
+// `phase` is 'sale' ($67; countdown only once the sale has an end date) or
+// 'full' ($99, no countdown). It is
 // worked out once per render in app/screen-reset/page.jsx and passed down, so
 // the price, the links and the copy always agree with each other.
 
@@ -83,7 +84,7 @@ export default function ScreenResetSales({ phase = 'sale' }) {
             <p className="aps-hero-support srs-hero-support">{s.hero.support}</p>
             <p className={`srs-price-line${anchor ? ' srs-price-line--sale' : ''}`}>
               <SalePrice className="srs-price-pair" />
-              <span>{t(s.hero.priceLine)}</span>
+              {t(s.hero.priceLine) && <span>{t(s.hero.priceLine)}</span>}
             </p>
             <div className="aps-hero-ctas">
               <Buy location="hero" />
@@ -91,7 +92,7 @@ export default function ScreenResetSales({ phase = 'sale' }) {
             <p className="aps-hero-recorded">{s.hero.fine}</p>
           </div>
           <div>
-            {onSale && <SalesCountdown deadline={SCREEN_RESET_SALE_ENDS} labels={s.hero.countdown} />}
+            {onSale && SCREEN_RESET_SALE_ENDS != null && <SalesCountdown deadline={SCREEN_RESET_SALE_ENDS} labels={s.hero.countdown} />}
             <div className="aps-hero-photo-wrap">
               <img
                 src="/images/screen-reset/sean-studio.webp"
@@ -164,6 +165,7 @@ export default function ScreenResetSales({ phase = 'sale' }) {
         <section id="inside" className="aps-wrap aps-section">
           <p className="aps-eyebrow aps-mb-18">{s.inside.eyebrow}</p>
           <Heading text={s.inside.headline} accent={s.inside.headlineAccent} />
+          {s.inside.subhead && <p className="aps-body-17 srs-inside-sub">{s.inside.subhead}</p>}
           {s.inside.parts.map((part) => (
             <div key={part.label} className="aps-part">
               <div className="aps-part-head srs-part-head">
@@ -272,9 +274,14 @@ export default function ScreenResetSales({ phase = 'sale' }) {
             <div>
               <p className="aps-eyebrow aps-mb-18">{s.pricing.eyebrow}</p>
               <Heading text={s.pricing.headline} />
+              {s.pricing.subheadline && <p className="aps-body-17 srs-pricing-sub">{s.pricing.subheadline}</p>}
             </div>
-            <ul className="aps-checklist">
-              {s.pricing.checklist.map((c) => <Check key={c}>{c}</Check>)}
+            <ul className="aps-checklist aps-checklist--roomy">
+              {s.pricing.checklist.map((c) => (
+                <Check key={c.title}>
+                  <strong>{c.title}</strong> {c.body}
+                </Check>
+              ))}
             </ul>
           </div>
           <div className="aps-prices srs-prices">
