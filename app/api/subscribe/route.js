@@ -20,6 +20,7 @@ const FREEBIE_FORMS = {
   'emotional-literacy': '9852097',
   capable: '9926763',
   'collapsing-cruelty': '9934137', // "Freebie: Collapsing Cruelty" (created 2026-09-18)
+  screens: '10269723', // "Freebie: Screens" (created 2026-12-01)
   // Not a freebie: the newsletter signup (home, about, article pages). No tag.
   newsletter: '9228951',
 };
@@ -35,6 +36,7 @@ const FREEBIE_TAGS = {
   'emotional-literacy': 22823758, // created via the Kit API 2026-08-27
   capable: 23499078, // "Freebie: Capable", created via the Kit API 2026-09-16
   'collapsing-cruelty': 23718184, // "Freebie: Collapsing Cruelty", created via the Kit API 2026-09-18
+  screens: 26700139, // "Freebie: Screens", created via the Kit API 2026-12-01
 };
 
 // Kit tag "Possible spam: website form" — added when the hidden bot-trap
