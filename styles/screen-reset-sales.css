@@ -1,46 +1,132 @@
 /* ============================================================
    The Screen Reset sales page (/screen-reset/) and its thank-you
-   page. The page is built from the Autopilot sales page's styles
-   (styles/autopilot-sales.css, aps-). Only the handful of extras
-   it needs live here, prefixed srs- and scoped under .srs so
-   nothing leaks into Autopilot or the rest of the site.
+   page. Built on the Autopilot sales page's styles
+   (styles/autopilot-sales.css, aps-): same fonts, colors, buttons,
+   eyebrow labels and italic-serif accent words. The extras live here,
+   prefixed srs- and scoped under .srs so nothing leaks into Autopilot.
+
+   Sales page layout revised 2026-12-01 after a senior UX review and a
+   course-sales review (Screen_Reset/Outputs/2026-12-01-design-review/).
+   Type scale used on this page, nothing else:
+     body 17 · lead 19–20 · fine print 13–15
+     H1 72 · H2 50 · H3 26–28 · row titles 19–22
    ============================================================ */
 
-/* ── Top bar ─────────────────────────────────────────────── */
+/* ── Page-wide ───────────────────────────────────────────── */
 
-/* Never squash the logo: keep its shape if the bar gets tight. */
+/* Never squash the logo. */
 .srs .aps-logo { object-fit: contain; object-position: left center; }
-/* "Get The Screen Reset" is a longer button than Autopilot's "Enroll now".
-   On a phone it leaves no room for the logo, and the same button sits just
-   below in the hero, so the top-bar copy is dropped there. */
+/* The long button leaves no room for the logo on a phone; the bottom
+   buy bar does that job there. */
 @media (max-width: 560px) {
   .srs .aps-nav .aps-btn { display: none; }
 }
 
-/* Small capital labels: when one wraps, split it into even lines rather than
-   leaving one word alone on the last line. Kept to this page so the
-   Autopilot page's labels break exactly as they did. */
-.srs .aps-eyebrow { text-wrap: balance; }
+/* Labels: a touch bigger and darker than Autopilot's, so they read on a
+   phone; split into even lines when they wrap. */
+.srs .aps-eyebrow { font-size: 12px; color: var(--ink-soft); text-wrap: balance; }
+
+/* Fewer black lines: a colored band is enough to mark a section; the
+   heavy rule stays only at the top of lists. */
+.srs .srs-band { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+
+/* One dark for every dark surface (cards, bands, footer). */
+.srs .aps-intro { background: var(--ink); }
+
+/* Body copy: one size, comfortable line length. */
+.srs .srs-copy p { font-size: 17px; line-height: 1.65; max-width: 38em; text-wrap: pretty; }
+.srs .srs-copy p + p { margin-top: 1em; }
+.srs .srs-copy--lead p { font-size: clamp(18px, 1.5vw, 20px); color: var(--ink); }
+
+/* Heading on the left, long copy on the right. On a wide screen the
+   heading stays in view while the copy scrolls past, so the left column
+   never sits empty. */
+.srs-split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .srs-split-head { position: sticky; top: 32px; }
+}
+@media (max-width: 899px) {
+  .srs-split { grid-template-columns: minmax(0, 1fr); }
+}
 
 /* ── 1. Hero ─────────────────────────────────────────────── */
 
-.srs .srs-hero-support { margin-bottom: 22px !important; }
+.srs-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: stretch;
+  padding-top: clamp(32px, 5vw, 64px);
+}
+.srs-hero-text { align-self: center; }
+.srs-hero-sub {
+  font-family: var(--serif-text);
+  font-size: clamp(19px, 1.7vw, 22px);
+  line-height: 1.5;
+  color: var(--ink);
+  max-width: 32em;
+  text-wrap: pretty;
+}
+.srs-hero-support {
+  margin-top: 14px !important;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  max-width: 34em;
+}
+/* Button and price on one line. */
+.srs-hero-buy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+  margin-top: 28px;
+}
+.srs-hero-media {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+}
+.srs-hero-photo {
+  flex: 1 1 auto;
+  height: 100%;
+  min-height: 420px;
+  max-height: 640px;
+  object-position: 50% 20%;
+}
+/* Small print as separate pieces, so a line never breaks mid-phrase. */
+.srs-fine-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 18px !important;
+  font-size: 13.5px;
+  color: var(--ink-mute);
+}
+.srs-fine-list li { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.srs-fine-list li::before { content: '✓'; color: var(--accent); font-weight: 700; }
+
+@media (max-width: 899px) {
+  .srs-hero { grid-template-columns: minmax(0, 1fr); }
+  /* A short, wide photo under the text, not a full screen of photo. */
+  .srs-hero-photo { min-height: 0; height: auto; aspect-ratio: 4 / 3; max-height: 380px; }
+}
+
+/* The price next to the hero button: "$99" crossed out, "$67", label. */
 .srs-price-line {
   font-size: 18px;
   font-weight: 700;
-  line-height: 1.4;
-  letter-spacing: -0.01em;
+  line-height: 1.2;
   color: var(--ink);
-  margin-bottom: 18px !important;
+  margin: 0 !important;
 }
-
-/* Sale state: "$99" crossed out, "$67" large, then the Black Friday line. */
-.srs-price-line--sale {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 14px;
-}
+.srs-price-line--sale { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
 .srs-price-pair { white-space: nowrap; }
 .srs-was {
   text-decoration: line-through;
@@ -49,41 +135,88 @@
   color: var(--ink-mute);
 }
 .srs-now { font-weight: 800; }
-.srs-price-line--sale .srs-was { font-size: 22px; }
+.srs-price-line--sale .srs-was { font-size: 20px; }
 .srs-price-line--sale .srs-now {
-  font-size: 40px;
+  font-size: 34px;
   line-height: 1;
   letter-spacing: -0.04em;
   color: var(--accent);
   margin-left: 4px;
 }
+.srs-price-tag {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
 
 /* ── 2. If this is your house ────────────────────────────── */
 
-.srs-lead {
-  font-size: 19px;
-  font-weight: 700;
-  line-height: 1.4;
-  letter-spacing: -0.01em;
-  margin-bottom: 18px !important;
+.srs-rows-lead { margin-top: clamp(48px, 6vw, 72px) !important; margin-bottom: 16px !important; }
+/* Five short cards instead of five numbered rows. */
+.srs-pains {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 14px;
 }
-/* The closing here is three sentences, not one: a size down from the
-   Autopilot one-liner so it does not fill the screen. */
-.srs .srs-closing {
-  font-size: clamp(23px, 2.9vw, 34px);
-  line-height: 1.3;
-  max-width: 30em;
+.srs-pain {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 20px 20px 22px;
 }
+.srs-pain-title { font-size: 19px; margin-bottom: 8px !important; }
+.srs-pain-text { font-size: 15.5px; line-height: 1.5; color: var(--ink-soft); }
+/* The closing three sentences: a quote, not a shout. */
+.srs-pullquote {
+  margin-top: clamp(36px, 5vw, 56px) !important;
+  border-left: 3px solid var(--accent);
+  padding: 4px 0 4px clamp(18px, 2.5vw, 28px);
+  font-family: var(--serif-italic);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(21px, 2.3vw, 28px);
+  line-height: 1.35;
+  color: var(--ink);
+  max-width: 34em;
+  text-wrap: pretty;
+}
+
+/* ── 3. What's actually happening: the numbers, large ────── */
+
+.srs-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: clamp(16px, 2.5vw, 28px);
+  margin-top: clamp(40px, 5vw, 64px) !important;
+  border-top: 1.5px solid var(--ink);
+  padding-top: clamp(24px, 3vw, 32px);
+}
+.srs-stat { display: flex; flex-direction: column; gap: 8px; }
+.srs-stat-num {
+  font-size: clamp(40px, 4.6vw, 56px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--accent);
+}
+.srs-stat-label { font-size: 15.5px; line-height: 1.45; color: var(--ink-soft); max-width: 18em; }
 
 /* ── 4. Introducing ──────────────────────────────────────── */
 
-/* A longer name than "Autopilot": sized so it sits on one line on a
-   desktop and two on a phone. */
-.srs .srs-intro-name { font-size: clamp(46px, 9.4vw, 118px); overflow-wrap: normal; }
+.srs .srs-intro-name { font-size: clamp(46px, 9.4vw, 118px); overflow-wrap: normal; margin-bottom: 16px !important; }
+.srs .srs-intro-tagline {
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  padding-top: clamp(20px, 2.5vw, 28px);
+  margin-bottom: clamp(20px, 2.5vw, 28px) !important;
+}
+.srs-intro-copy { max-width: 40em; }
+.srs-intro-copy .aps-intro-text { margin-bottom: 16px !important; }
 .srs-intro-copy .aps-intro-text:last-child { margin-bottom: 0 !important; }
 .srs-walls-lead {
   margin-top: clamp(32px, 4vw, 48px) !important;
-  margin-bottom: 20px !important;
+  margin-bottom: 18px !important;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.14em;
@@ -93,87 +226,147 @@
 .srs-walls {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
-  gap: clamp(20px, 2.5vw, 32px);
+  gap: 14px;
 }
 .srs-wall {
-  border-top: 1px solid rgba(255, 255, 255, 0.3);
-  padding-top: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  padding: 18px 20px 20px;
+  background: rgba(255, 255, 255, 0.04);
 }
-.srs-wall-title {
-  font-size: 24px;
-  color: var(--paper);
-  margin-bottom: 8px !important;
-}
-.srs-wall-text {
-  font-size: 16px;
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.85);
-}
-/* The buy button at the foot of the card, with the small print beside it. */
+.srs-wall-title { font-size: 22px; color: var(--paper); margin-bottom: 6px !important; }
+.srs-wall-text { font-size: 15.5px; line-height: 1.5; color: rgba(255, 255, 255, 0.82); }
 .srs-intro-cta { margin-top: clamp(28px, 3.5vw, 40px); }
-
-/* ── 5. What's inside ────────────────────────────────────── */
-
-.srs-part-head {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-  gap: 14px clamp(28px, 4vw, 64px);
-  align-items: end;
-  padding-bottom: 24px;
+@media (max-width: 560px) {
+  .srs .srs-intro { padding: 26px 22px; border-radius: 18px; }
 }
-.srs .srs-part-head + .aps-rows { border-top: 1px solid var(--rule); }
-.srs-also { margin-top: clamp(48px, 6vw, 80px); }
 
-/* ── 6. How the weekend goes ─────────────────────────────── */
+/* ── 6. What's inside ────────────────────────────────────── */
 
+.srs .srs-inside-sub { margin-top: 16px !important; max-width: 40em; }
+.srs-parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: clamp(20px, 3vw, 32px);
+  margin-top: clamp(32px, 4vw, 48px);
+  align-items: start;
+}
+.srs-part {
+  border: 1.5px solid var(--ink);
+  border-radius: 20px;
+  padding: clamp(24px, 3vw, 36px);
+  background: var(--paper);
+}
+.srs-part-head { padding-bottom: 20px; border-bottom: 1px solid var(--rule); }
+.srs-part-title {
+  font-size: clamp(28px, 3vw, 36px);
+  letter-spacing: -0.03em;
+  margin: 6px 0 10px !important;
+}
+.srs-part-intro { font-size: 16px; line-height: 1.55; color: var(--ink-soft); }
+.srs-part-rows { counter-reset: none; }
+.srs-part-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 14px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.srs-part-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.srs-part-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent);
+  margin-top: 1px;
+}
+.srs-part-row-title { font-size: 18px; letter-spacing: -0.015em; margin-bottom: 6px !important; }
+.srs-part-row-text { font-size: 15.5px; line-height: 1.55; color: var(--ink-soft); }
+
+/* "Also included": a compact strip, not a second checklist. */
+.srs-also { margin-top: clamp(28px, 3.5vw, 40px); }
+.srs-also-list {
+  margin-top: 14px !important;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 12px;
+}
+.srs-also-item {
+  background: var(--card-sage);
+  border-radius: 14px;
+  padding: 16px 18px;
+  font-size: 15.5px;
+  line-height: 1.45;
+  color: var(--ink);
+  position: relative;
+  padding-left: 44px;
+}
+.srs-also-item::before {
+  content: '+';
+  position: absolute;
+  left: 18px;
+  top: 14px;
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--accent);
+}
+
+/* ── 7. How it works ─────────────────────────────────────── */
+
+.srs-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 14px;
+  margin-top: clamp(28px, 3.5vw, 44px) !important;
+}
+.srs-step {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  padding: 22px 22px 24px;
+}
+.srs-step-num { font-size: 34px; display: block; margin-bottom: 14px; }
+.srs-step-title { font-size: 20px; text-wrap: balance; margin-bottom: 8px !important; }
+.srs-step-text { font-size: 15.5px; line-height: 1.55; color: var(--ink-soft); }
 .srs-weekend-closing {
   margin-top: clamp(28px, 4vw, 40px) !important;
   font-size: 17px;
   line-height: 1.6;
   color: var(--ink-soft);
+  max-width: 40em;
+}
+.srs-weekend-cta { margin-top: 24px; }
+/* Phone: compact rows with the number beside the text. */
+@media (max-width: 560px) {
+  .srs-step { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 12px; padding: 18px; }
+  .srs-step-num { grid-row: span 2; font-size: 28px; margin: 0; }
 }
 
-.srs-weekend-cta { margin-top: clamp(24px, 3vw, 32px); }
+/* ── 8. About Sean ───────────────────────────────────────── */
 
-/* ── 7. Is this for you? ─────────────────────────────────── */
-
-.srs .srs-fit-h2 { margin-bottom: clamp(24px, 3vw, 32px) !important; }
-.srs-not {
-  border: 1.5px solid var(--ink);
-  border-radius: 16px;
-  background: var(--paper-2);
-  padding: clamp(24px, 3vw, 36px);
+.srs-about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
 }
-.srs-not-title {
-  font-size: clamp(24px, 2.6vw, 30px);
-  margin-bottom: 14px !important;
+.srs-about-text { order: 2; }
+.srs-about-media { order: 1; }
+.srs-about-photo { height: clamp(360px, 38vw, 520px); object-position: 50% 18%; }
+@media (max-width: 899px) {
+  .srs-about { grid-template-columns: minmax(0, 1fr); }
+  /* Phone: words first, then a shorter photo. */
+  .srs-about-text { order: 1; }
+  .srs-about-media { order: 2; }
+  .srs-about-photo { height: 300px; }
 }
-.srs-not-item {
-  display: flex;
-  gap: 14px;
-  padding: 13px 0;
-  border-top: 1px solid var(--rule);
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--ink-soft);
-}
-.srs-not-mark { color: var(--ink-mute); font-weight: 700; }
-
-/* ── 8. What changes (ink band) ──────────────────────────── */
-
-.srs-ink-copy p {
-  font-size: clamp(17px, 1.5vw, 19px);
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.88);
-  text-wrap: pretty;
-}
-.srs-ink-copy p + p { margin-top: 16px; }
-
-/* ── 9. About Sean ───────────────────────────────────────── */
-
-/* "More about Sean": the same link as on the Courses page (.crs-text-link).
-   The padding makes it a full-size tap target; the negative margin stops
-   that padding from pushing anything else around. */
 .srs .srs-text-link {
   display: inline-flex;
   align-items: center;
@@ -189,57 +382,193 @@
   transition: gap 0.18s, color 0.15s;
 }
 .srs .srs-text-link:hover { gap: 12px; color: var(--accent); }
-.srs .srs-text-link:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
+.srs .srs-text-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ── 9. Is this for you? ─────────────────────────────────── */
+
+.srs-fit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: clamp(16px, 2.5vw, 28px);
+}
+.srs-fit-card {
+  border-radius: 20px;
+  padding: clamp(24px, 3vw, 36px);
+}
+.srs-fit-card--yes { background: var(--card-sage); border: 1.5px solid var(--ink); }
+.srs-fit-card--no { background: var(--paper-2); border: 1px solid var(--rule); }
+.srs-fit-title {
+  font-size: clamp(24px, 2.6vw, 30px);
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  margin-bottom: 16px !important;
+  text-wrap: balance;
+}
+.srs-fit-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.srs-fit-card--yes .srs-fit-item { color: var(--ink); }
+.srs-fit-mark { flex: 0 0 auto; width: 16px; font-weight: 800; color: var(--ink-mute); }
+.srs-fit-mark--yes { color: var(--accent); }
+
+/* ── 10. The offer ───────────────────────────────────────── */
+
+.srs-offer-head { max-width: 40em; }
+.srs-offer-sub { margin-top: 12px !important; font-size: 19px; line-height: 1.5; color: var(--ink-soft); }
+/* One box: what you get on the left, price and button on the right. */
+.srs-offer {
+  margin-top: clamp(28px, 3.5vw, 40px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 0;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: 24px;
+  overflow: clip;
+  box-shadow: var(--aps-shadow-soft);
+}
+.srs-offer-list { padding: clamp(20px, 3vw, 36px); }
+.srs-offer-item {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.srs-offer-item:first-child { padding-top: 4px; }
+.srs-offer-item:last-child { border-bottom: 0; padding-bottom: 4px; }
+.srs-offer-item .aps-check-mark { font-size: 18px; line-height: 1.3; }
+.srs-offer-item-title { font-size: 18px; letter-spacing: -0.015em; margin-bottom: 4px !important; }
+.srs-offer-item-text { font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
+.srs-offer-buy {
+  background: var(--ink);
+  color: var(--paper);
+  padding: clamp(28px, 3vw, 40px);
+  display: flex;
+  align-items: center;
+}
+.srs-price-card { width: 100%; text-align: center; }
+.srs-price-label {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+  margin-bottom: 10px !important;
+}
+.srs .srs-price-card .aps-price-note { color: rgba(255, 255, 255, 0.75); margin: 12px 0 22px !important; }
+.srs-price-fine { margin-top: 14px !important; font-size: 13px; color: rgba(255, 255, 255, 0.6); }
+@media (max-width: 899px) {
+  /* Phone: price and button first, then the list. */
+  .srs-offer { grid-template-columns: minmax(0, 1fr); }
+  .srs-offer-buy { order: -1; }
 }
 
-/* ── 10. Price and guarantee ─────────────────────────────── */
-
-/* One price card, not Autopilot's pair. */
-.srs .srs-prices { max-width: 460px; }
-.srs-guarantee { margin-top: clamp(36px, 5vw, 56px); }
-/* Keeps the lines a comfortable length on a wide screen. */
-.srs .aps-guarantee-body p { max-width: 40em; }
-/* The email address in the sage boxes (guarantee, and "Don't see the
-   email?" on the thank-you page): orange on sage is too faint to read
-   easily, so it is ink with an underline. */
-.srs .aps-guarantee .aps-inline-link,
+/* Guarantee: the big "14 days" badge, then the words. */
+.srs-guarantee {
+  margin-top: clamp(20px, 3vw, 28px);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(18px, 3vw, 36px);
+  align-items: center;
+  background: var(--card-sage);
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  padding: clamp(22px, 3vw, 32px);
+}
+.srs-guarantee-badge {
+  width: clamp(88px, 10vw, 112px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper);
+}
+.srs-guarantee-days {
+  font-size: clamp(34px, 4vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+  color: var(--accent);
+}
+.srs-guarantee-unit { font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+.srs-guarantee-title { font-size: clamp(20px, 2vw, 24px); margin-bottom: 8px !important; }
+.srs-guarantee-body p { font-size: 16px; line-height: 1.6; color: var(--ink-soft); max-width: 46em; overflow-wrap: anywhere; }
+.srs-guarantee .aps-inline-link,
 .srs-thanks-help .aps-inline-link {
   color: var(--ink) !important;
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
 }
+@media (max-width: 560px) {
+  .srs-guarantee { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+}
 
 /* ── 11. Questions ───────────────────────────────────────── */
 
-.srs .srs-faq-h2 { margin-bottom: clamp(28px, 4vw, 40px) !important; }
+.srs-faq-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+}
 .srs .srs-faq { margin-bottom: 0; }
+@media (max-width: 899px) {
+  .srs-faq-wrap { grid-template-columns: minmax(0, 1fr); }
+}
 
 /* ── 12. Bottom of page ──────────────────────────────────── */
 
 .srs .srs-final-lede { margin-bottom: 28px !important; }
-/* The line under the last button. In the sale state it starts with "$99"
-   crossed out and "$67", a size up and brighter than the small print. */
 .srs .srs-final-fine { font-size: 14px; }
-.srs-price-pair--fine .srs-was {
-  font-size: 15px;
-  color: rgba(255, 255, 255, 0.6);
-  text-decoration-thickness: 1.5px;
-}
-.srs-price-pair--fine .srs-now {
-  font-size: 18px;
-  color: var(--paper);
-  margin-left: 2px;
-}
+.srs-price-pair--fine .srs-was { font-size: 15px; color: rgba(255, 255, 255, 0.6); text-decoration-thickness: 1.5px; }
+.srs-price-pair--fine .srs-now { font-size: 18px; color: var(--paper); margin-left: 2px; }
 
-/* Footer links: full-size tap targets. The negative margin cancels the
-   padding, so the footer is no taller than before. */
-.srs .aps-footer-links a {
-  display: inline-block;
-  padding: 14px 0;
-  margin: -14px 0;
+/* Footer lines up with the page above it. */
+.srs .srs-footer { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
+.srs .srs-footer .aps-footer-inner { max-width: calc(1200px - 2 * var(--aps-gutter)); }
+.srs .aps-footer-links a { display: inline-block; padding: 14px 0; margin: -14px 0; }
+
+/* ── Buy bar fixed to the bottom of the screen ───────────── */
+
+.srs-sticky {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  background: var(--paper);
+  border-top: 1px solid var(--rule);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.08);
+  padding: 10px var(--aps-gutter) calc(10px + env(safe-area-inset-bottom));
+  transform: translateY(110%);
+  transition: transform 0.25s ease;
+}
+.srs-sticky.is-shown { transform: none; }
+.srs-sticky-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.srs-sticky-price { font-size: 16px; white-space: nowrap; }
+.srs-price-pair--sticky .srs-was { font-size: 15px; }
+.srs-price-pair--sticky .srs-now { font-size: 24px; letter-spacing: -0.03em; color: var(--accent); margin-left: 6px; }
+.srs .srs-sticky-btn { padding: 12px 20px; font-size: 15px; flex: 0 0 auto; }
+@media (prefers-reduced-motion: reduce) {
+  .srs-sticky { transition: none; }
 }
 
 /* ── Thank-you page (/screen-reset/thank-you/) ───────────── */
@@ -356,8 +685,3 @@
   .srs-thanks-login .aps-btn { width: 100%; justify-content: center; }
 }
 
-/* Subhead under "One lesson, two parts." and under the price-section
-   headline (copy added 2026-12-01). */
-.srs .srs-inside-sub { margin-top: 18px; max-width: 640px; }
-.srs .srs-pricing-sub { margin-top: 16px; max-width: 460px; }
-.srs .aps-check strong { font-weight: 700; }

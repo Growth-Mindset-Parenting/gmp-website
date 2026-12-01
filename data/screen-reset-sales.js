@@ -79,9 +79,10 @@ export const SCREEN_RESET = {
       'Stop negotiating and fighting over devices. In one weekend, sit down with your kid and build a collaborative, practical, evidence based screen agreement they can actually keep.',
     support: 'The goal is teaching a kid to put it down on their own, when you’re not in the room.',
     priceLine: {
-      // Sale state: the page shows $99 crossed out, then $67. The doc has
-      // no words after the prices.
-      sale: '',
+      // Sale state: $99 crossed out, $67, then this label. "Holiday
+      // pricing" is the sale's name everywhere (Katie, 2026-12-01); the
+      // design review asked for the reason next to the price.
+      sale: 'Holiday pricing',
       // Not in the doc (the doc only has the sale line).
       full: '$99. One payment.',
     },
@@ -122,6 +123,8 @@ export const SCREEN_RESET = {
 
   // 3. What's actually happening
   happening: {
+    // The section's name in Sean's doc, shown as the small label.
+    eyebrow: 'What’s actually happening',
     headline: 'Your kid isn’t the problem.',
     headlineAccent: 'They’re a target.',
     paragraphs: [
@@ -129,6 +132,13 @@ export const SCREEN_RESET = {
       'It’s working. Teens now average nearly 9 hours of entertainment screen time a day and get around 237 notifications daily. Meanwhile the part of their brain that handles impulse control won’t finish developing until their mid-20s.',
       'So when we leave the screens on the table and rely on willpower plus reminders, we’re asking kids to win a fight that’s rigged against them.',
       'That’s a design problem, and you can redesign it. You don’t need to throw the PlayStation in the trash. You and your kid can build agreements, routines and systems together that put them in control of the screen, instead of the other way around.',
+    ],
+    // The three numbers from paragraph 2, pulled out large (design review,
+    // 2026-12-01). Same facts and wording as the paragraph; keep in step.
+    stats: [
+      { num: '9 hours', label: 'of entertainment screen time a day, on average, for teens' },
+      { num: '237', label: 'notifications a day, give or take' },
+      { num: 'Mid-20s', label: 'when the brain’s impulse control finishes developing' },
     ],
   },
 
@@ -303,6 +313,8 @@ export const SCREEN_RESET = {
     price: { sale: PRICES.sale, full: PRICES.full },
     // Crossed out next to the price. Sale state only.
     anchor: { sale: PRICES.full, full: null },
+    // Small label above the price on the card. Sale state only.
+    label: { sale: 'Holiday pricing', full: null },
     // The doc's "Line under the list". Shown on the price card.
     note: 'Lifetime access. Go at your own pace.',
     // Each item: the name (bold) and what it is.
@@ -377,6 +389,10 @@ export const SCREEN_RESET = {
       },
     ],
   },
+
+  // The bar fixed to the bottom of the screen while no other buy button is
+  // in view (components/StickyBuyBar.jsx). Shows the price pair, then this.
+  sticky: { cta: 'Get The Screen Reset' },
 
   // 12. Bottom of page
   final: {

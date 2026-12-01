@@ -6,14 +6,22 @@ import {
 } from '../data/screen-reset-sales';
 import { SCREEN_RESET_SALE_ENDS } from '../data/launch-schedule';
 import CheckoutLink from './CheckoutLink';
+import StickyBuyBar from './StickyBuyBar';
 import SalesCountdown from './SalesCountdown';
-import { Arrow, Check, Heading, NumberedRows } from './SalesPageParts';
+import { Arrow, Heading } from './SalesPageParts';
 
 // The Screen Reset sales page. Standalone: no site Nav/Footer. Every buy
 // button goes to Kajabi checkout. Copy, prices and links live in
 // data/screen-reset-sales.js. It uses the Autopilot sales page's visual
 // system (styles/autopilot-sales.css, classes prefixed aps-); the few extras
 // this page needs are in styles/screen-reset-sales.css (prefixed srs-).
+//
+// Layout revised 2026-12-01 after a senior UX review and a course-sales
+// conversion review (Screen_Reset/Outputs/2026-12-01-design-review/): new
+// section order (the outcome right after the offer; "Is this for you?"
+// just before the price), one offer card with the price beside the
+// checklist, a guarantee badge, the stats pulled out large, and a buy bar
+// fixed to the bottom of the screen while no other buy button is in view.
 //
 // `phase` is 'sale' ($67; countdown only once the sale has an end date) or
 // 'full' ($99, no countdown). It is
@@ -51,6 +59,9 @@ export default function ScreenResetSales({ phase = 'sale' }) {
   );
 
   const faqItems = s.faq.items.filter((f) => onSale || !f.saleOnly);
+  // The FAQ opens on the biggest worry, not the first question.
+  const openFaq = Math.max(0, faqItems.findIndex((f) => /refuses/i.test(f.q)));
+  const priceLabel = t(s.pricing.label);
   const price = t(s.pricing.price);
   // The regular price, crossed out next to the sale price. null at full price.
   const anchor = t(s.pricing.anchor);
@@ -76,74 +87,90 @@ export default function ScreenResetSales({ phase = 'sale' }) {
 
       <main>
         {/* 1. Top of page */}
-        <section className="aps-wrap aps-hero">
-          <div>
+        <section className="aps-wrap srs-hero">
+          <div className="srs-hero-text">
             <p className="aps-eyebrow aps-mb-20">{s.hero.eyebrow}</p>
             <Heading as="h1" text={s.hero.headline} accent={s.hero.headlineAccent} className="aps-h1" />
-            <p className="aps-hero-sub">{s.hero.subtitle}</p>
-            <p className="aps-hero-support srs-hero-support">{s.hero.support}</p>
-            <p className={`srs-price-line${anchor ? ' srs-price-line--sale' : ''}`}>
-              <SalePrice className="srs-price-pair" />
-              {t(s.hero.priceLine) && <span>{t(s.hero.priceLine)}</span>}
-            </p>
-            <div className="aps-hero-ctas">
+            <p className="srs-hero-sub">{s.hero.subtitle}</p>
+            <p className="srs-hero-support">{s.hero.support}</p>
+            <div className="srs-hero-buy" id="hero-buy">
               <Buy location="hero" />
+              <p className={`srs-price-line${anchor ? ' srs-price-line--sale' : ''}`}>
+                <SalePrice className="srs-price-pair" />
+                {t(s.hero.priceLine) && <span className="srs-price-tag">{t(s.hero.priceLine)}</span>}
+              </p>
             </div>
-            <p className="aps-hero-recorded">{s.hero.fine}</p>
+            <ul className="srs-fine-list">
+              {s.hero.fine.split(' · ').map((x) => <li key={x}>{x}</li>)}
+            </ul>
           </div>
-          <div>
+          <div className="srs-hero-media">
             {onSale && SCREEN_RESET_SALE_ENDS != null && <SalesCountdown deadline={SCREEN_RESET_SALE_ENDS} labels={s.hero.countdown} />}
-            <div className="aps-hero-photo-wrap">
-              <img
-                src="/images/screen-reset/sean-studio.webp"
-                alt={s.hero.photoAlt}
-                width="800"
-                height="1200"
-                className="aps-photo aps-hero-photo"
-                fetchPriority="high"
-              />
-            </div>
+            <img
+              src="/images/screen-reset/sean-studio.webp"
+              alt={s.hero.photoAlt}
+              width="800"
+              height="1200"
+              className="aps-photo srs-hero-photo"
+              fetchPriority="high"
+            />
           </div>
         </section>
 
         {/* 2. If this is your house */}
-        <section className="aps-band">
+        <section className="aps-band aps-band--gap srs-band">
           <div className="aps-wrap aps-band-inner">
-            <div className="aps-split aps-pain-head">
-              <div>
+            <div className="srs-split">
+              <div className="srs-split-head">
                 <p className="aps-eyebrow aps-mb-18">{s.house.eyebrow}</p>
                 <Heading text={s.house.headline} />
               </div>
-              <div className="aps-copy">
+              <div className="aps-copy srs-copy">
                 {s.house.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
               </div>
             </div>
-            <p className="srs-lead">{s.house.rowsLead}</p>
-            <NumberedRows rows={s.house.rows} titleClass="aps-row-title aps-row-title--lg" />
-            <p className="aps-pain-closing srs-closing">{s.house.closing}</p>
+            <p className="aps-eyebrow srs-rows-lead">{s.house.rowsLead}</p>
+            <ul className="srs-pains">
+              {s.house.rows.map((r) => (
+                <li key={r.title} className="srs-pain">
+                  <h3 className="srs-pain-title">{r.title}</h3>
+                  <p className="srs-pain-text">{r.body}</p>
+                </li>
+              ))}
+            </ul>
+            <blockquote className="srs-pullquote">{s.house.closing}</blockquote>
           </div>
         </section>
 
         {/* 3. What's actually happening */}
         <section className="aps-wrap aps-section">
-          <div className="aps-split">
-            <Heading text={s.happening.headline} accent={s.happening.headlineAccent} />
-            <div className="aps-copy">
+          <div className="srs-split">
+            <div className="srs-split-head">
+              <p className="aps-eyebrow aps-mb-18">{s.happening.eyebrow}</p>
+              <Heading text={s.happening.headline} accent={s.happening.headlineAccent} />
+            </div>
+            <div className="aps-copy srs-copy">
               {s.happening.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
             </div>
           </div>
+          <ul className="srs-stats">
+            {s.happening.stats.map((x) => (
+              <li key={x.num} className="srs-stat">
+                <span className="srs-stat-num">{x.num}</span>
+                <span className="srs-stat-label">{x.label}</span>
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* 4. Introducing The Screen Reset */}
         <section className="aps-wrap aps-section">
-          <div className="aps-intro">
+          <div className="aps-intro srs-intro">
             <span className="aps-intro-stamp">{s.intro.stamp}</span>
             <p className="aps-intro-name srs-intro-name">{s.intro.name}</p>
-            <div className="aps-split aps-intro-body">
-              <p className="aps-intro-tagline">{s.intro.tagline}</p>
-              <div className="srs-intro-copy">
-                {s.intro.paragraphs.map((p, i) => <p key={i} className="aps-intro-text">{p}</p>)}
-              </div>
+            <p className="aps-intro-tagline srs-intro-tagline">{s.intro.tagline}</p>
+            <div className="srs-intro-copy">
+              {s.intro.paragraphs.map((p, i) => <p key={i} className="aps-intro-text">{p}</p>)}
             </div>
             <p className="srs-walls-lead">{s.intro.wallsLead}</p>
             <div className="srs-walls">
@@ -161,47 +188,67 @@ export default function ScreenResetSales({ phase = 'sale' }) {
           </div>
         </section>
 
-        {/* 5. What's inside */}
+        {/* 5. What changes (moved up: the outcome right after the offer) */}
+        <section className="aps-band aps-band--gap srs-band">
+          <div className="aps-wrap aps-band-inner srs-split">
+            <div className="srs-split-head">
+              <Heading text={s.changes.headline} />
+            </div>
+            <div className="aps-copy srs-copy srs-copy--lead">
+              {s.changes.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
+            </div>
+          </div>
+        </section>
+
+        {/* 6. What's inside */}
         <section id="inside" className="aps-wrap aps-section">
           <p className="aps-eyebrow aps-mb-18">{s.inside.eyebrow}</p>
           <Heading text={s.inside.headline} accent={s.inside.headlineAccent} />
           {s.inside.subhead && <p className="aps-body-17 srs-inside-sub">{s.inside.subhead}</p>}
-          {s.inside.parts.map((part) => (
-            <div key={part.label} className="aps-part">
-              <div className="aps-part-head srs-part-head">
-                <div>
-                  <p className="aps-eyebrow aps-mb-14">{part.label}</p>
-                  <h3 className="aps-part-title">{part.title}</h3>
+          <div className="srs-parts">
+            {s.inside.parts.map((part) => (
+              <div key={part.label} className="srs-part">
+                <div className="srs-part-head">
+                  <p className="aps-eyebrow">{part.label}</p>
+                  <h3 className="srs-part-title">{part.title}</h3>
+                  <p className="srs-part-intro">{part.intro}</p>
                 </div>
-                <p className="aps-body-17">{part.intro}</p>
+                <ol className="srs-part-rows">
+                  {part.rows.map((r, i) => (
+                    <li key={r.title} className="srs-part-row">
+                      <span className="srs-part-num">{i + 1}</span>
+                      <div>
+                        <h4 className="srs-part-row-title">{r.title}</h4>
+                        <p className="srs-part-row-text">{r.body}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
               </div>
-              <NumberedRows rows={part.rows} titleClass="aps-row-title" />
-            </div>
-          ))}
-          <div className="aps-split srs-also">
-            <h3 className="aps-part-title">{s.inside.also.title}</h3>
-            <ul className="aps-checklist">
-              {s.inside.also.items.map((c) => <Check key={c}>{c}</Check>)}
+            ))}
+          </div>
+          <div className="srs-also">
+            <p className="aps-eyebrow">{s.inside.also.title}</p>
+            <ul className="srs-also-list">
+              {s.inside.also.items.map((c) => <li key={c} className="srs-also-item">{c}</li>)}
             </ul>
           </div>
         </section>
 
-        {/* 6. How the weekend goes */}
-        <section className="aps-band aps-band--gap">
+        {/* 7. How it works */}
+        <section className="aps-band aps-band--gap srs-band">
           <div className="aps-wrap aps-band-inner">
             <p className="aps-eyebrow aps-mb-18">{s.weekend.eyebrow}</p>
-            <Heading text={s.weekend.headline} accent={s.weekend.headlineAccent} className="aps-h2 aps-bonus-h2" />
-            <div className="aps-bonuses">
+            <Heading text={s.weekend.headline} accent={s.weekend.headlineAccent} className="aps-h2" />
+            <ol className="srs-steps">
               {s.weekend.steps.map((step, i) => (
-                <div key={step.title} className="aps-card aps-card--paper">
-                  <div className="aps-bonus-top">
-                    <span className="aps-numeral aps-bonus-num">{String(i + 1).padStart(2, '0')}</span>
-                  </div>
-                  <h3 className="aps-card-title">{step.title}</h3>
-                  <p className="aps-card-text">{step.body}</p>
-                </div>
+                <li key={step.title} className="srs-step">
+                  <span className="aps-numeral srs-step-num">{String(i + 1).padStart(2, '0')}</span>
+                  <h3 className="srs-step-title">{step.title}</h3>
+                  <p className="srs-step-text">{step.body}</p>
+                </li>
               ))}
-            </div>
+            </ol>
             <p className="srs-weekend-closing">{s.weekend.closing}</p>
             <div className="srs-weekend-cta">
               <Buy location="weekend" />
@@ -209,22 +256,52 @@ export default function ScreenResetSales({ phase = 'sale' }) {
           </div>
         </section>
 
-        {/* 7. Is this for you? */}
+        {/* 8. About Sean */}
+        <section className="aps-wrap aps-section srs-about">
+          <div className="srs-about-text">
+            <p className="aps-eyebrow aps-mb-18">{s.about.eyebrow}</p>
+            <Heading text={s.about.headline} className="aps-h2 aps-mb-22" />
+            <div className="aps-copy srs-copy">
+              {s.about.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
+            </div>
+            <a href={s.about.link.href} className="srs-text-link" target="_blank" rel="noopener">
+              {s.about.link.label} <Arrow />
+            </a>
+          </div>
+          <div className="aps-hero-photo-wrap srs-about-media">
+            <img
+              src="/images/autopilot/sean-teaching.jpg"
+              alt={s.about.photoAlt}
+              width="1200"
+              height="1500"
+              loading="lazy"
+              className="aps-photo srs-about-photo"
+            />
+            <span className="aps-photo-chip">{s.about.photoCaption}</span>
+          </div>
+        </section>
+
+        {/* 9. Is this for you? (just before the price) */}
         <section className="aps-wrap aps-section">
-          <div className="aps-split">
-            <div>
-              <p className="aps-eyebrow aps-mb-18">{s.fit.eyebrow}</p>
-              <Heading text={s.fit.headline} className="aps-h2 srs-fit-h2" />
-              <ul className="aps-checklist aps-checklist--roomy">
-                {s.fit.items.map((c) => <Check key={c}>{c}</Check>)}
+          <p className="aps-eyebrow aps-mb-18">{s.fit.eyebrow}</p>
+          <div className="srs-fit">
+            <div className="srs-fit-card srs-fit-card--yes">
+              <h2 className="srs-fit-title">{s.fit.headline}</h2>
+              <ul className="srs-fit-list">
+                {s.fit.items.map((c) => (
+                  <li key={c} className="srs-fit-item">
+                    <span className="srs-fit-mark srs-fit-mark--yes" aria-hidden="true">✓</span>
+                    <span>{c}</span>
+                  </li>
+                ))}
               </ul>
             </div>
-            <div className="srs-not">
-              <h3 className="srs-not-title">{s.fit.notHeadline}</h3>
-              <ul className="srs-not-list">
+            <div className="srs-fit-card srs-fit-card--no">
+              <h2 className="srs-fit-title">{s.fit.notHeadline}</h2>
+              <ul className="srs-fit-list">
                 {s.fit.notItems.map((c) => (
-                  <li key={c} className="srs-not-item">
-                    <span className="srs-not-mark" aria-hidden="true">×</span>
+                  <li key={c} className="srs-fit-item">
+                    <span className="srs-fit-mark" aria-hidden="true">×</span>
                     <span>{c}</span>
                   </li>
                 ))}
@@ -233,86 +310,64 @@ export default function ScreenResetSales({ phase = 'sale' }) {
           </div>
         </section>
 
-        {/* 8. What changes */}
-        <section className="aps-ink-band aps-band--gap">
-          <div className="aps-wrap aps-band-inner aps-split">
-            <Heading text={s.changes.headline} className="aps-h2 aps-h2--on-ink" />
-            <div className="srs-ink-copy">
-              {s.changes.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
-            </div>
-          </div>
-        </section>
-
-        {/* 9. About Sean */}
-        <section className="aps-wrap aps-section aps-split aps-split--center">
-          <div className="aps-hero-photo-wrap">
-            <img
-              src="/images/autopilot/sean-teaching.jpg"
-              alt={s.about.photoAlt}
-              width="1200"
-              height="1500"
-              loading="lazy"
-              className="aps-photo aps-why-photo"
-            />
-            <span className="aps-photo-chip">{s.about.photoCaption}</span>
-          </div>
-          <div>
-            <p className="aps-eyebrow aps-mb-18">{s.about.eyebrow}</p>
-            <Heading text={s.about.headline} className="aps-h2 aps-mb-22" />
-            <div className="aps-copy">
-              {s.about.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
-            </div>
-            <a href={s.about.link.href} className="srs-text-link">
-              {s.about.link.label} <Arrow />
-            </a>
-          </div>
-        </section>
-
-        {/* 10. Price and guarantee */}
-        <section id="enroll" className="aps-wrap aps-section">
-          <div className="aps-split aps-split--center aps-split-mb-price">
-            <div>
+        {/* 10. The offer: checklist + price card, then the guarantee */}
+        <section id="enroll" className="aps-band aps-band--gap srs-band">
+          <div className="aps-wrap aps-band-inner">
+            <div className="srs-offer-head">
               <p className="aps-eyebrow aps-mb-18">{s.pricing.eyebrow}</p>
               <Heading text={s.pricing.headline} />
-              {s.pricing.subheadline && <p className="aps-body-17 srs-pricing-sub">{s.pricing.subheadline}</p>}
+              {s.pricing.subheadline && <p className="srs-offer-sub">{s.pricing.subheadline}</p>}
             </div>
-            <ul className="aps-checklist aps-checklist--roomy">
-              {s.pricing.checklist.map((c) => (
-                <Check key={c.title}>
-                  <strong>{c.title}</strong> {c.body}
-                </Check>
-              ))}
-            </ul>
-          </div>
-          <div className="aps-prices srs-prices">
-            <div className="aps-price-card aps-price-card--ink">
-              <div className="aps-price-row">
-                <span className="aps-num aps-price">{price}</span>
-                {anchor && (
-                  <s className="aps-num aps-price-anchor">
-                    <span className="aps-sr-only">Regular price </span>{anchor}
-                  </s>
-                )}
+            <div className="srs-offer">
+              <ul className="srs-offer-list">
+                {s.pricing.checklist.map((c) => (
+                  <li key={c.title} className="srs-offer-item">
+                    <span className="aps-check-mark" aria-hidden="true">✓</span>
+                    <div>
+                      <h3 className="srs-offer-item-title">{c.title.replace(/\.$/, '')}</h3>
+                      <p className="srs-offer-item-text">{c.body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <div className="srs-offer-buy" id="offer-buy">
+                <div className="srs-price-card">
+                  {priceLabel && <p className="srs-price-label">{priceLabel}</p>}
+                  <div className="aps-price-row">
+                    <span className="aps-num aps-price">{price}</span>
+                    {anchor && (
+                      <s className="aps-num aps-price-anchor">
+                        <span className="aps-sr-only">Regular price </span>{anchor}
+                      </s>
+                    )}
+                  </div>
+                  <p className="aps-price-note">{t(s.pricing.note)}</p>
+                  <Buy location="pricing" className="aps-btn aps-btn-block aps-btn-accent" />
+                  <p className="srs-price-fine">{s.pricing.fine}</p>
+                </div>
               </div>
-              <p className="aps-price-note">{t(s.pricing.note)}</p>
-              <Buy location="pricing" className="aps-btn aps-btn-block aps-btn-accent" />
             </div>
-            <p className="aps-price-fine">{s.pricing.fine}</p>
-          </div>
-          <div className="aps-guarantee srs-guarantee">
-            <div className="aps-guarantee-body">
-              <h3 className="aps-guarantee-title">{s.guarantee.heading}</h3>
-              <p><Mailto {...s.guarantee} /></p>
+            <div className="srs-guarantee">
+              <div className="srs-guarantee-badge" aria-hidden="true">
+                <span className="srs-guarantee-days">14</span>
+                <span className="srs-guarantee-unit">days</span>
+              </div>
+              <div className="srs-guarantee-body">
+                <h3 className="srs-guarantee-title">{s.guarantee.heading}</h3>
+                <p><Mailto {...s.guarantee} /></p>
+              </div>
             </div>
           </div>
         </section>
 
         {/* 11. Questions */}
-        <section className="aps-wrap aps-section">
-          <Heading text={s.faq.headline} accent={s.faq.headlineAccent} className="aps-h2 srs-faq-h2" />
+        <section className="aps-wrap aps-section srs-faq-wrap">
+          <div className="srs-split-head">
+            <Heading text={s.faq.headline} accent={s.faq.headlineAccent} className="aps-h2" />
+          </div>
           <div className="aps-faq srs-faq">
             {faqItems.map((f, i) => (
-              <details key={f.q} className="aps-faq-item" open={i === 0}>
+              <details key={f.q} className="aps-faq-item" open={i === openFaq}>
                 <summary className="aps-faq-q">
                   <h3>{f.q}</h3>
                   <span className="aps-faq-plus" aria-hidden="true">+</span>
@@ -324,7 +379,7 @@ export default function ScreenResetSales({ phase = 'sale' }) {
         </section>
 
         {/* 12. Bottom of page */}
-        <section className="aps-ink-band aps-final aps-band--gap">
+        <section id="final" className="aps-ink-band aps-final aps-band--gap">
           <div className="aps-wrap aps-band-inner aps-final-inner">
             <Heading text={s.final.headline} accent={s.final.headlineAccent} className="aps-h2 aps-h2--on-ink aps-center-h2" />
             <p className="aps-center-lede aps-center-lede--on-ink srs-final-lede">{s.final.body}</p>
@@ -338,7 +393,7 @@ export default function ScreenResetSales({ phase = 'sale' }) {
         </section>
       </main>
 
-      <footer className="aps-footer">
+      <footer className="aps-footer srs-footer">
         <div className="aps-footer-inner">
           <span>{s.footer.copyright}</span>
           <div className="aps-footer-links">
@@ -346,6 +401,14 @@ export default function ScreenResetSales({ phase = 'sale' }) {
           </div>
         </div>
       </footer>
+
+      <StickyBuyBar after="hero-buy" watch={['offer-buy', 'final']}>
+        <span className="srs-sticky-price">
+          <SalePrice className="srs-price-pair srs-price-pair--sticky" />
+          {!anchor && <strong className="aps-num">{price}</strong>}
+        </span>
+        <Buy location="sticky" className="aps-btn aps-btn-primary srs-sticky-btn">{s.sticky.cta}</Buy>
+      </StickyBuyBar>
     </div>
   );
 }
