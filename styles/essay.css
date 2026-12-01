@@ -9,8 +9,16 @@
   min-height: 100vh;
 }
 
+/* Body column: ~70 characters a line at desktop size (easy-reading range is
+   50–75). The hero uses the wider .es-wrap-wide so the page doesn't read as a
+   thin strip on big screens; paragraphs never go wider than .es-wrap. */
 .es-wrap {
-  max-width: 620px;
+  max-width: 724px;
+  margin: 0 auto;
+  padding: 0 22px;
+}
+.es-wrap-wide {
+  max-width: 924px;
   margin: 0 auto;
   padding: 0 22px;
 }
@@ -41,7 +49,6 @@
     radial-gradient(120% 60% at 100% 0%, var(--accent-soft), transparent 60%),
     var(--paper);
   padding: 28px 0 32px;
-  border-bottom: 1px solid var(--ink);
 }
 
 .es-top {
@@ -107,6 +114,7 @@
 }
 
 .es-dek {
+  max-width: 680px;
   margin: 0 0 24px;
   font: 400 19px/1.55 var(--serif-text);
   color: var(--ink-soft);
@@ -116,8 +124,7 @@
 .es-inside {
   list-style: none;
   margin: 0 0 28px;
-  padding: 0 0 28px;
-  border-bottom: 1px solid var(--rule);
+  padding: 0;
 }
 .es-inside li {
   display: flex;
@@ -170,9 +177,9 @@
 }
 
 /* ── Sections ─────────────────────────────────────────── */
+/* No divider lines: white space plus the numbered label marks each new part. */
 .es-section {
-  padding: 48px 0 56px;
-  border-bottom: 1px solid var(--rule);
+  padding: 28px 0;
 }
 
 .essay .es-label {
@@ -288,7 +295,8 @@
 /* ── Toolkit (scripts and tips) ───────────────────────── */
 .es-toolkit {
   background: var(--paper-2);
-  border-top: 1.5px solid var(--ink);
+  margin-top: 28px;
+  padding: 56px 0;
 }
 
 .essay .es-h3 {
@@ -385,10 +393,11 @@
 /* ── What comes next ──────────────────────────────────── */
 .es-next {
   background: var(--card-blush);
-  border-top: 1px solid var(--ink);
-  border-bottom: 0;
-  padding-bottom: 72px;
+  margin-top: 40px;
+  padding: 56px 0 72px;
 }
+/* Two tinted blocks in a row sit flush, with no strip of page between them. */
+.es-toolkit + .es-next { margin-top: 0 !important; }
 .es-next p { color: var(--ink-soft); }
 
 .es-section .es-cta-lead {
@@ -415,9 +424,44 @@
   color: var(--ink-mute);
 }
 
+/* ── Links inside the essay (citations) ───────────────── */
+.es-section a:not(.gmp-btn) {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+/* ── Sources (after the closing section) ──────────────── */
+.es-sources {
+  padding: 40px 0 56px;
+}
+.essay .es-sources h2 {
+  margin: 0 0 16px;
+  font: 600 12px/1 var(--sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+.es-sources ol {
+  margin: 0;
+  padding-left: 20px;
+}
+.essay .es-sources li {
+  margin: 0 0 10px;
+  font: 400 14px/1.55 var(--sans);
+  color: var(--ink-soft);
+}
+.es-sources a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
 @media (min-width: 720px) {
   .es-hero { padding: 36px 0 44px; }
-  .es-section { padding: 64px 0 72px; }
+  .es-section { padding: 36px 0; }
+  .es-toolkit { margin-top: 36px; padding: 72px 0; }
+  .es-next { margin-top: 56px; padding: 72px 0 88px; }
   .es-section p,
-  .es-section li { font-size: 20px; }
+  .es-section li { font-size: 21px; }
 }

@@ -23,6 +23,9 @@ export const AUTOPILOT_SALES_BANNER = {
 // pencil banner and popup (never, while PROMOS_OFF is null). `null` means no
 // banner.
 export function essayBannerAt(essay, now = Date.now()) {
+  // Essays about another program (e.g. screens → The Screen Reset) skip the
+  // Autopilot banner by setting noAutopilotBanner.
+  if (essay.noAutopilotBanner) return null;
   if (PROMOS_OFF && now >= PROMOS_OFF) return null;
   if (autopilotPageAt(now) === 'sales') {
     return { href: essay.salesBannerHref, image: AUTOPILOT_SALES_BANNER };
@@ -34,6 +37,10 @@ export function essayBannerAt(essay, now = Date.now()) {
 // Enroll in Autopilot (same clock as the banner above). `next` is the essay's
 // closing section, which holds both links.
 export function essayCtaAt(next, now = Date.now()) {
+  // A closing section with its own fixed button (not Autopilot) keeps it always.
+  if (next.fixedCta) {
+    return { lead: next.ctaLead, label: next.ctaLabel, href: next.ctaHref };
+  }
   if (autopilotPageAt(now) === 'sales') {
     return {
       lead: 'Enrollment is open through Monday, October 12 at 10pm Central.',

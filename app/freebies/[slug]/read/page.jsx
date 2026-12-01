@@ -5,6 +5,7 @@ import { CAPABLE_ESSAY } from '../../../../content/essays/capable';
 import { COLLAPSING_CRUELTY_ESSAY } from '../../../../content/essays/collapsing-cruelty';
 import { FIVE_MINUTE_MEETING_ESSAY } from '../../../../content/essays/five-minute-meeting';
 import { SIX_MIDDLE_SKILLS_ESSAY } from '../../../../content/essays/six-middle-skills';
+import { SCREENS_ESSAY } from '../../../../content/essays/screens';
 import '../../../../styles/essay.css';
 
 // Web versions of freebie essays, keyed by the freebie slug.
@@ -14,6 +15,7 @@ const ESSAYS = {
   'collapsing-cruelty': COLLAPSING_CRUELTY_ESSAY,
   'five-minute-meeting': FIVE_MINUTE_MEETING_ESSAY,
   'six-middle-skills': SIX_MIDDLE_SKILLS_ESSAY,
+  screens: SCREENS_ESSAY,
 };
 
 // Only the slugs above get a /read/ page; anything else 404s.
@@ -46,11 +48,17 @@ export async function generateMetadata({ params }) {
   };
 }
 
-// ==text== becomes an orange highlight; **text** becomes bold.
+// ==text== becomes an orange highlight; **text** becomes bold; *text* italic;
+// [text](https://…) becomes a link that opens in a new tab (used for citations).
 function inline(text) {
-  return text.split(/(==[^=]+==|\*\*[^*]+\*\*)/g).map((part, i) => {
+  return text.split(/(==[^=]+==|\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\(https?:[^)\s]+\))/g).map((part, i) => {
     if (part.startsWith('==')) return <mark key={i}>{part.slice(2, -2)}</mark>;
     if (part.startsWith('**')) return <strong key={i}>{part.slice(2, -2)}</strong>;
+    if (part.length > 2 && part.startsWith('*') && part.endsWith('*')) return <em key={i}>{part.slice(1, -1)}</em>;
+    const link = part.match(/^\[([^\]]+)\]\((https?:[^)\s]+)\)$/);
+    if (link) {
+      return <a key={i} href={link[2]} target="_blank" rel="noopener noreferrer">{link[1]}</a>;
+    }
     return part;
   });
 }
@@ -190,7 +198,7 @@ export default function EssayPage({ params }) {
       <div className="es-progress" aria-hidden="true" />
 
       <header className="es-hero">
-        <div className="es-wrap">
+        <div className="es-wrap-wide">
           <div className="es-top">
             <Link href="/" className="es-brand">
               <span className="es-logo">GMP</span>
@@ -231,7 +239,7 @@ export default function EssayPage({ params }) {
             </p>
             <Heading s={n} />
             {n.blocks.map((b, i) => <Block key={i} b={b} />)}
-            <p className="es-cta-lead">{cta.lead}</p>
+            {cta.lead && <p className="es-cta-lead">{cta.lead}</p>}
             <a href={cta.href} className="gmp-btn gmp-btn-primary es-cta">
               {cta.label} <span aria-hidden="true">→</span>
             </a>
@@ -240,6 +248,17 @@ export default function EssayPage({ params }) {
             <p className="es-colophon">{n.colophon}</p>
           </div>
         </section>
+
+        {e.sources && (
+          <section className="es-sources">
+            <div className="es-wrap">
+              <h2>Sources</h2>
+              <ol>
+                {e.sources.map((t) => <li key={t}>{inline(t)}</li>)}
+              </ol>
+            </div>
+          </section>
+        )}
       </article>
     </main>
   );
