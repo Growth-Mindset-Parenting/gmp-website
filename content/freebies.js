@@ -277,6 +277,45 @@ export const FREEBIES = {
     metaTitle: 'Collapsing Cruelty: How to Stop Sibling Cruelty (Free Essay for Parents)',
     metaDescription: 'A free essay for parents of middle schoolers: why sibling cruelty keeps paying off, and how to interrupt, separate and follow through without escalating. Scripts included.',
   },
+  'screens': {
+    slug: 'screens',
+    kitFormId: '10269723', // Kit form "Freebie: Screens" (created 2026-12-01)
+    pdfUrl: null, // no PDF; the essay is read on the web
+    readUrl: '/freebies/screens/read/', // shown in the "You're in" popup
+    title: '5 Things Every Parent Should Know About Screens',
+    heroEyebrow: 'Free essay · For parents of middle schoolers',
+    heroHeadline: 'Panic isn’t practical. Ignoring screens isn’t either.',
+    heroHeadlineItalic: 'Ignoring screens isn’t either.',
+    heroSubhead: 'The headlines have us scared, and the daily fights over devices have us worn out. This free essay cuts through both: what the research really says, which patterns actually matter, and five things to know before you set your family’s screen rules.',
+    microCopy: `Free. Part of my ${COMMUNITY_SIZE} community and counting.`,
+    microCopyBold: COMMUNITY_SIZE,
+    painPoints: [
+      '“Put it down. I’m not asking again.”',
+      '“You’ve been on that thing all day.”',
+      '“Fine. No phone for a week.”',
+      '“Everything I read says it’s ruining their brain.”',
+    ],
+    painPointsCloser: '…then this essay was written for you.',
+    painPointsCloserItalic: 'you',
+    outcomesHeading: 'What changes when you see screens clearly.',
+    outcomesHeadingItalic: 'see screens clearly',
+    outcomes: [
+      { title: 'Less panic, more perspective', description: 'You know what the research actually says, so the scariest headline stops setting your family’s rules.' },
+      { title: 'You know which patterns to watch', description: 'Devices at bedtime, compulsive use, screens that crowd out sleep and friends. Not just the minute count.' },
+      { title: 'Heavy use starts to make sense', description: 'You ask what the screen is giving your kid, and build more of that into real life instead of just taking it away.' },
+      { title: 'Rules the whole family can live with', description: 'Consistent boundaries that start with your own habits, instead of using the phone as a reward or a punishment.' },
+    ],
+    seanHeading: 'Fourteen years in room 201. Three sons at home.',
+    seanHeadingItalic: 'room 201',
+    seanBio: 'I taught middle-school English for fourteen years before I had three boys of my own. I don’t need to stop my son from texting his friends or playing games. I need lines clear enough that screens don’t take over his friendships or our relationship. This essay is where that starts.',
+    modalEyebrow: 'Screens · free essay',
+    coverTitle: '5 things every parent should know about screens',
+    coverTitleItalic: 'screens',
+    coverDescriptor: 'What the research really says, and what to do with it.',
+    pageCount: '4 min read',
+    metaTitle: '5 Things Every Parent Should Know About Screens (Free Essay)',
+    metaDescription: 'A free essay for parents of tweens and middle schoolers: what the research really says about screens, which patterns matter more than minutes, and how to set family rules that stick.',
+  },
 };
 
 export function getFreebie(slug) {
