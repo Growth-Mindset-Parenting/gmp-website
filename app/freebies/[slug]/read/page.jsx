@@ -63,7 +63,24 @@ function inline(text) {
   });
 }
 
-function Block({ b }) {
+// Read time, worked out the same way as the blog posts
+// (scripts/newsletter-parse.mjs): words ÷ 200, rounded, at least 2.
+function readMinutes(e) {
+  const strings = [];
+  const add = (v) => {
+    if (typeof v === 'string') strings.push(v);
+    else if (Array.isArray(v)) v.forEach(add);
+    else if (v && typeof v === 'object') Object.values(v).forEach(add);
+  };
+  [...e.sections, e.next].forEach((s) => {
+    add([s.headingLead, s.headingItalic, s.headingTail]);
+    s.blocks.forEach((b) => add([b.text, b.items]));
+  });
+  const words = strings.join(' ').split(/\s+/).filter(Boolean).length;
+  return Math.max(2, Math.round(words / 200));
+}
+
+function Block({ b, drop = false }) {
   switch (b.type) {
     case 'strong':
       return <p className="es-strong">{inline(b.text)}</p>;
@@ -137,7 +154,7 @@ function Block({ b }) {
         </ol>
       );
     default:
-      return <p>{inline(b.text)}</p>;
+      return <p className={drop ? 'es-dropcap' : undefined}>{inline(b.text)}</p>;
   }
 }
 
@@ -153,7 +170,9 @@ function Heading({ s }) {
   );
 }
 
-function Section({ s, className = '' }) {
+function Section({ s, className = '', dropCap = false }) {
+  // The essay's first plain paragraph gets the big first letter, like the blog.
+  const dropAt = dropCap ? s.blocks.findIndex((b) => !b.type || b.type === 'p') : -1;
   return (
     <section className={`es-section ${className}`}>
       <div className="es-wrap">
@@ -164,7 +183,7 @@ function Section({ s, className = '' }) {
           </p>
         )}
         <Heading s={s} />
-        {s.blocks.map((b, i) => <Block key={i} b={b} />)}
+        {s.blocks.map((b, i) => <Block key={i} b={b} drop={i === dropAt} />)}
       </div>
     </section>
   );
@@ -206,7 +225,7 @@ export default function EssayPage({ params }) {
             </Link>
             <span className="es-kind">an essay</span>
           </div>
-          <p className="es-eyebrow">{e.eyebrow}</p>
+          <p className="es-eyebrow">Free resource · {readMinutes(e)} min read</p>
           <h1 className="es-h1">
             {e.titleLead} <em>{e.titleItalic}</em>
           </h1>
@@ -225,11 +244,12 @@ export default function EssayPage({ params }) {
               </picture>
             </a>
           )}
+          <div className="es-head-rule" aria-hidden="true" />
         </div>
       </header>
 
       <article>
-        {e.sections.map((s, i) => <Section key={i} s={s} className={s.className} />)}
+        {e.sections.map((s, i) => <Section key={i} s={s} className={s.className} dropCap={i === 0} />)}
 
         <section className="es-section es-next">
           <div className="es-wrap">

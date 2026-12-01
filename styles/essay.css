@@ -47,7 +47,7 @@
   background:
     radial-gradient(120% 60% at 100% 0%, var(--accent-soft), transparent 60%),
     var(--paper);
-  padding: 28px 0 32px;
+  padding: 28px 0 12px;
 }
 
 .es-top {
@@ -82,19 +82,38 @@
 .es-eyebrow {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   margin: 0 0 14px;
   font: 600 12px/1 var(--sans);
-  letter-spacing: 0.2em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--ink-mute);
+  color: var(--accent);
 }
 .es-eyebrow::before {
   content: '';
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+/* One line under the header, like the blog posts (.v6-article-head). */
+.es-head-rule {
+  margin-top: 36px;
+  border-top: 1.5px solid var(--ink);
+}
+
+/* Big first letter on the first paragraph, same as the blog
+   (.v6-article-body p:first-child::first-letter). */
+.es-section .es-dropcap::first-letter {
+  font-family: var(--serif-italic);
+  font-style: italic;
+  font-weight: 500;
+  float: left;
+  font-size: 5.2em;
+  line-height: 0.85;
+  padding: 8px 14px 0 0;
+  color: var(--accent);
 }
 
 .es-h1 {
@@ -460,7 +479,7 @@
 @media (min-width: 720px) {
   .es-wrap,
   .es-wrap-wide { padding: 0 56px; }
-  .es-hero { padding: 36px 0 44px; }
+  .es-hero { padding: 36px 0 20px; }
   .es-section { padding: 36px 0; }
   .es-toolkit { margin-top: 36px; padding: 72px 0; }
   .es-next { margin-top: 56px; padding: 72px 0 88px; }
