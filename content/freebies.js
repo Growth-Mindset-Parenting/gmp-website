@@ -12,6 +12,8 @@ export const FREEBIES = {
     slug: '4s-flowchart',
     kitFormId: '9666050', // Kit form "Freebie: 4S Flowchart"
     pdfUrl: '/downloads/4s-flowchart-mobile.pdf',
+    readUrl: '/freebies/4s-flowchart/read/', // shown in the "You're in" popup
+    readLabel: 'Read the guide',
     title: 'The 4S Flowchart',
     heroHeadline: 'Feelings aren’t facts. They’re information.',
     heroHeadlineItalic: 'They’re information.',
@@ -89,6 +91,8 @@ export const FREEBIES = {
     slug: 'release-replay-repair-return',
     kitFormId: '9672219', // Kit form "Freebie: Release, Replay, Repair, Return"
     pdfUrl: '/downloads/release-replay-repair-return.pdf',
+    readUrl: '/freebies/release-replay-repair-return/read/', // shown in the "You're in" popup
+    readLabel: 'Read the guide',
     title: 'Release, Replay, Repair, Return',
     heroHeadline: 'Relationships aren’t defined by the fights. It’s built during the repair.',
     heroHeadlineItalic: 'repair',
@@ -166,6 +170,8 @@ export const FREEBIES = {
     slug: 'emotional-literacy',
     kitFormId: '9852097', // Kit form "Freebie: Emotional Literacy for Kids"
     pdfUrl: '/downloads/emotional-literacy-for-kids.pdf',
+    readUrl: '/freebies/emotional-literacy/read/', // shown in the "You're in" popup
+    readLabel: 'Read the guide',
     title: 'Emotional Literacy for Kids',
     heroEyebrow: 'Free guide · For middle schoolers', // this guide is for the kid, not the parent
     heroHeadline: 'Nobody controls everything they feel. Everyone controls what they do next.',

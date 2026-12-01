@@ -6,6 +6,9 @@ import { COLLAPSING_CRUELTY_ESSAY } from '../../../../content/essays/collapsing-
 import { FIVE_MINUTE_MEETING_ESSAY } from '../../../../content/essays/five-minute-meeting';
 import { SIX_MIDDLE_SKILLS_ESSAY } from '../../../../content/essays/six-middle-skills';
 import { SCREENS_ESSAY } from '../../../../content/essays/screens';
+import { FOUR_S_FLOWCHART_ESSAY } from '../../../../content/essays/4s-flowchart';
+import { RELEASE_REPLAY_REPAIR_RETURN_ESSAY } from '../../../../content/essays/release-replay-repair-return';
+import { EMOTIONAL_LITERACY_ESSAY } from '../../../../content/essays/emotional-literacy';
 import '../../../../styles/essay.css';
 
 // Web versions of freebie essays, keyed by the freebie slug.
@@ -16,6 +19,9 @@ const ESSAYS = {
   'five-minute-meeting': FIVE_MINUTE_MEETING_ESSAY,
   'six-middle-skills': SIX_MIDDLE_SKILLS_ESSAY,
   screens: SCREENS_ESSAY,
+  '4s-flowchart': FOUR_S_FLOWCHART_ESSAY,
+  'release-replay-repair-return': RELEASE_REPLAY_REPAIR_RETURN_ESSAY,
+  'emotional-literacy': EMOTIONAL_LITERACY_ESSAY,
 };
 
 // Only the slugs above get a /read/ page; anything else 404s.
@@ -74,7 +80,9 @@ function readMinutes(e) {
   };
   [...e.sections, e.next].forEach((s) => {
     add([s.headingLead, s.headingItalic, s.headingTail]);
-    s.blocks.forEach((b) => add([b.text, b.items]));
+    // Every field of a block except its type and labels counts (text, items,
+    // say/not lists, card rows, notes).
+    s.blocks.forEach((b) => add(Object.entries(b).filter(([k]) => !['type', 'label', 'sayLabel', 'notLabel'].includes(k)).map(([, v]) => v)));
   });
   const words = strings.join(' ').split(/\s+/).filter(Boolean).length;
   return Math.max(2, Math.round(words / 200));
@@ -105,7 +113,7 @@ function Block({ b, drop = false }) {
     case 'asks':
       return (
         <ul className="es-asks">
-          {b.items.map((t) => <li key={t}>{t}</li>)}
+          {b.items.map((t) => <li key={t}><span>{inline(t)}</span></li>)}
         </ul>
       );
     case 'h3':
@@ -152,6 +160,56 @@ function Block({ b, drop = false }) {
         <ol className="es-followup">
           {b.items.map((t) => <li key={t}>{t}</li>)}
         </ol>
+      );
+    case 'lede':
+      return <p className="es-lede">{inline(b.text)}</p>;
+    case 'kidq':
+      return <p className="es-kidq">{b.text}</p>;
+    case 'note':
+      return (
+        <div className="es-note">
+          {b.label && <p className="es-note-label">{b.label}</p>}
+          {(b.paras || [b.text]).map((t) => <p key={t}>{inline(t)}</p>)}
+        </div>
+      );
+    case 'step':
+      return (
+        <div className="es-step">
+          <p className="es-step-title"><span className="es-step-num">{b.num}</span>{b.title}</p>
+          {b.sub && <p className="es-step-sub">{inline(b.sub)}</p>}
+        </div>
+      );
+    case 'say':
+      return (
+        <div className="es-say">
+          <p className="es-say-label">{b.sayLabel || 'What to say'}</p>
+          <ul className="es-say-yes">
+            {b.say.map((t) => <li key={t}>{t}</li>)}
+          </ul>
+          <p className="es-say-label">{b.notLabel || 'What not to say'}</p>
+          <ul className="es-say-no">
+            {b.not.map((t) => <li key={t}>{t}</li>)}
+          </ul>
+        </div>
+      );
+    case 'cards':
+      return (
+        <div className="es-cards">
+          {b.items.map((c) => (
+            <div key={c.title || c.label} className="es-card">
+              {c.label && <p className="es-card-label">{c.label}</p>}
+              {c.title && <p className="es-card-title">{c.title}</p>}
+              {c.sub && <p className="es-card-sub">{c.sub}</p>}
+              {(c.rows || []).map((r) => (
+                <div key={r.k} className="es-card-row">
+                  <p className="es-card-k">{r.k}</p>
+                  <p className="es-card-v">{inline(r.v)}</p>
+                </div>
+              ))}
+              {(c.paras || []).map((t) => <p key={t}>{inline(t)}</p>)}
+            </div>
+          ))}
+        </div>
       );
     default:
       return <p className={drop ? 'es-dropcap' : undefined}>{inline(b.text)}</p>;
@@ -213,7 +271,7 @@ export default function EssayPage({ params }) {
   const cta = essayCtaAt(n);
 
   return (
-    <main className="essay">
+    <main className={e.forKids ? 'essay essay-kids' : 'essay'}>
       <div className="es-progress" aria-hidden="true" />
 
       <header className="es-hero">
@@ -223,7 +281,7 @@ export default function EssayPage({ params }) {
               <span className="es-logo">GMP</span>
               Growth Mindset Parenting
             </Link>
-            <span className="es-kind">an essay</span>
+            <span className="es-kind">{e.kind || 'an essay'}</span>
           </div>
           <p className="es-eyebrow">Free resource · {readMinutes(e)} min read</p>
           <h1 className="es-h1">

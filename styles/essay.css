@@ -484,3 +484,143 @@
   .es-section p,
   .es-section li { font-size: 20px; } /* same size as the blog posts */
 }
+
+/* ── Blocks for the PDF-converted guides (4S, Repair, Emotional Literacy) ── */
+.es-section .es-lede {
+  margin: -6px 0 22px;
+  font: italic 400 21px/1.4 var(--serif-italic);
+  color: var(--ink-soft);
+}
+
+.es-section .es-kidq {
+  margin: 26px 0 8px;
+  font: italic 500 21px/1.35 var(--serif-italic);
+  color: var(--accent);
+}
+
+.es-note {
+  margin: 8px 0 26px;
+  padding: 16px 18px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  background: var(--paper-2);
+}
+.es-section .es-note p {
+  margin: 0 0 10px;
+  font: 400 17px/1.55 var(--serif-text);
+  color: var(--ink-soft);
+}
+.es-section .es-note p:last-child { margin-bottom: 0; }
+.es-section .es-note .es-note-label {
+  margin-bottom: 8px;
+  font: 600 12px/1 var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.es-step { margin: 34px 0 14px; }
+.es-section .es-step-title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 0 6px;
+  font: 800 26px/1.15 var(--sans);
+  letter-spacing: -0.02em;
+}
+.es-step-num {
+  font: italic 400 24px/1 var(--serif-italic);
+  color: var(--accent);
+}
+.es-section .es-step-sub {
+  margin: 0;
+  font: italic 400 19px/1.4 var(--serif-italic);
+  color: var(--ink-soft);
+}
+
+.es-say {
+  margin: 8px 0 22px;
+  padding: 18px 20px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+}
+.es-section .es-say-label {
+  margin: 0 0 10px;
+  font: 600 12px/1 var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.es-say-yes,
+.es-say-no {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+}
+.es-section .es-say-yes li,
+.es-section .es-say-no li {
+  position: relative;
+  margin: 0 0 8px;
+  padding-left: 24px;
+  font: italic 18px/1.4 var(--serif-italic);
+}
+.es-say-yes li::before,
+.es-say-no li::before {
+  position: absolute;
+  left: 2px;
+  font-style: normal;
+}
+.es-say-yes li::before { content: '✓'; color: var(--accent); font-weight: 700; }
+.es-section .es-say-no li { color: var(--ink-mute); text-decoration: line-through; }
+.es-say-no li::before { content: '×'; color: var(--ink-mute); }
+
+.es-cards {
+  display: grid;
+  gap: 12px;
+  margin: 8px 0 26px;
+}
+.es-card {
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: var(--paper-2);
+}
+.es-section .es-card p { margin: 0 0 10px; font-size: 17px; line-height: 1.55; }
+.es-section .es-card p:last-child { margin-bottom: 0; }
+.es-section .es-card .es-card-label {
+  margin-bottom: 6px;
+  font: 600 12px/1 var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.es-section .es-card .es-card-title {
+  margin-bottom: 4px;
+  font: 800 22px/1.2 var(--sans);
+  letter-spacing: -0.01em;
+}
+.es-section .es-card .es-card-sub {
+  font: italic 400 17px/1.35 var(--serif-italic);
+  color: var(--accent);
+}
+.es-section .es-card .es-card-k {
+  margin: 12px 0 2px;
+  font: 600 11px/1 var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+/* ── Written for kids: bigger, plainer, more room (Emotional Literacy) ── */
+/* Body copy only: plain paragraphs and list items, never labels, bylines or
+   the closing CTA (those have their own classes). */
+.essay-kids .es-section p:not([class]),
+.essay-kids .es-section p.es-dropcap,
+.essay-kids .es-section li { font-size: 21px; line-height: 1.6; }
+.essay-kids .es-dek { font-size: 21px; }
+.essay-kids .es-section .es-kidq { font-size: 23px; }
+.essay-kids .es-section .es-card p { font-size: 19px; }
+.essay-kids .es-section .es-card .es-card-title { font-size: 26px; }
+.essay-kids .es-section .es-card .es-card-sub { font-size: 19px; }
+.essay-kids .es-section .es-card .es-card-k,
+.essay-kids .es-section .es-card .es-card-label { font-size: 12px; }
+.essay-kids .es-cards { gap: 16px; }
