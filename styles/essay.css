@@ -409,7 +409,7 @@
 
 /* ── What comes next ──────────────────────────────────── */
 .es-next {
-  background: var(--card-blush);
+  background: var(--paper); /* plain, like the blog posts (no peach band) */
   margin-top: 40px;
   padding: 56px 0 72px;
 }
