@@ -225,10 +225,13 @@ export const SCREEN_RESET = {
     ],
     also: {
       title: 'Also included',
+      // Each doc line split into a bold name + the rest of the same words
+      // (Katie, 2026-12-01: "these are big value drivers"). Read together
+      // they are the doc's lines word for word.
       items: [
-        'The family agreement worksheet, to fill in together while you watch',
-        'A parent resource guide covering settings, tools and where to go for more help',
-        '3 parent-only podcast episodes on the harder conversations and how to make the agreement stick',
+        { icon: 'worksheet', title: 'The family agreement worksheet', body: 'To fill in together while you watch.' },
+        { icon: 'guide', title: 'A parent resource guide', body: 'Covering settings, tools and where to go for more help.' },
+        { icon: 'podcast', title: '3 parent-only podcast episodes', body: 'On the harder conversations and how to make the agreement stick.' },
       ],
     },
   },

@@ -28,6 +28,20 @@ import { Arrow, Heading } from './SalesPageParts';
 // worked out once per render in app/screen-reset/page.jsx and passed down, so
 // the price, the links and the copy always agree with each other.
 
+// Small line icons for the three "Also included" cards.
+const ICON = { width: 26, height: 26, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round' };
+const BONUS_ICONS = {
+  worksheet: (
+    <svg {...ICON}><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M9 8h6M9 12h6M9 16h3" /></svg>
+  ),
+  guide: (
+    <svg {...ICON}><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z" /><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" /></svg>
+  ),
+  podcast: (
+    <svg {...ICON}><path d="M4 15v-3a8 8 0 0 1 16 0v3" /><rect x="3" y="14" width="4" height="7" rx="1.5" /><rect x="17" y="14" width="4" height="7" rx="1.5" /></svg>
+  ),
+};
+
 function Mailto({ before, email, after }) {
   return (
     <>
@@ -168,22 +182,30 @@ export default function ScreenResetSales({ phase = 'sale' }) {
           <div className="aps-intro srs-intro">
             <span className="aps-intro-stamp">{s.intro.stamp}</span>
             <p className="aps-intro-name srs-intro-name">{s.intro.name}</p>
-            <p className="aps-intro-tagline srs-intro-tagline">{s.intro.tagline}</p>
-            <div className="srs-intro-copy">
-              {s.intro.paragraphs.map((p, i) => <p key={i} className="aps-intro-text">{p}</p>)}
-            </div>
-            <p className="srs-walls-lead">{s.intro.wallsLead}</p>
-            <div className="srs-walls">
-              {s.intro.walls.map((w) => (
-                <div key={w.title} className="srs-wall">
-                  <h3 className="srs-wall-title">{w.title}</h3>
-                  <p className="srs-wall-text">{w.body}</p>
+            {/* Two columns (Katie picked this layout, 2026-12-01): the why on
+                the left, the four walls and the button on the right. */}
+            <div className="srs-intro-grid">
+              <div>
+                <p className="aps-intro-tagline srs-intro-tagline">{s.intro.tagline}</p>
+                <div className="srs-intro-copy">
+                  {s.intro.paragraphs.map((p, i) => <p key={i} className="aps-intro-text">{p}</p>)}
                 </div>
-              ))}
-            </div>
-            <div className="aps-intro-cta srs-intro-cta">
-              <Buy location="intro" className="aps-btn aps-btn-accent aps-btn-17" />
-              <span className="aps-intro-note">{s.intro.note}</span>
+              </div>
+              <div>
+                <p className="srs-walls-lead">{s.intro.wallsLead}</p>
+                <div className="srs-walls">
+                  {s.intro.walls.map((w) => (
+                    <div key={w.title} className="srs-wall">
+                      <h3 className="srs-wall-title">{w.title}</h3>
+                      <p className="srs-wall-text">{w.body}</p>
+                    </div>
+                  ))}
+                </div>
+                <div className="srs-intro-cta">
+                  <Buy location="intro" className="aps-btn aps-btn-accent aps-btn-17" />
+                  <span className="aps-intro-note">{s.intro.note}</span>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -230,7 +252,14 @@ export default function ScreenResetSales({ phase = 'sale' }) {
           <div className="srs-also">
             <p className="aps-eyebrow">{s.inside.also.title}</p>
             <ul className="srs-also-list">
-              {s.inside.also.items.map((c) => <li key={c} className="srs-also-item">{c}</li>)}
+              {s.inside.also.items.map((c) => (
+                <li key={c.title} className="srs-also-item">
+                  <span className="srs-also-icon" aria-hidden="true">{BONUS_ICONS[c.icon]}</span>
+                  <span className="srs-also-tag">Included</span>
+                  <h3 className="srs-also-title">{c.title}</h3>
+                  <p className="srs-also-text">{c.body}</p>
+                </li>
+              ))}
             </ul>
           </div>
         </section>

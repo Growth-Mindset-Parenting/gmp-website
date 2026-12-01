@@ -205,13 +205,31 @@
 
 /* ── 4. Introducing ──────────────────────────────────────── */
 
-.srs .srs-intro-name { font-size: clamp(46px, 9.4vw, 118px); overflow-wrap: normal; margin-bottom: 16px !important; }
-.srs .srs-intro-tagline {
-  border-top: 1px solid rgba(255, 255, 255, 0.22);
-  padding-top: clamp(20px, 2.5vw, 28px);
-  margin-bottom: clamp(20px, 2.5vw, 28px) !important;
+.srs .srs-intro-name {
+  font-size: clamp(46px, 9.4vw, 118px);
+  overflow-wrap: normal;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  padding-bottom: clamp(20px, 2.5vw, 28px);
+  margin-bottom: clamp(24px, 3vw, 32px) !important;
 }
-.srs-intro-copy { max-width: 40em; }
+/* Option 1 (Katie, 2026-12-01): the why on the left; the four walls as a
+   2×2 grid with the button under them on the right. */
+.srs-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(32px, 4vw, 56px);
+  align-items: start;
+}
+.srs .srs-intro-tagline { margin-bottom: clamp(18px, 2.2vw, 24px) !important; }
+.srs-intro-grid .srs-walls { grid-template-columns: 1fr 1fr; }
+.srs-intro-grid .srs-walls-lead { margin-top: 6px !important; }
+@media (max-width: 899px) {
+  .srs-intro-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .srs-intro-grid .srs-walls-lead { margin-top: 32px !important; }
+}
+@media (max-width: 560px) {
+  .srs-intro-grid .srs-walls { grid-template-columns: minmax(0, 1fr); }
+}
 .srs-intro-copy .aps-intro-text { margin-bottom: 16px !important; }
 .srs-intro-copy .aps-intro-text:last-child { margin-bottom: 0 !important; }
 .srs-walls-lead {
@@ -236,7 +254,13 @@
 }
 .srs-wall-title { font-size: 22px; color: var(--paper); margin-bottom: 6px !important; }
 .srs-wall-text { font-size: 15.5px; line-height: 1.5; color: rgba(255, 255, 255, 0.82); }
-.srs-intro-cta { margin-top: clamp(28px, 3.5vw, 40px); }
+.srs-intro-cta {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
 @media (max-width: 560px) {
   .srs .srs-intro { padding: 26px 22px; border-radius: 18px; }
 }
@@ -290,33 +314,56 @@
 .srs-part-row-title { font-size: 18px; letter-spacing: -0.015em; margin-bottom: 6px !important; }
 .srs-part-row-text { font-size: 15.5px; line-height: 1.55; color: var(--ink-soft); }
 
-/* "Also included": a compact strip, not a second checklist. */
-.srs-also { margin-top: clamp(28px, 3.5vw, 40px); }
+/* "Also included": three bonus cards, each with an icon, an "Included"
+   tag and a bold name, so they read as value, not as a footnote. */
+.srs-also { margin-top: clamp(36px, 4.5vw, 56px); }
 .srs-also-list {
   margin-top: 14px !important;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-  gap: 12px;
+  gap: clamp(14px, 2vw, 20px);
 }
 .srs-also-item {
-  background: var(--card-sage);
-  border-radius: 14px;
-  padding: 16px 18px;
-  font-size: 15.5px;
-  line-height: 1.45;
-  color: var(--ink);
   position: relative;
-  padding-left: 44px;
+  background: var(--card-sage);
+  border: 1.5px solid var(--ink);
+  border-radius: 20px;
+  padding: 24px 24px 26px;
+  box-shadow: 0 6px 0 var(--ink);
 }
-.srs-also-item::before {
-  content: '+';
-  position: absolute;
-  left: 18px;
-  top: 14px;
-  font-weight: 800;
-  font-size: 18px;
+.srs-also-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
   color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
 }
+.srs-also-tag {
+  position: absolute;
+  top: 24px;
+  right: 22px;
+  background: var(--accent);
+  color: var(--paper);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 5px 9px;
+  border-radius: 999px;
+}
+.srs-also-title {
+  font-size: clamp(20px, 1.9vw, 23px);
+  line-height: 1.15 !important;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px !important;
+  text-wrap: balance;
+}
+.srs-also-text { font-size: 15.5px; line-height: 1.5; color: var(--ink-soft); }
 
 /* ── 7. How it works ─────────────────────────────────────── */
 
