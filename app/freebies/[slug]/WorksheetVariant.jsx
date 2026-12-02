@@ -55,7 +55,7 @@ export default function WorksheetVariant({ freebie }) {
           </div>
           <div className="ws-cover-bottom">
             <span className="ws-cover-author">Sean Kane</span>
-            <span className="ws-cover-pages">{freebie.pageCount}</span>
+            <span className="ws-cover-pages">{freebie.readTime}</span>
           </div>
         </div>
       </section>

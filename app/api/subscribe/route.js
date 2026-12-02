@@ -1,43 +1,19 @@
 import { NextResponse } from 'next/server';
+import { getFreebie } from '../../../content/freebies';
 
 const KIT_API_SECRET = process.env.KIT_API_SECRET;
 const PINTEREST_TAG_ID = 20631704;
 const UTM_FIELDS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
 
-// Kit form IDs — one dedicated form per freebie (best practice: the form's
-// incentive email delivers that freebie's PDF). A null value means "not
-// launchable yet": the API rejects the subscribe (and page.jsx 404s the page)
-// rather than sending someone to a form that doesn't deliver.
-//   six-middle-skills: reuses the existing "Website_Middle Skills Field Guide"
-//   form (already the right magnet, already delivers).
-//   4s-flowchart / five-minute-meeting / release-replay-repair-return: Katie is
-//   creating fresh dedicated forms — paste each real form ID here when ready.
-const FREEBIE_FORMS = {
-  '4s-flowchart': '9666050',
-  'five-minute-meeting': '9672214',
-  'six-middle-skills': '9544138',
-  'release-replay-repair-return': '9672219',
-  'emotional-literacy': '9852097',
-  capable: '9926763',
-  'collapsing-cruelty': '9934137', // "Freebie: Collapsing Cruelty" (created 2026-09-18)
-  screens: '10269723', // "Freebie: Screens" (created 2026-12-01)
-  // Not a freebie: the newsletter signup (home, about, article pages). No tag.
-  newsletter: '9228951',
-};
+// Each freebie's Kit form and tag IDs live in content/freebies.js (the only place).
+// The newsletter signup (home, about, article pages) isn't a freebie: own form, no tag.
+const NEWSLETTER_FORM_ID = '9228951';
 
-// Segmentation tags applied on every signup (in addition to the form's own
-// delivery). Freebie tag = which guide; A/B tag = which design variant.
-// Created via the Kit API 2026-07-09.
-const FREEBIE_TAGS = {
-  '4s-flowchart': 21015155,
-  'five-minute-meeting': 21015156,
-  'release-replay-repair-return': 21015157,
-  'six-middle-skills': 21015158,
-  'emotional-literacy': 22823758, // created via the Kit API 2026-08-27
-  capable: 23499078, // "Freebie: Capable", created via the Kit API 2026-09-16
-  'collapsing-cruelty': 23718184, // "Freebie: Collapsing Cruelty", created via the Kit API 2026-09-18
-  screens: 26700139, // "Freebie: Screens", created via the Kit API 2026-12-01
-};
+function kitIdsFor(slug) {
+  if (slug === 'newsletter') return { formId: NEWSLETTER_FORM_ID, tagId: null };
+  const freebie = getFreebie(slug);
+  return { formId: freebie?.kitFormId || null, tagId: freebie?.kitTagId || null };
+}
 
 // Kit tag "Possible spam: website form" — added when the hidden bot-trap
 // field comes in filled. Review and delete these subscribers in Kit.
@@ -66,7 +42,7 @@ export async function POST(request) {
       return NextResponse.json({ error: 'Server configuration error' }, { status: 500 });
     }
 
-    const formId = FREEBIE_FORMS[slug];
+    const { formId, tagId } = kitIdsFor(slug);
     if (!formId) {
       console.error('[subscribe] no Kit form configured for slug:', slug);
       return NextResponse.json({ error: 'Subscription failed' }, { status: 500 });
@@ -93,7 +69,7 @@ export async function POST(request) {
     // Segmentation tags: which freebie, which A/B design, + Pinterest source.
     // (The PDF itself is delivered by the form's incentive email, not a tag.)
     const tags = [];
-    if (FREEBIE_TAGS[slug]) tags.push(FREEBIE_TAGS[slug]);
+    if (tagId) tags.push(tagId);
     if (VARIANT_TAGS[variant]) tags.push(VARIANT_TAGS[variant]);
     if (source === 'pinterest') tags.push(PINTEREST_TAG_ID);
     if (suspected) tags.push(POSSIBLE_SPAM_TAG_ID);
