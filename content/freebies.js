@@ -1,9 +1,7 @@
 // content/freebies.js
 
-// Kit form IDs — one form per freebie; the form's automation emails the PDF.
-// release-replay-repair-return: Kit form doesn't exist yet — created in Task 9.
-// Until its real ID is pasted in, the subscribe API rejects that slug (by design;
-// never silently subscribe someone to the wrong guide).
+// Kit form IDs — one form per freebie; the form's confirmation email links to the Read page.
+// Form/tag IDs are also listed in app/api/subscribe/route.js — keep both in sync.
 // Community size shown under every freebie signup form. Update here as it grows.
 const COMMUNITY_SIZE = '350K';
 
@@ -210,6 +208,8 @@ export const FREEBIES = {
     slug: 'capable',
     kitFormId: '9926763', // Kit form "Freebie: Capable"
     pdfUrl: '/downloads/capable.pdf',
+    readUrl: '/freebies/capable/read/', // shown in the "You're in" popup
+    readLabel: 'Read the guide',
     title: 'Capable',
     heroEyebrow: 'Free essay · For parents of middle schoolers',
     heroHeadline: 'My kid is capable, so why am I still doing everything?',
