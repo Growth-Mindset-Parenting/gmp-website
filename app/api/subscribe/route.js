@@ -51,7 +51,6 @@ export async function POST(request) {
     const { formId, tagId } = kitIdsFor(slug);
     if (!formId) {
       console.error('[subscribe] no Kit form configured for slug:', slug);
-      await alertKitFailure(null, `No Kit form configured for slug "${slug}"`);
       return NextResponse.json({ error: 'Subscription failed' }, { status: 500 });
     }
 
