@@ -1,3 +1,19 @@
+const { SHORT_LINKS } = require('./content/short-links');
+
+// Short links (/go/<code>/) from content/short-links.js. Our own domain is
+// stripped so the redirect is same-origin: it then also works on Vercel
+// preview deploys and localhost. Next adds the trailing slash first
+// (/go/script -> /go/script/, 308), then this 302 goes to the tracked URL.
+// Redirects run BEFORE middleware, so the /go/ hop itself never touches the
+// gmp_src cookie; the cookie is set from the final page's UTM tags.
+function shortLinkRedirects() {
+  return Object.entries(SHORT_LINKS).map(([code, url]) => ({
+    source: `/go/${code}/`,
+    destination: url.replace(/^https:\/\/growthmindsetparenting\.com(?=\/)/, ''),
+    statusCode: 302, // temporary, so a destination can change later
+  }));
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   trailingSlash: true,
@@ -7,6 +23,7 @@ const nextConfig = {
     // normalizes requests to the slashed form BEFORE matching these sources,
     // so every source must end in a slash or it will never match.
     return [
+      ...shortLinkRedirects(),
       // Legacy Kajabi-era and old-site URLs still indexed by Google
       // (Search Console "Not found (404)", 2026-07-23).
       {
