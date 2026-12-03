@@ -7,8 +7,8 @@ import { screenResetPriceAt } from '../../data/launch-schedule';
 import { SCREEN_RESET_METADATA } from '../../lib/screen-reset-metadata';
 
 // /screen-reset/ — The Screen Reset sales page. It switches BY ITSELF from
-// the $67 launch version to the $99 version at the end of Mon Nov 30 2026,
-// Central (SCREEN_RESET_SALE_ENDS in data/launch-schedule.js). No deploy
+// the $67 version to the $99 version at SCREEN_RESET_SALE_ENDS (not set yet;
+// data/launch-schedule.js). SCREEN_RESET_ON_SALE there turns buying on. No deploy
 // needed: the page is regenerated on the server at most every 60 seconds
 // (ISR), and each regeneration re-checks the clock. Without this
 // `revalidate` the page would be frozen at build time and never switch.

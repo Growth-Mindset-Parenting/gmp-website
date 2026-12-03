@@ -732,3 +732,7 @@
   .srs-thanks-login .aps-btn { width: 100%; justify-content: center; }
 }
 
+
+/* "Coming soon" in place of a buy button (SCREEN_RESET_ON_SALE = false). It
+   keeps the button's shape but is not a link, so no hover or pointer. */
+.srs .srs-soon { cursor: default; pointer-events: none; }

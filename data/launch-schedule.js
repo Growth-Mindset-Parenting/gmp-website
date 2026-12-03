@@ -58,6 +58,16 @@ export function phaseFrom(schedule, now = Date.now()) {
 // NOT the UTC-5 used for the October dates above. Midnight in Texas is
 // 06:00 UTC.
 
+// IS THE SCREEN RESET ON SALE? The one switch for launch day.
+//   false  /screen-reset/ is live but every buy button says "Coming soon" and
+//          goes nowhere, there is no sticky buy bar, and the Screen Reset
+//          banner and popup are off.
+//   true   buy buttons go to Kajabi checkout; banner and popup follow the
+//          dates below.
+// Off since 2026-12-03 (Katie): the Kajabi course has no lessons in it yet.
+// To launch: set this to true and deploy.
+export const SCREEN_RESET_ON_SALE = false;
+
 // The $67 launch price starts: Sat Nov 21 2026, 00:00 Central. The site
 // banner and popup for The Screen Reset turn on at this moment.
 export const SCREEN_RESET_SALE_STARTS = Date.parse('2026-11-21T06:00:00Z');

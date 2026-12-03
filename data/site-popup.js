@@ -19,6 +19,7 @@ import {
   POPUP_OPENS,
   PROMOS_OFF,
   SALES_STARTS,
+  SCREEN_RESET_ON_SALE,
   SCREEN_RESET_SALE_ENDS,
   SCREEN_RESET_SALE_STARTS,
   phaseFrom,
@@ -60,10 +61,11 @@ const AUTOPILOT_SCHEDULE = AUTOPILOT_OVERRIDE
 // The end-of-sale row is left out while the sale has no end date (null).
 // It must be left out, not kept as [null, null]: phaseFrom treats null as 0,
 // which would turn the popup off straight away.
-const SCREEN_RESET_SCHEDULE = [
+// Nothing at all until the course is on sale (SCREEN_RESET_ON_SALE).
+const SCREEN_RESET_SCHEDULE = SCREEN_RESET_ON_SALE ? [
   [SCREEN_RESET_SALE_STARTS, 'screenResetSale'],
   ...(SCREEN_RESET_SALE_ENDS != null ? [[SCREEN_RESET_SALE_ENDS, null]] : []),
-];
+] : [];
 
 // Autopilot's part of the calendar stops where The Screen Reset's starts.
 const SCHEDULE = [

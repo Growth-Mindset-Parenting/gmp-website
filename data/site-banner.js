@@ -29,6 +29,7 @@ import {
   CART_CLOSES,
   DOORS_OPEN,
   PROMOS_OFF,
+  SCREEN_RESET_ON_SALE,
   SCREEN_RESET_SALE_ENDS,
   SCREEN_RESET_SALE_STARTS,
   phaseFrom,
@@ -71,10 +72,11 @@ const AUTOPILOT_SCHEDULE = AUTOPILOT_OVERRIDE
 // The end-of-sale row is left out while the sale has no end date (null).
 // It must be left out, not kept as [null, …]: phaseFrom treats null as 0,
 // which would switch to the plain banner straight away.
-const SCREEN_RESET_SCHEDULE = [
+// Nothing at all until the course is on sale (SCREEN_RESET_ON_SALE).
+const SCREEN_RESET_SCHEDULE = SCREEN_RESET_ON_SALE ? [
   [SCREEN_RESET_SALE_STARTS, 'screenResetSale'],
   ...(SCREEN_RESET_SALE_ENDS != null ? [[SCREEN_RESET_SALE_ENDS, 'screenReset']] : []),
-];
+] : [];
 
 // What the page actually follows: the dates, or the override. Autopilot's
 // part of the calendar stops where The Screen Reset's starts.

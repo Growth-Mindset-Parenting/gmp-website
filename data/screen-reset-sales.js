@@ -69,6 +69,9 @@ export function forPhase(value, phase) {
 export const SCREEN_RESET = {
   logoAlt: 'Growth Mindset Parenting',
   cta: 'Get The Screen Reset',
+  // Shown in place of every buy button while SCREEN_RESET_ON_SALE is false
+  // (data/launch-schedule.js). Katie, 2026-12-03.
+  comingSoon: 'Coming soon',
 
   // 1. Top of page
   hero: {

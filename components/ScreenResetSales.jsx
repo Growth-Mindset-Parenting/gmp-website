@@ -4,7 +4,7 @@ import {
   checkoutFor,
   forPhase,
 } from '../data/screen-reset-sales';
-import { SCREEN_RESET_SALE_ENDS } from '../data/launch-schedule';
+import { SCREEN_RESET_ON_SALE, SCREEN_RESET_SALE_ENDS } from '../data/launch-schedule';
 import CheckoutLink from './CheckoutLink';
 import StickyBuyBar from './StickyBuyBar';
 import SalesCountdown from './SalesCountdown';
@@ -52,14 +52,17 @@ function Mailto({ before, email, after }) {
   );
 }
 
-export default function ScreenResetSales({ phase = 'sale' }) {
+export default function ScreenResetSales({ phase = 'sale', open = SCREEN_RESET_ON_SALE }) {
   const s = SCREEN_RESET;
   const onSale = phase !== 'full';
   const checkout = checkoutFor(phase);
   const t = (value) => forPhase(value, phase);
 
-  // A buy button. `location` says where on the page it was clicked.
-  const Buy = ({ location, className = 'aps-btn aps-btn-primary', children }) => (
+  // A buy button. `location` says where on the page it was clicked. Until the
+  // course is on sale it is a plain "Coming soon" label, not a link.
+  const Buy = ({ location, className = 'aps-btn aps-btn-primary', children }) => (!open ? (
+    <span className={`${className} srs-soon`}>{s.comingSoon}</span>
+  ) : (
     <CheckoutLink
       href={checkout.url}
       checkout={onSale ? 'sale' : 'full'}
@@ -70,7 +73,7 @@ export default function ScreenResetSales({ phase = 'sale' }) {
     >
       {children || s.cta} <Arrow />
     </CheckoutLink>
-  );
+  ));
 
   const faqItems = s.faq.items.filter((f) => onSale || !f.saleOnly);
   // The FAQ opens on the biggest worry, not the first question.
@@ -431,13 +434,15 @@ export default function ScreenResetSales({ phase = 'sale' }) {
         </div>
       </footer>
 
-      <StickyBuyBar after="hero-buy" watch={['offer-buy', 'final']}>
-        <span className="srs-sticky-price">
-          <SalePrice className="srs-price-pair srs-price-pair--sticky" />
-          {!anchor && <strong className="aps-num">{price}</strong>}
-        </span>
-        <Buy location="sticky" className="aps-btn aps-btn-primary srs-sticky-btn">{s.sticky.cta}</Buy>
-      </StickyBuyBar>
+      {open && (
+        <StickyBuyBar after="hero-buy" watch={['offer-buy', 'final']}>
+          <span className="srs-sticky-price">
+            <SalePrice className="srs-price-pair srs-price-pair--sticky" />
+            {!anchor && <strong className="aps-num">{price}</strong>}
+          </span>
+          <Buy location="sticky" className="aps-btn aps-btn-primary srs-sticky-btn">{s.sticky.cta}</Buy>
+        </StickyBuyBar>
+      )}
     </div>
   );
 }

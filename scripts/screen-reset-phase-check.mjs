@@ -89,13 +89,10 @@ const shownBy = (attrs) => (attrs['data-banner'] === 'hidden' ? null : attrs['da
 globalThis.React = (await import('react')).default;
 const { renderToStaticMarkup } = await import('react-dom/server');
 const { default: ScreenResetSales } = await import('../components/ScreenResetSales.jsx');
-const { default: CoursesContent } = await import('../components/CoursesContent.jsx');
 const { default: SiteBanner } = await import('../components/SiteBanner.jsx');
-const { COURSES } = await import('../data/courses.js');
 const el = globalThis.React.createElement;
 const pageHtml = {
-  sales: (phase) => renderToStaticMarkup(el(ScreenResetSales, { phase })),
-  courses: (phase) => renderToStaticMarkup(el(CoursesContent, { phase })),
+  sales: (phase) => renderToStaticMarkup(el(ScreenResetSales, { phase, open: true })),
 };
 // Every banner on the schedule is in the page's HTML; this is one of them.
 const bannersHtml = renderToStaticMarkup(el(SiteBanner));
@@ -124,6 +121,26 @@ function everySalePriceIsAnchored(html, allow = []) {
 }
 const SALE_WORDS = /\$67|Black Friday|Holiday [Pp]ricing|Nov(ember)? 30/;
 const firstHit = (text, re) => { const m = text.match(re); return m ? `found "${text.slice(Math.max(0, m.index - 30), m.index + 30).trim()}"` : ''; };
+
+// Both switch positions, whatever it is set to today.
+console.log('\n— "Coming soon" vs on sale —');
+const drawn = (open) => renderToStaticMarkup(el(ScreenResetSales, { phase: 'sale', open }));
+const count = (html, re) => [...html.matchAll(re)].length;
+check(count(drawn(false), /offers\/|data-checkout/g) === 0 && count(drawn(false), /srs-soon/g) === 6, 'not on sale: 6 "Coming soon" labels, no checkout links');
+check(!/Get The Screen Reset/.test(words(drawn(false))) && !/srs-sticky/.test(drawn(false)), 'not on sale: no buy wording, no sticky bar');
+check(count(drawn(true), /data-checkout/g) === 7 && !/Coming soon/.test(drawn(true)), 'on sale: 7 buy buttons, no "Coming soon"');
+
+if (!schedule.SCREEN_RESET_ON_SALE) {
+  // Not on sale: no banner or popup at any time. The dated checks below only
+  // mean something once the switch is on, so stop here.
+  for (const day of ['2026-11-25', '2026-12-03', '2027-06-01']) {
+    const ms = at(`${day}T12:00:00-06:00`);
+    check(banner.phaseAt(ms) === null && popup.phaseAt(ms) === null && shownBy(runScript(ms, '/')) === null, `not on sale: no banner, no popup on ${day}`);
+  }
+  if (REQUIRE_LIVE) check(false, 'SCREEN_RESET_ON_SALE is false, so nobody can buy');
+  console.log(failed ? `\n${failed} check(s) wrong.` : '\nAll "Coming soon" checks correct.');
+  process.exit(failed ? 1 : 0);
+}
 
 const overridden = banner.OVERRIDE || popup.OVERRIDE;
 if (overridden) {
@@ -155,19 +172,15 @@ for (const [central, price, bannerPhase, popupPhase, label] of CASES) {
 
   // What is on the screen at this moment: sales page, courses page, banner, popup.
   const salesHtml = pageHtml.sales(actualPrice);
-  const coursesHtml = pageHtml.courses(actualPrice);
   const shownBanner = b ? bannerHtml(b) : '';
   const shownPopup = p ? popup.POPUPS[p] : null;
   if (price === 'sale') {
     const sp = everySalePriceIsAnchored(salesHtml);
     check(sp.ok && sp.count >= 3, 'sales page: every $67 sits next to a crossed-out $99', `${sp.count}${sp.bare.length ? ' | bare: ' + sp.bare[0] : ''}`);
     check(/Holiday pricing/.test(words(salesHtml)), 'sales page: says Holiday pricing');
-    check(!/Black Friday|Nov(ember)? 30/.test(words(salesHtml + coursesHtml)), 'sales + courses pages: no Black Friday, no Nov 30', firstHit(words(salesHtml + coursesHtml), /Black Friday|Nov(ember)? 30/));
+    check(!/Black Friday|Nov(ember)? 30/.test(words(salesHtml)), 'sales page: no Black Friday, no Nov 30', firstHit(words(salesHtml), /Black Friday|Nov(ember)? 30/));
     const hasCountdown = /ends in/.test(words(salesHtml));
     check(hasCountdown === !OPEN_ENDED, `sales page: countdown ${OPEN_ENDED ? 'hidden (no end date)' : 'shown'}`);
-    const cp = everySalePriceIsAnchored(coursesHtml);
-    check(cp.ok && cp.count === 1, 'courses page: $99 crossed out next to $67', `count=${cp.count}`);
-    check(words(coursesHtml).includes(COURSES.courses[0].priceNote.sale), 'courses page: Holiday Pricing note', COURSES.courses[0].priceNote.sale);
     if (b) {
       const bp = everySalePriceIsAnchored(shownBanner);
       // Two lines in the HTML (wide screens and phones), one shown at a time.
@@ -185,13 +198,12 @@ for (const [central, price, bannerPhase, popupPhase, label] of CASES) {
       check(shownPopup === null, 'no popup yet');
     }
   } else {
-    for (const [name, html] of [['sales page', salesHtml], ['courses page', coursesHtml], ['banner', shownBanner]]) {
+    for (const [name, html] of [['sales page', salesHtml], ['banner', shownBanner]]) {
       const text = words(html);
       check(html.length > 0 && !/<s\b/.test(html), `${name}: nothing crossed out`);
       check(!SALE_WORDS.test(text), `${name}: no $67, no Black Friday, no Nov 30`, firstHit(text, SALE_WORDS));
     }
-    check(/\$99/.test(words(salesHtml)) && /\$99/.test(words(coursesHtml)), 'sales page and courses page show $99');
-    check(words(coursesHtml).includes(`$99 ${COURSES.courses[0].priceNote.full}`), 'courses page: $99 with the full-price note', COURSES.courses[0].priceNote.full);
+    check(/\$99/.test(words(salesHtml)), 'sales page shows $99');
     check(shownPopup === null, 'popup: none');
   }
 }
@@ -228,7 +240,7 @@ check(!/\$67|November 30|Nov 30|Holiday/.test(fullText), 'full-price copy never 
 check(/\$99/.test(fullText), 'full-price copy shows $99');
 // The page drawn at full price, whatever today's date: ready for when the
 // sale ends.
-for (const [name, html] of [['sales page', pageHtml.sales('full')], ['courses page', pageHtml.courses('full')]]) {
+for (const [name, html] of [['sales page', pageHtml.sales('full')]]) {
   check(!/<s\b/.test(html) && !SALE_WORDS.test(words(html)), `${name} at full price: nothing crossed out, no sale words`, firstHit(words(html), SALE_WORDS));
 }
 const eb = banner.BANNERS.screenReset;
@@ -244,7 +256,7 @@ for (const path of ['/screen-reset/', '/screen-reset/thank-you/', '/autopilot/',
   check(popup.HIDDEN_PATHS.screenResetSale.includes(path), `popup hidden on ${path}`);
 }
 check(shownBy(runScript(mid, '/')) === 'screenResetSale', 'sale banner shows on the home page');
-check(shownBy(runScript(mid, '/courses')) === 'screenResetSale', 'sale banner shows on /courses (no trailing slash)');
+check(shownBy(runScript(mid, '/about')) === 'screenResetSale', 'sale banner shows on /about (no trailing slash)');
 check(shownBy(runScript(mid, '/screen-reset')) === null, 'banner hidden on /screen-reset (no trailing slash)');
 
 console.log('\n— dismissing the banner —');
