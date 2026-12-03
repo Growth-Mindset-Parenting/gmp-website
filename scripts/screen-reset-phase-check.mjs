@@ -129,6 +129,10 @@ const count = (html, re) => [...html.matchAll(re)].length;
 check(count(drawn(false), /offers\/|data-checkout/g) === 0 && count(drawn(false), /srs-soon/g) === 6, 'not on sale: 6 "Coming soon" labels, no checkout links');
 check(!/Get The Screen Reset/.test(words(drawn(false))) && !/srs-sticky/.test(drawn(false)), 'not on sale: no buy wording, no sticky bar');
 check(count(drawn(true), /data-checkout/g) === 7 && !/Coming soon/.test(drawn(true)), 'on sale: 7 buy buttons, no "Coming soon"');
+// Raw HTML, not words(): words() drops every srs-* span.
+check(!/Secure checkout|Start this weekend/.test(drawn(false)), 'not on sale: no "Secure checkout" or "Start this weekend"');
+check(/Holiday pricing/.test(drawn(false)) && /\$67/.test(drawn(false)) && /14-day guarantee/.test(drawn(false)), 'not on sale: $67, "Holiday pricing" and the guarantee still show');
+check(/Secure checkout/.test(drawn(true)) && /Start this weekend/.test(drawn(true)), 'on sale: "Secure checkout" and "Start this weekend" are back');
 
 if (!schedule.SCREEN_RESET_ON_SALE) {
   // Not on sale: no banner or popup at any time. The dated checks below only

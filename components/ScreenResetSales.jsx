@@ -375,7 +375,7 @@ export default function ScreenResetSales({ phase = 'sale', open = SCREEN_RESET_O
                   </div>
                   <p className="aps-price-note">{t(s.pricing.note)}</p>
                   <Buy location="pricing" className="aps-btn aps-btn-block aps-btn-accent" />
-                  <p className="srs-price-fine">{s.pricing.fine}</p>
+                  <p className="srs-price-fine">{open ? s.pricing.fine : s.pricing.fineSoon}</p>
                 </div>
               </div>
             </div>
@@ -414,7 +414,7 @@ export default function ScreenResetSales({ phase = 'sale', open = SCREEN_RESET_O
         <section id="final" className="aps-ink-band aps-final aps-band--gap">
           <div className="aps-wrap aps-band-inner aps-final-inner">
             <Heading text={s.final.headline} accent={s.final.headlineAccent} className="aps-h2 aps-h2--on-ink aps-center-h2" />
-            <p className="aps-center-lede aps-center-lede--on-ink srs-final-lede">{s.final.body}</p>
+            <p className="aps-center-lede aps-center-lede--on-ink srs-final-lede">{open ? s.final.body : s.final.bodySoon}</p>
             <Buy location="final" className="aps-btn aps-btn-accent aps-btn-17" />
             <p className={`aps-price-fine aps-price-fine--on-ink${anchor ? ' srs-final-fine' : ''}`}>
               <SalePrice className="srs-price-pair srs-price-pair--fine" />

@@ -347,6 +347,8 @@ export const SCREEN_RESET = {
       },
     ],
     fine: 'Secure checkout · 14-day guarantee',
+    // Shown instead while SCREEN_RESET_ON_SALE is false (Katie, 2026-12-03).
+    fineSoon: '14-day guarantee',
   },
 
   // The email address in the middle is a link.
@@ -405,6 +407,8 @@ export const SCREEN_RESET = {
     headline: 'One weekend.',
     headlineAccent: 'A reset that lasts.',
     body: 'We have to help our kids learn to make screens part of their life, not all of their life. Start this weekend.',
+    // Shown instead while SCREEN_RESET_ON_SALE is false (Katie, 2026-12-03).
+    bodySoon: 'We have to help our kids learn to make screens part of their life, not all of their life.',
     fine: {
       // Sale state: the page shows $99 crossed out and $67 in front of this.
       sale: 'Holiday pricing · 14-day guarantee',
