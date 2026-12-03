@@ -4,8 +4,10 @@
 // Source text: Claude doc "5 Things Every Parent Should Know About Screens"
 // (https://claude.ai/artifact/W7ueWhBqU6Sprz9YikBt6H), words kept as written.
 //
-// This essay points to The Screen Reset, not Autopilot: no Autopilot banner
-// under the byline, and a fixed closing button to /screen-reset/.
+// No Autopilot banner under the byline. The closing mentions the upcoming
+// screen-time course but has no heading, button or link to /screen-reset/
+// (Katie, 2026-12-03: no sales page link for now). To add a button later, set
+// ctaLabel and a tagged ctaHref in `next` (see the GMP Link Tracker, UTM tab).
 // Citations use [text](url) links (see inline() in the read page).
 
 export const SCREENS_ESSAY = {
@@ -84,18 +86,13 @@ export const SCREENS_ESSAY = {
   ],
 
   next: {
-    num: '06',
-    label: 'What comes next',
-    headingLead: 'The way',
-    headingItalic: 'forward',
     blocks: [
-      { type: 'p', text: 'Like so much of raising kids into adults, the answer to the screen dilemma lies in the messy work of collaboration, shared boundaries and practice. That’s what **The Screen Reset** is built to help your family do.' },
+      { type: 'p', text: 'Like so much of raising kids into adults, the answer to the screen dilemma lies in the messy work of collaboration, shared boundaries and practice. We’re launching a screen-time course to help your family do exactly that.' },
     ],
     fixedCta: true,
     ctaLead: null,
-    ctaLabel: 'See The Screen Reset',
-    // Tagged so clicks from this page show up in the "GMP Link Tracker" sheet (UTM tab).
-    ctaHref: '/screen-reset/?utm_source=website&utm_medium=essay&utm_campaign=screen-reset&utm_content=screens-essay',
+    ctaLabel: null,
+    ctaHref: null, // no href = no button
     signoffByline: 'Growth Mindset Parenting · Austin, TX',
     colophon: 'From Growth Mindset Parenting — the same practices Sean used in room 201, now at the kitchen table. Built on educational research, fourteen years in middle school classrooms, and three boys at home.',
   },

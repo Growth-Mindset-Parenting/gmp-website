@@ -273,16 +273,20 @@ export default function EssayPage({ params }) {
 
         <section className="es-section es-next">
           <div className="es-wrap">
-            <p className="es-label">
-              <span className="es-num">{n.num}</span>
-              {n.label}
-            </p>
+            {n.label && (
+              <p className="es-label">
+                <span className="es-num">{n.num}</span>
+                {n.label}
+              </p>
+            )}
             <Heading s={n} />
             {n.blocks.map((b, i) => <Block key={i} b={b} />)}
             {cta.lead && <p className="es-cta-lead">{cta.lead}</p>}
-            <a href={cta.href} className="gmp-btn gmp-btn-primary es-cta">
-              {cta.label} <span aria-hidden="true">→</span>
-            </a>
+            {cta.href && (
+              <a href={cta.href} className="gmp-btn gmp-btn-primary es-cta">
+                {cta.label} <span aria-hidden="true">→</span>
+              </a>
+            )}
             <hr className="es-rule" />
             <Author byline={n.signoffByline} />
             <p className="es-colophon">{n.colophon}</p>
