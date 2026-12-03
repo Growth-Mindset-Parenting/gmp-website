@@ -87,7 +87,7 @@ export const SCREENS_ESSAY = {
 
   next: {
     blocks: [
-      { type: 'p', text: 'Like so much of raising kids into adults, the answer to the screen dilemma lies in the messy work of collaboration, shared boundaries and practice. We’re launching a screen-time course to help your family do exactly that.' },
+      { type: 'p', text: 'Like so much of raising kids into adults, the answer to the screen dilemma lies in the messy work of collaboration, shared boundaries and practice. We’re launching a screen-time course in December to help your family do exactly that. Keep an eye out for it.' },
     ],
     fixedCta: true,
     ctaLead: null,
