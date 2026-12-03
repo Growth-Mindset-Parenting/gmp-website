@@ -29,6 +29,8 @@ const SHORT_LINKS = {
     'https://growthmindsetparenting.com/freebies/collapsing-cruelty/read/?utm_source=tiktok&utm_medium=dm&utm_campaign=freebie-collapsing-cruelty&utm_content=collapsing-cruelty-manychat',
   capable:
     'https://growthmindsetparenting.com/freebies/capable/read/?utm_source=tiktok&utm_medium=dm&utm_campaign=freebie-capable&utm_content=capable-manychat',
+  screen:
+    'https://growthmindsetparenting.com/freebies/screens/read/?utm_source=tiktok&utm_medium=dm&utm_campaign=freebie-screens&utm_content=screens-manychat',
 };
 
 module.exports = { SHORT_LINKS };
