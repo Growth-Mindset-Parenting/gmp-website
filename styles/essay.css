@@ -9,11 +9,18 @@
   min-height: 100vh;
 }
 
-.es-wrap {
-  max-width: 620px;
+/* Layout matches the blog posts (/writing/[slug]/): the site's 1440px frame
+   with 56px side margins on desktop, everything left-aligned. Body text is
+   capped at 720px (same as .v6-article-body); the hero at 820px (same as
+   .v6-article-head). The top bar (logo + "an essay") spans the full frame. */
+.es-wrap,
+.es-wrap-wide {
+  max-width: 1440px;
   margin: 0 auto;
   padding: 0 22px;
 }
+.es-wrap > * { max-width: 720px; }
+.es-wrap-wide > :not(.es-top) { max-width: 820px; }
 
 /* Reading progress bar (browsers without scroll timelines just skip it) */
 .es-progress {
@@ -37,11 +44,8 @@
 
 /* ── Hero ─────────────────────────────────────────────── */
 .es-hero {
-  background:
-    radial-gradient(120% 60% at 100% 0%, var(--accent-soft), transparent 60%),
-    var(--paper);
-  padding: 28px 0 32px;
-  border-bottom: 1px solid var(--ink);
+  background: var(--paper); /* plain, like the blog posts (no orange wash) */
+  padding: 28px 0 12px;
 }
 
 .es-top {
@@ -76,19 +80,38 @@
 .es-eyebrow {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   margin: 0 0 14px;
   font: 600 12px/1 var(--sans);
-  letter-spacing: 0.2em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--ink-mute);
+  color: var(--accent);
 }
 .es-eyebrow::before {
   content: '';
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+/* One line under the header, like the blog posts (.v6-article-head). */
+.es-head-rule {
+  margin-top: 36px;
+  border-top: 1.5px solid var(--ink);
+}
+
+/* Big first letter on the first paragraph, same as the blog
+   (.v6-article-body p:first-child::first-letter). */
+.es-section .es-dropcap::first-letter {
+  font-family: var(--serif-italic);
+  font-style: italic;
+  font-weight: 500;
+  float: left;
+  font-size: 5.2em;
+  line-height: 0.85;
+  padding: 8px 14px 0 0;
+  color: var(--accent);
 }
 
 .es-h1 {
@@ -107,6 +130,7 @@
 }
 
 .es-dek {
+  max-width: 720px;
   margin: 0 0 24px;
   font: 400 19px/1.55 var(--serif-text);
   color: var(--ink-soft);
@@ -114,10 +138,10 @@
 
 /* ── What's inside (hero bullets) ─────────────────────── */
 .es-inside {
+  max-width: 680px;
   list-style: none;
   margin: 0 0 28px;
-  padding: 0 0 28px;
-  border-bottom: 1px solid var(--rule);
+  padding: 0;
 }
 .es-inside li {
   display: flex;
@@ -170,9 +194,9 @@
 }
 
 /* ── Sections ─────────────────────────────────────────── */
+/* No divider lines: white space plus the numbered label marks each new part. */
 .es-section {
-  padding: 48px 0 56px;
-  border-bottom: 1px solid var(--rule);
+  padding: 28px 0;
 }
 
 .essay .es-label {
@@ -288,7 +312,8 @@
 /* ── Toolkit (scripts and tips) ───────────────────────── */
 .es-toolkit {
   background: var(--paper-2);
-  border-top: 1.5px solid var(--ink);
+  margin-top: 28px;
+  padding: 56px 0;
 }
 
 .essay .es-h3 {
@@ -384,11 +409,12 @@
 
 /* ── What comes next ──────────────────────────────────── */
 .es-next {
-  background: var(--card-blush);
-  border-top: 1px solid var(--ink);
-  border-bottom: 0;
-  padding-bottom: 72px;
+  background: var(--paper); /* plain, like the blog posts (no peach band) */
+  margin-top: 40px;
+  padding: 56px 0 72px;
 }
+/* Two tinted blocks in a row sit flush, with no strip of page between them. */
+.es-toolkit + .es-next { margin-top: 0 !important; }
 .es-next p { color: var(--ink-soft); }
 
 .es-section .es-cta-lead {
@@ -415,9 +441,186 @@
   color: var(--ink-mute);
 }
 
-@media (min-width: 720px) {
-  .es-hero { padding: 36px 0 44px; }
-  .es-section { padding: 64px 0 72px; }
-  .es-section p,
-  .es-section li { font-size: 20px; }
+/* ── Links inside the essay (citations) ───────────────── */
+.es-section p:not(.es-author-name) > a:not(.gmp-btn) {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
 }
+
+/* ── Sources (after the closing section) ──────────────── */
+.es-sources {
+  padding: 40px 0 56px;
+}
+.essay .es-sources h2 {
+  margin: 0 0 16px;
+  font: 600 12px/1 var(--sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+.es-sources ol {
+  margin: 0;
+  padding-left: 20px;
+}
+.essay .es-sources li {
+  margin: 0 0 10px;
+  font: 400 14px/1.55 var(--sans);
+  color: var(--ink-soft);
+}
+.es-sources a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 720px) {
+  .es-wrap,
+  .es-wrap-wide { padding: 0 56px; }
+  .es-hero { padding: 36px 0 20px; }
+  .es-section { padding: 36px 0; }
+  .es-toolkit { margin-top: 36px; padding: 72px 0; }
+  .es-next { margin-top: 56px; padding: 72px 0 88px; }
+  .es-section p,
+  .es-section li { font-size: 20px; } /* same size as the blog posts */
+}
+
+/* ── Blocks for the PDF-converted guides (4S, Repair, Emotional Literacy) ── */
+.es-section .es-lede {
+  margin: -6px 0 22px;
+  font: italic 400 21px/1.4 var(--serif-italic);
+  color: var(--ink-soft);
+}
+
+.es-section .es-kidq {
+  margin: 26px 0 8px;
+  font: italic 500 21px/1.35 var(--serif-italic);
+  color: var(--accent);
+}
+
+.es-note {
+  margin: 8px 0 26px;
+  padding: 16px 18px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  background: var(--paper-2);
+}
+.es-section .es-note p {
+  margin: 0 0 10px;
+  font: 400 17px/1.55 var(--serif-text);
+  color: var(--ink-soft);
+}
+.es-section .es-note p:last-child { margin-bottom: 0; }
+.es-section .es-note .es-note-label {
+  margin-bottom: 8px;
+  font: 600 12px/1 var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.es-step { margin: 34px 0 14px; }
+.es-section .es-step-title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 0 6px;
+  font: 800 26px/1.15 var(--sans);
+  letter-spacing: -0.02em;
+}
+.es-step-num {
+  font: italic 400 24px/1 var(--serif-italic);
+  color: var(--accent);
+}
+.es-section .es-step-sub {
+  margin: 0;
+  font: italic 400 19px/1.4 var(--serif-italic);
+  color: var(--ink-soft);
+}
+
+.es-say {
+  margin: 8px 0 22px;
+  padding: 18px 20px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+}
+.es-section .es-say-label {
+  margin: 0 0 10px;
+  font: 600 12px/1 var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.es-say-yes,
+.es-say-no {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+}
+.es-section .es-say-yes li,
+.es-section .es-say-no li {
+  position: relative;
+  margin: 0 0 8px;
+  padding-left: 24px;
+  font: italic 18px/1.4 var(--serif-italic);
+}
+.es-say-yes li::before,
+.es-say-no li::before {
+  position: absolute;
+  left: 2px;
+  font-style: normal;
+}
+.es-say-yes li::before { content: '✓'; color: var(--accent); font-weight: 700; }
+.es-section .es-say-no li { color: var(--ink-mute); text-decoration: line-through; }
+.es-say-no li::before { content: '×'; color: var(--ink-mute); }
+
+.es-cards {
+  display: grid;
+  gap: 12px;
+  margin: 8px 0 26px;
+}
+.es-card {
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: var(--paper-2);
+}
+.es-section .es-card p { margin: 0 0 10px; font-size: 17px; line-height: 1.55; }
+.es-section .es-card p:last-child { margin-bottom: 0; }
+.es-section .es-card .es-card-label {
+  margin-bottom: 6px;
+  font: 600 12px/1 var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.es-section .es-card .es-card-title {
+  margin-bottom: 4px;
+  font: 800 22px/1.2 var(--sans);
+  letter-spacing: -0.01em;
+}
+.es-section .es-card .es-card-sub {
+  font: italic 400 17px/1.35 var(--serif-italic);
+  color: var(--accent);
+}
+.es-section .es-card .es-card-k {
+  margin: 12px 0 2px;
+  font: 600 11px/1 var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+/* ── Written for kids: bigger, plainer, more room (Emotional Literacy) ── */
+/* Body copy only: plain paragraphs and list items, never labels, bylines or
+   the closing CTA (those have their own classes). */
+.essay-kids .es-section p:not([class]),
+.essay-kids .es-section p.es-dropcap,
+.essay-kids .es-section li { font-size: 21px; line-height: 1.6; }
+.essay-kids .es-dek { font-size: 21px; }
+.essay-kids .es-section .es-kidq { font-size: 23px; }
+.essay-kids .es-section .es-card p { font-size: 19px; }
+.essay-kids .es-section .es-card .es-card-title { font-size: 26px; }
+.essay-kids .es-section .es-card .es-card-sub { font-size: 19px; }
+.essay-kids .es-section .es-card .es-card-k,
+.essay-kids .es-section .es-card .es-card-label { font-size: 12px; }
+.essay-kids .es-cards { gap: 16px; }

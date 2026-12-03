@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { cookies } from 'next/headers';
 import { getFreebie } from '../../../content/freebies';
+import { ESSAYS, readMinutes } from '../../../content/essays';
 import WorksheetVariant from './WorksheetVariant';
 import KitchenTableVariant from './KitchenTableVariant';
 
@@ -28,8 +29,12 @@ export default function FreebiePage({ params }) {
   // pattern. Fallback only covers cookie-less edge cases (some crawlers).
   const variant = cookies().get('freebie-variant')?.value || 'worksheet';
 
+  // Read time comes from the essay itself, so the signup page always matches the Read page.
+  const essay = ESSAYS[params.slug];
+  const withReadTime = { ...freebie, readTime: essay ? `${readMinutes(essay)} min read` : 'Free' };
+
   if (variant === 'kitchen-table') {
-    return <KitchenTableVariant freebie={freebie} />;
+    return <KitchenTableVariant freebie={withReadTime} />;
   }
-  return <WorksheetVariant freebie={freebie} />;
+  return <WorksheetVariant freebie={withReadTime} />;
 }

@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { sendSignupAlert } from '../../../lib/signup-alert';
 import { waitlistSourceTagId } from '../../../lib/waitlist-source';
 
 const KIT_API_SECRET = process.env.KIT_API_SECRET;
@@ -45,7 +46,12 @@ export async function POST(request) {
       return NextResponse.json({ error: 'Unknown list' }, { status: 400 });
     }
 
+    // Kit failures (rejected OR unreachable) email Katie so nobody is lost.
+    const alertKitFailure = (status, error) =>
+      sendSignupAlert({ route: '/api/waitlist', target: list, email: trimmed, firstName: name, status, error });
+
     if (!KIT_API_SECRET) {
+      await alertKitFailure(null, 'KIT_API_SECRET is not set on the server');
       return NextResponse.json({ error: 'Server configuration error' }, { status: 500 });
     }
 
@@ -73,18 +79,26 @@ export async function POST(request) {
     if (name) body.first_name = name;
     if (Object.keys(fields).length) body.fields = fields;
 
-    const res = await fetch(
-      `https://api.convertkit.com/v3/forms/${waitlist.formId}/subscribe`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-      }
-    );
+    let res;
+    try {
+      res = await fetch(
+        `https://api.convertkit.com/v3/forms/${waitlist.formId}/subscribe`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        }
+      );
+    } catch (err) {
+      console.error('[waitlist] Kit request failed:', err);
+      await alertKitFailure(null, `${err?.name || 'Error'}: ${err?.message || err}`);
+      return NextResponse.json({ error: 'Server error' }, { status: 500 });
+    }
 
     if (!res.ok) {
-      const text = await res.text();
+      const text = await res.text().catch(() => '');
       console.error('[waitlist] Kit API error:', res.status, text);
+      await alertKitFailure(res.status, text);
       return NextResponse.json({ error: 'Subscription failed' }, { status: 502 });
     }
 

@@ -1,9 +1,7 @@
 // content/freebies.js
 
-// Kit form IDs — one form per freebie; the form's automation emails the PDF.
-// release-replay-repair-return: Kit form doesn't exist yet — created in Task 9.
-// Until its real ID is pasted in, the subscribe API rejects that slug (by design;
-// never silently subscribe someone to the wrong guide).
+// Kit form + tag IDs live ONLY here — app/api/subscribe/route.js reads them from this file.
+// One form per freebie; the form's confirmation email links to the Read page.
 // Community size shown under every freebie signup form. Update here as it grows.
 const COMMUNITY_SIZE = '350K';
 
@@ -11,11 +9,14 @@ export const FREEBIES = {
   '4s-flowchart': {
     slug: '4s-flowchart',
     kitFormId: '9666050', // Kit form "Freebie: 4S Flowchart"
+    kitTagId: 21015155, // Kit tag added on every signup (which freebie they took)
     pdfUrl: '/downloads/4s-flowchart-mobile.pdf',
+    readUrl: '/freebies/4s-flowchart/read/', // shown in the "You're in" popup
+    readLabel: 'Read the guide',
     title: 'The 4S Flowchart',
     heroHeadline: 'Feelings aren’t facts. They’re information.',
     heroHeadlineItalic: 'They’re information.',
-    heroSubhead: 'Your middle schooler’s brain is learning right now how emotion becomes action — and you’re the one they’re learning it from. The 4S Guide is a four-move teaching sequence for helping them make that jump, without arguing them out of the feeling or fixing it for them. Eight pages. Free.',
+    heroSubhead: 'Your middle schooler’s brain is learning right now how emotion becomes action — and you’re the one they’re learning it from. The 4S Guide is a four-move teaching sequence for helping them make that jump, without arguing them out of the feeling or fixing it for them. Free.',
     microCopy: `Free. Part of my ${COMMUNITY_SIZE} community and counting.`,
     microCopyBold: COMMUNITY_SIZE,
     painPoints: [
@@ -41,20 +42,20 @@ export const FREEBIES = {
     coverTitle: 'The 4S Flowchart',
     coverTitleItalic: 'Flowchart',
     coverDescriptor: 'Turning middle-school emotions into action, out loud, in real time.',
-    pageCount: '8 pages',
     metaTitle: 'The 4S Flowchart — Free Guide for Parents of Middle Schoolers',
-    metaDescription: 'A free 8-page guide for parents of middle schoolers: the four-move sequence that turns groans and eye-rolls into real conversation. Get it tonight.',
+    metaDescription: 'A free guide for parents of middle schoolers: the four-move sequence that turns groans and eye-rolls into real conversation. Get it tonight.',
   },
 
   'five-minute-meeting': {
     slug: 'five-minute-meeting',
     kitFormId: '9672214', // Kit form "Freebie: 5 Minute Meeting"
+    kitTagId: 21015156, // Kit tag added on every signup (which freebie they took)
     pdfUrl: '/downloads/five-minute-meeting.pdf',
     readUrl: '/freebies/five-minute-meeting/read/', // shown in the "You're in" popup
     title: 'The Five-Minute Meeting',
     heroHeadline: 'The three-question meeting teachers use to build executive function.',
     heroHeadlineItalic: 'executive function.',
-    heroSubhead: 'Middle schoolers don’t lack organization; they lack the working-memory scaffold to hold a plan without you. The Five Minute Meeting walks you through the sit-down that helps your kid see their responsibilities, sequence it, and own it — in less time than it takes to argue about homework. Fourteen pages. Free.',
+    heroSubhead: 'Middle schoolers don’t lack organization; they lack the working-memory scaffold to hold a plan without you. The Five Minute Meeting walks you through the sit-down that helps your kid see their responsibilities, sequence it, and own it — in less time than it takes to argue about homework. Free.',
     microCopy: `Free. Part of my ${COMMUNITY_SIZE} community and counting.`,
     microCopyBold: COMMUNITY_SIZE,
     painPoints: [
@@ -80,19 +81,21 @@ export const FREEBIES = {
     coverTitle: 'The five-minute meeting',
     coverTitleItalic: 'meeting',
     coverDescriptor: 'Three questions. Five minutes. One calmer afternoon.',
-    pageCount: '14 pages',
     metaTitle: 'The Five-Minute Meeting — Free Guide for Parents of Middle Schoolers',
-    metaDescription: 'A free 14-page guide: the five-minute conversation that builds executive function and hands your middle schooler\'s afternoon back to them.',
+    metaDescription: 'A free guide: the five-minute conversation that builds executive function and hands your middle schooler\'s afternoon back to them.',
   },
 
   'release-replay-repair-return': {
     slug: 'release-replay-repair-return',
     kitFormId: '9672219', // Kit form "Freebie: Release, Replay, Repair, Return"
+    kitTagId: 21015157, // Kit tag added on every signup (which freebie they took)
     pdfUrl: '/downloads/release-replay-repair-return.pdf',
+    readUrl: '/freebies/release-replay-repair-return/read/', // shown in the "You're in" popup
+    readLabel: 'Read the guide',
     title: 'Release, Replay, Repair, Return',
     heroHeadline: 'Relationships aren’t defined by the fights. It’s built during the repair.',
     heroHeadlineItalic: 'repair',
-    heroSubhead: 'Most blowups end the same way — you both move on, nothing repaired. This free, 10-page guide is the four-step conversation that turns the fight into the thing that brings you closer.',
+    heroSubhead: 'Most blowups end the same way — you both move on, nothing repaired. This free guide is the four-step conversation that turns the fight into the thing that brings you closer.',
     microCopy: `Free. Part of my ${COMMUNITY_SIZE} community and counting.`,
     microCopyBold: COMMUNITY_SIZE,
     painPoints: [
@@ -118,21 +121,21 @@ export const FREEBIES = {
     coverTitle: 'Release, replay, repair, return',
     coverTitleItalic: 'repair, return',
     coverDescriptor: 'The four-step conversation that repairs a rupture.',
-    pageCount: '10 pages',
     metaTitle: 'Release, Replay, Repair, Return — Free Guide for Parents of Middle Schoolers',
-    metaDescription: 'A free 10-page guide: the four-step conversation that turns a blowup with your middle schooler into something that actually brings you closer.',
+    metaDescription: 'A free guide: the four-step conversation that turns a blowup with your middle schooler into something that actually brings you closer.',
   },
 
   'six-middle-skills': {
     slug: 'six-middle-skills',
     kitFormId: '9544138', // was 'field-guide' in the old (never-deployed) subscribe route
+    kitTagId: 21015158, // Kit tag added on every signup (which freebie they took)
     pdfUrl: '/downloads/six-middle-skills-field-guide.pdf',
     readUrl: '/freebies/six-middle-skills/read/', // shown in the "You're in" popup
     readLabel: 'Read the guide',
     title: 'The Six Middle Skills',
     heroHeadline: 'The skills that turn a kid into an adult.',
     heroHeadlineItalic: 'adult',
-    heroSubhead: 'What looks like attitude at twelve is almost always a skill still loading. This free, 8-page field guide is a new lens for the slammed doors and one-word answers — and what each is quietly building toward.',
+    heroSubhead: 'What looks like attitude at twelve is almost always a skill still loading. This free field guide is a new lens for the slammed doors and one-word answers — and what each is quietly building toward.',
     microCopy: `Free. Part of my ${COMMUNITY_SIZE} community and counting.`,
     microCopyBold: COMMUNITY_SIZE,
     painPoints: [
@@ -158,19 +161,21 @@ export const FREEBIES = {
     coverTitle: 'The six middle skills',
     coverTitleItalic: 'middle skills',
     coverDescriptor: 'A lens for what your middle schooler is quietly building.',
-    pageCount: '8 pages',
     metaTitle: 'The Six Middle Skills — Free Field Guide for Parents of Middle Schoolers',
-    metaDescription: 'A free 8-page field guide: the six skills your middle schooler is still building, what each one looks like, and the move that\'s yours to make.',
+    metaDescription: 'A free field guide: the six skills your middle schooler is still building, what each one looks like, and the move that\'s yours to make.',
   },
   'emotional-literacy': {
     slug: 'emotional-literacy',
     kitFormId: '9852097', // Kit form "Freebie: Emotional Literacy for Kids"
+    kitTagId: 22823758, // Kit tag added on every signup (which freebie they took)
     pdfUrl: '/downloads/emotional-literacy-for-kids.pdf',
+    readUrl: '/freebies/emotional-literacy/read/', // shown in the "You're in" popup
+    readLabel: 'Read the guide',
     title: 'Emotional Literacy for Kids',
     heroEyebrow: 'Free guide · For middle schoolers', // this guide is for the kid, not the parent
     heroHeadline: 'Nobody controls everything they feel. Everyone controls what they do next.',
     heroHeadlineItalic: 'what they do next.',
-    heroSubhead: 'Adolescence puts the emotional part of your kid’s brain into overdrive before the deciding part has caught up — which is why the crash-out comes out of nowhere. This free, 6-page guide explains that to your nine-to-thirteen-year-old in their own language: the Lizard and the Wizard, the five feeling chemicals, and the questions that turn a reaction into a choice. Written for them to read, not you.',
+    heroSubhead: 'Adolescence puts the emotional part of your kid’s brain into overdrive before the deciding part has caught up — which is why the crash-out comes out of nowhere. This free guide explains that to your nine-to-thirteen-year-old in their own language: the Lizard and the Wizard, the five feeling chemicals, and the questions that turn a reaction into a choice. Written for them to read, not you.',
     microCopy: `Free. Part of my ${COMMUNITY_SIZE} community and counting.`,
     microCopyBold: COMMUNITY_SIZE,
     painPoints: [
@@ -196,19 +201,21 @@ export const FREEBIES = {
     coverTitle: 'Emotional literacy for kids',
     coverTitleItalic: 'for kids',
     coverDescriptor: 'The puberty brain, explained straight to your nine-to-thirteen-year-old.',
-    pageCount: '6 pages',
     metaTitle: 'Emotional Literacy for Kids — A Free Guide to Hand Your Middle Schooler',
-    metaDescription: 'A free 6-page guide written for 9–13 year olds: why puberty makes feelings feel out of control, the five feeling chemicals, and the questions that turn a crash-out into a choice.',
+    metaDescription: 'A free guide written for 9–13 year olds: why puberty makes feelings feel out of control, the five feeling chemicals, and the questions that turn a crash-out into a choice.',
   },
   'capable': {
     slug: 'capable',
     kitFormId: '9926763', // Kit form "Freebie: Capable"
+    kitTagId: 23499078, // Kit tag added on every signup (which freebie they took)
     pdfUrl: '/downloads/capable.pdf',
+    readUrl: '/freebies/capable/read/', // shown in the "You're in" popup
+    readLabel: 'Read the guide',
     title: 'Capable',
     heroEyebrow: 'Free essay · For parents of middle schoolers',
     heroHeadline: 'My kid is capable, so why am I still doing everything?',
     heroHeadlineItalic: 'doing everything?',
-    heroSubhead: 'Your kid can memorize every player on an NBA roster and negotiate bedtime for 30 minutes, and still can’t get out the door without you. This free, 6-page essay names the problem hiding inside this phase, and one thing to look at differently this week.',
+    heroSubhead: 'Your kid can memorize every player on an NBA roster and negotiate bedtime for 30 minutes, and still can’t get out the door without you. This free essay names the problem hiding inside this phase, and one thing to look at differently this week.',
     microCopy: `Free. Part of my ${COMMUNITY_SIZE} community and counting.`,
     microCopyBold: COMMUNITY_SIZE,
     painPoints: [
@@ -234,13 +241,13 @@ export const FREEBIES = {
     coverTitle: 'My kid is capable',
     coverTitleItalic: 'capable',
     coverDescriptor: 'So why am I still doing everything?',
-    pageCount: '6 pages',
     metaTitle: 'My Kid Is Capable, So Why Am I Still Doing Everything? (Free Essay)',
-    metaDescription: 'A free 6-page essay for parents of middle schoolers: why capable kids still depend on you for everything, and one thing to look at differently this week.',
+    metaDescription: 'A free essay for parents of middle schoolers: why capable kids still depend on you for everything, and one thing to look at differently this week.',
   },
   'collapsing-cruelty': {
     slug: 'collapsing-cruelty',
     kitFormId: '9934137', // Kit form "Freebie: Collapsing Cruelty"
+    kitTagId: 23718184, // Kit tag added on every signup (which freebie they took)
     pdfUrl: null, // no PDF on the site; the essay is read on the web
     readUrl: '/freebies/collapsing-cruelty/read/', // shown in the "You're in" popup
     title: 'Collapsing Cruelty',
@@ -273,9 +280,47 @@ export const FREEBIES = {
     coverTitle: 'Collapsing cruelty',
     coverTitleItalic: 'cruelty',
     coverDescriptor: 'How parents can disrupt the function inside sibling cruelty and conflict.',
-    pageCount: '12 min read',
     metaTitle: 'Collapsing Cruelty: How to Stop Sibling Cruelty (Free Essay for Parents)',
     metaDescription: 'A free essay for parents of middle schoolers: why sibling cruelty keeps paying off, and how to interrupt, separate and follow through without escalating. Scripts included.',
+  },
+  'screens': {
+    slug: 'screens',
+    kitFormId: '10269723', // Kit form "Freebie: Screens" (created 2026-12-01)
+    kitTagId: 26700139, // Kit tag added on every signup (which freebie they took)
+    pdfUrl: null, // no PDF; the essay is read on the web
+    readUrl: '/freebies/screens/read/', // shown in the "You're in" popup
+    title: '5 Things Every Parent Should Know About Screens',
+    heroEyebrow: 'Free essay · For parents of middle schoolers',
+    heroHeadline: 'Panic isn’t practical. Ignoring screens isn’t either.',
+    heroHeadlineItalic: 'Ignoring screens isn’t either.',
+    heroSubhead: 'The headlines have us scared, and the daily fights over devices have us worn out. This free essay cuts through both: what the research really says, which patterns actually matter, and five things to know before you set your family’s screen rules.',
+    microCopy: `Free. Part of my ${COMMUNITY_SIZE} community and counting.`,
+    microCopyBold: COMMUNITY_SIZE,
+    painPoints: [
+      '“Put it down. I’m not asking again.”',
+      '“You’ve been on that thing all day.”',
+      '“Fine. No phone for a week.”',
+      '“Everything I read says it’s ruining their brain.”',
+    ],
+    painPointsCloser: '…then this essay was written for you.',
+    painPointsCloserItalic: 'you',
+    outcomesHeading: 'What changes when you see screens clearly.',
+    outcomesHeadingItalic: 'see screens clearly',
+    outcomes: [
+      { title: 'Less panic, more perspective', description: 'You know what the research actually says, so the scariest headline stops setting your family’s rules.' },
+      { title: 'You know which patterns to watch', description: 'Devices at bedtime, compulsive use, screens that crowd out sleep and friends. Not just the minute count.' },
+      { title: 'Heavy use starts to make sense', description: 'You ask what the screen is giving your kid, and build more of that into real life instead of just taking it away.' },
+      { title: 'Rules the whole family can live with', description: 'Consistent boundaries that start with your own habits, instead of using the phone as a reward or a punishment.' },
+    ],
+    seanHeading: 'Fourteen years in room 201. Three sons at home.',
+    seanHeadingItalic: 'room 201',
+    seanBio: 'I taught middle-school English for fourteen years before I had three boys of my own. I don’t need to stop my son from texting his friends or playing games. I need lines clear enough that screens don’t take over his friendships or our relationship. This essay is where that starts.',
+    modalEyebrow: 'Screens · free essay',
+    coverTitle: '5 things every parent should know about screens',
+    coverTitleItalic: 'screens',
+    coverDescriptor: 'What the research really says, and what to do with it.',
+    metaTitle: '5 Things Every Parent Should Know About Screens (Free Essay)',
+    metaDescription: 'A free essay for parents of tweens and middle schoolers: what the research really says about screens, which patterns matter more than minutes, and how to set family rules that stick.',
   },
 };
 

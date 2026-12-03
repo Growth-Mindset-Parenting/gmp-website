@@ -1,22 +1,11 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { essayBannerAt, essayCtaAt } from '../../../../content/essays/autopilot-banner';
-import { CAPABLE_ESSAY } from '../../../../content/essays/capable';
-import { COLLAPSING_CRUELTY_ESSAY } from '../../../../content/essays/collapsing-cruelty';
-import { FIVE_MINUTE_MEETING_ESSAY } from '../../../../content/essays/five-minute-meeting';
-import { SIX_MIDDLE_SKILLS_ESSAY } from '../../../../content/essays/six-middle-skills';
+import { ESSAYS, readMinutes } from '../../../../content/essays';
 import '../../../../styles/essay.css';
 
-// Web versions of freebie essays, keyed by the freebie slug.
-// Add more here as they're built.
-const ESSAYS = {
-  capable: CAPABLE_ESSAY,
-  'collapsing-cruelty': COLLAPSING_CRUELTY_ESSAY,
-  'five-minute-meeting': FIVE_MINUTE_MEETING_ESSAY,
-  'six-middle-skills': SIX_MIDDLE_SKILLS_ESSAY,
-};
 
-// Only the slugs above get a /read/ page; anything else 404s.
+// Only slugs in ESSAYS (content/essays/index.js) get a /read/ page; anything else 404s.
 export const dynamicParams = false;
 
 // The banner under the byline switches from waitlist to Enroll now by itself
@@ -46,16 +35,22 @@ export async function generateMetadata({ params }) {
   };
 }
 
-// ==text== becomes an orange highlight; **text** becomes bold.
+// ==text== becomes an orange highlight; **text** becomes bold; *text* italic;
+// [text](https://…) becomes a link that opens in a new tab (used for citations).
 function inline(text) {
-  return text.split(/(==[^=]+==|\*\*[^*]+\*\*)/g).map((part, i) => {
+  return text.split(/(==[^=]+==|\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\(https?:[^)\s]+\))/g).map((part, i) => {
     if (part.startsWith('==')) return <mark key={i}>{part.slice(2, -2)}</mark>;
     if (part.startsWith('**')) return <strong key={i}>{part.slice(2, -2)}</strong>;
+    if (part.length > 2 && part.startsWith('*') && part.endsWith('*')) return <em key={i}>{part.slice(1, -1)}</em>;
+    const link = part.match(/^\[([^\]]+)\]\((https?:[^)\s]+)\)$/);
+    if (link) {
+      return <a key={i} href={link[2]} target="_blank" rel="noopener noreferrer">{link[1]}</a>;
+    }
     return part;
   });
 }
 
-function Block({ b }) {
+function Block({ b, drop = false }) {
   switch (b.type) {
     case 'strong':
       return <p className="es-strong">{inline(b.text)}</p>;
@@ -80,7 +75,7 @@ function Block({ b }) {
     case 'asks':
       return (
         <ul className="es-asks">
-          {b.items.map((t) => <li key={t}>{t}</li>)}
+          {b.items.map((t) => <li key={t}><span>{inline(t)}</span></li>)}
         </ul>
       );
     case 'h3':
@@ -128,8 +123,58 @@ function Block({ b }) {
           {b.items.map((t) => <li key={t}>{t}</li>)}
         </ol>
       );
+    case 'lede':
+      return <p className="es-lede">{inline(b.text)}</p>;
+    case 'kidq':
+      return <p className="es-kidq">{b.text}</p>;
+    case 'note':
+      return (
+        <div className="es-note">
+          {b.label && <p className="es-note-label">{b.label}</p>}
+          {(b.paras || [b.text]).map((t) => <p key={t}>{inline(t)}</p>)}
+        </div>
+      );
+    case 'step':
+      return (
+        <div className="es-step">
+          <p className="es-step-title"><span className="es-step-num">{b.num}</span>{b.title}</p>
+          {b.sub && <p className="es-step-sub">{inline(b.sub)}</p>}
+        </div>
+      );
+    case 'say':
+      return (
+        <div className="es-say">
+          <p className="es-say-label">{b.sayLabel || 'What to say'}</p>
+          <ul className="es-say-yes">
+            {b.say.map((t) => <li key={t}>{t}</li>)}
+          </ul>
+          <p className="es-say-label">{b.notLabel || 'What not to say'}</p>
+          <ul className="es-say-no">
+            {b.not.map((t) => <li key={t}>{t}</li>)}
+          </ul>
+        </div>
+      );
+    case 'cards':
+      return (
+        <div className="es-cards">
+          {b.items.map((c) => (
+            <div key={c.title || c.label} className="es-card">
+              {c.label && <p className="es-card-label">{c.label}</p>}
+              {c.title && <p className="es-card-title">{c.title}</p>}
+              {c.sub && <p className="es-card-sub">{c.sub}</p>}
+              {(c.rows || []).map((r) => (
+                <div key={r.k} className="es-card-row">
+                  <p className="es-card-k">{r.k}</p>
+                  <p className="es-card-v">{inline(r.v)}</p>
+                </div>
+              ))}
+              {(c.paras || []).map((t) => <p key={t}>{inline(t)}</p>)}
+            </div>
+          ))}
+        </div>
+      );
     default:
-      return <p>{inline(b.text)}</p>;
+      return <p className={drop ? 'es-dropcap' : undefined}>{inline(b.text)}</p>;
   }
 }
 
@@ -145,7 +190,9 @@ function Heading({ s }) {
   );
 }
 
-function Section({ s, className = '' }) {
+function Section({ s, className = '', dropCap = false }) {
+  // The essay's first plain paragraph gets the big first letter, like the blog.
+  const dropAt = dropCap ? s.blocks.findIndex((b) => !b.type || b.type === 'p') : -1;
   return (
     <section className={`es-section ${className}`}>
       <div className="es-wrap">
@@ -156,7 +203,7 @@ function Section({ s, className = '' }) {
           </p>
         )}
         <Heading s={s} />
-        {s.blocks.map((b, i) => <Block key={i} b={b} />)}
+        {s.blocks.map((b, i) => <Block key={i} b={b} drop={i === dropAt} />)}
       </div>
     </section>
   );
@@ -186,19 +233,19 @@ export default function EssayPage({ params }) {
   const cta = essayCtaAt(n);
 
   return (
-    <main className="essay">
+    <main className={e.forKids ? 'essay essay-kids' : 'essay'}>
       <div className="es-progress" aria-hidden="true" />
 
       <header className="es-hero">
-        <div className="es-wrap">
+        <div className="es-wrap-wide">
           <div className="es-top">
             <Link href="/" className="es-brand">
               <span className="es-logo">GMP</span>
               Growth Mindset Parenting
             </Link>
-            <span className="es-kind">an essay</span>
+            <span className="es-kind">{e.kind || 'an essay'}</span>
           </div>
-          <p className="es-eyebrow">{e.eyebrow}</p>
+          <p className="es-eyebrow">Free resource · {readMinutes(e)} min read</p>
           <h1 className="es-h1">
             {e.titleLead} <em>{e.titleItalic}</em>
           </h1>
@@ -217,11 +264,12 @@ export default function EssayPage({ params }) {
               </picture>
             </a>
           )}
+          <div className="es-head-rule" aria-hidden="true" />
         </div>
       </header>
 
       <article>
-        {e.sections.map((s, i) => <Section key={i} s={s} className={s.className} />)}
+        {e.sections.map((s, i) => <Section key={i} s={s} className={s.className} dropCap={i === 0} />)}
 
         <section className="es-section es-next">
           <div className="es-wrap">
@@ -231,7 +279,7 @@ export default function EssayPage({ params }) {
             </p>
             <Heading s={n} />
             {n.blocks.map((b, i) => <Block key={i} b={b} />)}
-            <p className="es-cta-lead">{cta.lead}</p>
+            {cta.lead && <p className="es-cta-lead">{cta.lead}</p>}
             <a href={cta.href} className="gmp-btn gmp-btn-primary es-cta">
               {cta.label} <span aria-hidden="true">→</span>
             </a>
@@ -240,6 +288,17 @@ export default function EssayPage({ params }) {
             <p className="es-colophon">{n.colophon}</p>
           </div>
         </section>
+
+        {e.sources && (
+          <section className="es-sources">
+            <div className="es-wrap">
+              <h2>Sources</h2>
+              <ol>
+                {e.sources.map((t) => <li key={t}>{inline(t)}</li>)}
+              </ol>
+            </div>
+          </section>
+        )}
       </article>
     </main>
   );
