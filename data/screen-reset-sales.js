@@ -454,7 +454,7 @@ export const THANK_YOU = {
   // The email address in the middle is a link.
   helpContact: {
     before: 'Still nothing after 15 minutes? Email ',
-    email: 'hello@growthmindsetparenting.com',
+    email: 'sean@growthmindsetparenting.com',
     after: ' and we’ll get you in.',
   },
   second: 'I’m glad you’re doing it. I’m happy to help, email me if you need anything.',
