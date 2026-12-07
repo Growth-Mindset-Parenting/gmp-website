@@ -66,7 +66,7 @@ export function phaseFrom(schedule, now = Date.now()) {
 //          dates below.
 // Off since 2026-12-03 (Katie): the Kajabi course has no lessons in it yet.
 // To launch: set this to true and deploy.
-export const SCREEN_RESET_ON_SALE = false;
+export const SCREEN_RESET_ON_SALE = true;
 
 // The $67 launch price starts: Sat Nov 21 2026, 00:00 Central. The site
 // banner and popup for The Screen Reset turn on at this moment.
