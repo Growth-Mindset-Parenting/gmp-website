@@ -45,12 +45,14 @@ export const SCREEN_RESET_ESSAY_BANNERS = {
     width: 1320,
     height: 320,
     alt: 'The Screen Reset: built to help parents stop fighting over screens and teach their kid to put them down on their own. $99. Get the minicourse.',
-    campaign: 'screen-reset',
+    // Same tag as the $67 banner on purpose (Katie, 2026-12-07): one link per
+    // spot, so the sheet shows where clicks come from, not which price was up.
+    campaign: 'screen-reset-launch',
   },
 };
 
-// The tagged link for an essay's Screen Reset banner. One row per essay per
-// campaign on the GMP Link Tracker sheet (UTM tab).
+// The tagged link for an essay's Screen Reset banner. One row per essay on
+// the GMP Link Tracker sheet (UTM tab); the link is the same at both prices.
 export function screenResetEssayHref(slug, phase) {
   const { campaign } = SCREEN_RESET_ESSAY_BANNERS[phase];
   return `/screen-reset/?utm_source=website&utm_medium=essay&utm_campaign=${campaign}&utm_content=${slug}-essay-banner`;

@@ -188,6 +188,7 @@ export const BANNERS = {
     price: PRICES.full,
     cta: 'See the course',
     ctaShort: 'See it',
-    href: '/screen-reset/?utm_source=website&utm_medium=banner&utm_campaign=screen-reset',
+    // Same link as the $67 bar on purpose (Katie, 2026-12-07): one link per spot.
+    href: '/screen-reset/?utm_source=website&utm_medium=banner&utm_campaign=screen-reset-launch',
   },
 };
