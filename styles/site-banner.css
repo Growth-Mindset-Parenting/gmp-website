@@ -219,15 +219,11 @@ html[data-banner-phase='screenReset']:not([data-banner='hidden']) .gmp-banner[da
 .gmp-banner-sr-design .gmp-banner-link:hover .gmp-banner-cta { background: var(--accent-deep); }
 .gmp-banner-cta-short { display: none; }
 
-/* Tablets: the sentence would wrap, so it goes; the name, tag, prices and
-   button stay. (This design has no `textShort`, so the rule that hides the
-   sentence for the other banners does not reach it.) */
-@media (max-width: 1000px) {
-  .gmp-banner-sr-design .gmp-banner-text { display: none; }
-}
-/* With a countdown in the bar the sentence runs out of room sooner. */
+/* Laptops and tablets: the sentence would wrap, so it goes; the name, tag,
+   prices, countdown and button stay. (This design has no `textShort`, so the
+   rule that hides the sentence for the other banners does not reach it.) */
 @media (max-width: 1240px) {
-  .gmp-banner-sr-design:has(.gmp-banner-countdown) .gmp-banner-text { display: none; }
+  .gmp-banner-sr-design .gmp-banner-text { display: none; }
 }
 
 /* Phones: mark, name, prices and a shorter button, in one line. */

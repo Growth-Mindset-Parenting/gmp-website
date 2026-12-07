@@ -177,14 +177,17 @@ export const BANNERS = {
     href: '/screen-reset/?utm_source=website&utm_medium=banner&utm_campaign=screen-reset-launch',
   },
 
-  // The Screen Reset, after the launch price: from Tue Dec 1 00:00 Central,
-  // with no end date. No price and no dates in the copy, so it never goes
-  // stale.
+  // The Screen Reset, after the $67 price ends (SCREEN_RESET_SALE_ENDS), with
+  // no end date. Shows the regular price; no dates in the copy.
   screenReset: {
-    version: 'screen-reset-3',
+    version: 'screen-reset-4',
     design: 'screenReset',
     text: 'A minicourse to help parents stop fighting over screens and teach their kid to put them down.',
+    // The regular price, shown plain: no `priceAnchor`, so nothing is crossed
+    // out (Katie, 2026-12-07: "the banner should continue to show $99").
+    price: PRICES.full,
     cta: 'See the course',
+    ctaShort: 'See it',
     href: '/screen-reset/?utm_source=website&utm_medium=banner&utm_campaign=screen-reset',
   },
 };
