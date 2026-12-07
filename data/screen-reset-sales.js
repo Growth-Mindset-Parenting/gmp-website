@@ -75,7 +75,7 @@ export const SCREEN_RESET = {
 
   // 1. Top of page
   hero: {
-    eyebrow: 'A weekend course for parents of kids 9 to 14',
+    eyebrow: 'A minicourse for parents of kids 9 to 14',
     headline: 'Screens should be part of your kid’s life.',
     headlineAccent: 'Not all of it.',
     subtitle:
