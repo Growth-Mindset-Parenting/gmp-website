@@ -1,6 +1,5 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { BANNERS, DISMISS_DAYS, HIDDEN_PATHS, SCHEDULED_PHASES, phaseAt } from '../data/site-banner';
 import { BANNER_COOKIE, trackPromotion } from '../lib/analytics';
@@ -185,7 +184,7 @@ export default function SiteBanner() {
         className={`gmp-banner${banner.textShort ? '' : ' gmp-banner-single'}${banner.design === 'screenReset' ? ' gmp-banner-sr-design' : ''}`}
         aria-label="Announcement"
       >
-        <Link
+        <a
           href={banner.href}
           className="gmp-banner-link"
           onClick={() => trackPromotion('select_promotion', banner)}
@@ -206,7 +205,7 @@ export default function SiteBanner() {
               </span>
             </>
           )}
-        </Link>
+        </a>
         <button
           type="button"
           className="gmp-banner-close"
