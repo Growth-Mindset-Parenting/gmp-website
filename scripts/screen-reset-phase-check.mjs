@@ -186,9 +186,9 @@ for (const [central, price, bannerPhase, popupPhase, label] of CASES) {
     check(hasCountdown === !OPEN_ENDED, `sales page: countdown ${OPEN_ENDED ? 'hidden (no end date)' : 'shown'}`);
     if (b) {
       const bp = everySalePriceIsAnchored(shownBanner);
-      // Two lines in the HTML (wide screens and phones), one shown at a time.
-      check(bp.ok && bp.count === 2, 'banner: $99 crossed out next to $67, on both lines', `count=${bp.count}`);
-      check(/^ ?Holiday pricing: The Screen Reset, a minicourse to help parents stop fighting over screens\. \$99 \$67 Holiday pricing: The Screen Reset, \$99 \$67 Get it now/.test(words(shownBanner)), 'banner: reads as approved', words(shownBanner).trim().slice(0, 90));
+      // One price line since the dark-brown redesign (4279498, Katie picked option B).
+      check(bp.ok && bp.count === 1, 'banner: $99 crossed out next to $67', `count=${bp.count}`);
+      check(/^ ?The Screen Reset Holiday pricing A minicourse to help parents stop fighting over screens\. \$99 \$67 Get it now/.test(words(shownBanner)), 'banner: reads as approved', words(shownBanner).trim().slice(0, 90));
       check(!/Black Friday|Nov(ember)? 30/.test(words(shownBanner)), 'banner: no Black Friday, no Nov 30');
     } else {
       check(shownBanner === '', 'no banner yet');
