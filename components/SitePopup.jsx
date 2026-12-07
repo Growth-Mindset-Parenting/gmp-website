@@ -59,6 +59,10 @@ function readVisit() {
 }
 
 function alreadySeen(key, visit) {
+  // PREVIEW BRANCH ONLY (never merge): show the popup on every page load so
+  // Katie can review it as many times as she likes.
+  return false;
+  // eslint-disable-next-line no-unreachable
   try {
     return visit !== null && localStorage.getItem(key) === visit;
   } catch {
