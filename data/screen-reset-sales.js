@@ -90,15 +90,6 @@ export const SCREEN_RESET = {
     },
     fine: 'Finish it in one weekend · Watch on your own time · 14-day guarantee',
     photoAlt: 'Sean Kane',
-    // Shown only while the sale has an end date (SCREEN_RESET_SALE_ENDS in
-    // data/launch-schedule.js). The doc's label was "The Black Friday price
-    // ends in"; with the sale extended (2026-12-01) it says "sale price".
-    // Drawn as a slim bar across the very top of the page, as
-    // "The sale price ends in 13d 09h 54m". No seconds, ever (Katie,
-    // 2026-12-07).
-    countdown: {
-      title: 'The sale price ends in',
-    },
   },
 
   // 2. If this is your house
@@ -399,7 +390,11 @@ export const SCREEN_RESET = {
 
   // The bar fixed to the bottom of the screen while no other buy button is
   // in view (components/StickyBuyBar.jsx). Shows the price pair, then this.
-  sticky: { cta: 'Get The Screen Reset' },
+  // The countdown sits in this bar next to the price, as "Sale ends in
+  // 13d 09h 54m", only while the sale has an end date
+  // (SCREEN_RESET_SALE_ENDS in data/launch-schedule.js). It is the page's
+  // only countdown. No seconds, ever (Katie, 2026-12-07).
+  sticky: { cta: 'Get The Screen Reset', countdown: { title: 'Sale ends in' } },
 
   // 12. Bottom of page
   final: {

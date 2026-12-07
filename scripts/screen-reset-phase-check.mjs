@@ -238,7 +238,7 @@ const strings = [];
   return out;
 })(sales.SCREEN_RESET, 'full', strings);
 // The countdown label only renders in the sale state (the component checks).
-const fullText = strings.filter((x) => x !== sales.SCREEN_RESET.hero.countdown.title).join(' | ');
+const fullText = strings.filter((x) => x !== sales.SCREEN_RESET.sticky.countdown.title).join(' | ');
 check(!/\$67|November 30|Nov 30|Holiday/.test(fullText), 'full-price copy never mentions $67, Holiday pricing or Nov 30', (fullText.match(/[^|]*(\$67|Holiday|Nov(ember)? 30)[^|]*/) || [''])[0].trim());
 check(/\$99/.test(fullText), 'full-price copy shows $99');
 // The page drawn at full price, whatever today's date: ready for when the

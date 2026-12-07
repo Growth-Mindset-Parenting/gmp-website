@@ -96,8 +96,6 @@ export default function ScreenResetSales({ phase = 'sale', open = screenResetOpe
 
   return (
     <div className="aps srs">
-      {/* Slim countdown bar, only while the sale has an end date. */}
-      {open && onSale && SCREEN_RESET_SALE_ENDS != null && <SalesCountdown deadline={SCREEN_RESET_SALE_ENDS} labels={s.hero.countdown} />}
       {/* Nav */}
       <header className="aps-nav">
         <img src="/images/autopilot/gmp-logo.png" alt={s.logoAlt} width="600" height="74" className="aps-logo" />
@@ -440,6 +438,8 @@ export default function ScreenResetSales({ phase = 'sale', open = screenResetOpe
           <span className="srs-sticky-price">
             <SalePrice className="srs-price-pair srs-price-pair--sticky" />
             {!anchor && <strong className="aps-num">{price}</strong>}
+            {/* Countdown, only while the sale has an end date. */}
+            {onSale && SCREEN_RESET_SALE_ENDS != null && <SalesCountdown deadline={SCREEN_RESET_SALE_ENDS} labels={s.sticky.countdown} />}
           </span>
           <Buy location="sticky" className="aps-btn aps-btn-primary srs-sticky-btn">{s.sticky.cta}</Buy>
         </StickyBuyBar>
