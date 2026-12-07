@@ -4,7 +4,7 @@ import { existsSync } from 'node:fs';
 // banner and the popup.
 //
 // Nobody presses anything when the course goes on sale at $67 (Mon Dec 7
-// 2026, 2:00pm Central) or when $99 starts (Mon Dec 21, 00:00 Central) — the
+// 2026, 2:00pm Central) or when $99 starts (Sat Dec 19, 00:00 Central) — the
 // site reads the clock. If SCREEN_RESET_SALE_ENDS is ever set back to null,
 // the "no end date" checks below run instead. So the
 // only thing between a correct switch and a wrong one is this arithmetic,
@@ -44,7 +44,7 @@ check(schedule.SCREEN_RESET_SALE_STARTS === at('2026-12-07T14:00:00-06:00'), 'on
 const OPEN_ENDED = schedule.SCREEN_RESET_SALE_ENDS == null;
 check(OPEN_ENDED || schedule.SCREEN_RESET_SALE_ENDS > schedule.SCREEN_RESET_SALE_STARTS, 'sale end is either not set, or after the start', OPEN_ENDED ? 'not set (open-ended sale)' : new Date(schedule.SCREEN_RESET_SALE_ENDS).toISOString());
 const centralDay = (ms) => new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(ms);
-if (!OPEN_ENDED) check(schedule.SCREEN_RESET_SALE_ENDS === at('2026-12-21T00:00:00-06:00'), '$99 from Mon Dec 21 2026, 00:00 Central (UTC-6)', new Date(schedule.SCREEN_RESET_SALE_ENDS).toISOString());
+if (!OPEN_ENDED) check(schedule.SCREEN_RESET_SALE_ENDS === at('2026-12-19T00:00:00-06:00'), '$99 from Sat Dec 19 2026, 00:00 Central (UTC-6)', new Date(schedule.SCREEN_RESET_SALE_ENDS).toISOString());
 console.log(`      sale starts, in Texas: ${centralDay(schedule.SCREEN_RESET_SALE_STARTS)}`);
 if (!OPEN_ENDED) console.log(`      last minute of sale:   ${centralDay(schedule.SCREEN_RESET_SALE_ENDS - 60000)}`);
 

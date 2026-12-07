@@ -69,11 +69,11 @@ export function phaseFrom(schedule, now = Date.now()) {
 // to the $67 Kajabi checkout and the $67 banner and popup turn on.
 export const SCREEN_RESET_SALE_STARTS = Date.parse('2026-12-07T20:00:00Z');
 
-// $67 ends: end of Sun Dec 20 2026, Central. $99 from Mon Dec 21, 00:00
+// $67 ends: end of Fri Dec 18 2026, Central. $99 from Sat Dec 19, 00:00
 // Central. From this moment the page shows $99 and links to the $99
 // checkout, the popup turns off, and the banner switches to its plain "See
 // the course" version. Set to null for a sale with no end date.
-export const SCREEN_RESET_SALE_ENDS = Date.parse('2026-12-21T06:00:00Z');
+export const SCREEN_RESET_SALE_ENDS = Date.parse('2026-12-19T06:00:00Z');
 
 // Can people buy The Screen Reset at this moment? (Buy buttons vs "Coming
 // soon".)

@@ -40,8 +40,8 @@ import { PRICES } from './screen-reset-sales';
 // its own two dates in data/launch-schedule.js:
 //
 //   before Mon Dec 7, 2:00pm Central   whatever Autopilot says (currently off)
-//   Dec 7 2pm to end of Sun Dec 20     screenResetSale  ($67, "Holiday pricing")
-//   from Mon Dec 21, 00:00 Central     screenReset      (no price, stays on)
+//   Dec 7 2pm to end of Fri Dec 18     screenResetSale  ($67, "Holiday pricing")
+//   from Sat Dec 19, 00:00 Central     screenReset      (no price, stays on)
 //
 // There are two switches. Both need a deploy to take effect.
 
@@ -150,7 +150,7 @@ export const BANNERS = {
   },
 
   // The Screen Reset, $67 price: from Mon Dec 7 2:00pm Central until
-  // SCREEN_RESET_SALE_ENDS (Mon Dec 21 00:00 Central). The countdown pill
+  // SCREEN_RESET_SALE_ENDS (Sat Dec 19 00:00 Central). The countdown pill
   // counts to it, then this banner hands over to the one below.
   //
   // A banner with `price` shows, after its text: `priceAnchor` crossed out,

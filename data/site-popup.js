@@ -29,8 +29,8 @@ import { PRICES } from './screen-reset-sales';
 // only, off its own two dates in data/launch-schedule.js:
 //
 //   before Mon Dec 7, 2:00pm Central   whatever Autopilot says (currently off)
-//   Dec 7 2pm to end of Sun Dec 20     screenResetSale  ($67, "Holiday pricing")
-//   from Mon Dec 21, 00:00 Central     nothing
+//   Dec 7 2pm to end of Fri Dec 18     screenResetSale  ($67, "Holiday pricing")
+//   from Sat Dec 19, 00:00 Central     nothing
 //
 // There are two switches. Both need a deploy to take effect.
 
@@ -167,7 +167,7 @@ export const POPUPS = {
     dismiss: 'No thanks, the chore chart is working great',
   },
 
-  // The Screen Reset $67 price (Dec 7 2pm to end of Dec 20, Central). Same
+  // The Screen Reset $67 price (Dec 7 2pm to end of Dec 18, Central). Same
   // trigger and once-per-visit rules as the others.
   screenResetSale: {
     seenKey: 'gmp_popup_screen_reset_sale_seen_2',

@@ -9,8 +9,8 @@
 //
 // THE PAGE HAS TWO STATES, picked by the clock (screenResetPriceAt in
 // data/launch-schedule.js):
-//   'sale'  $67 with $99 crossed out, "Holiday pricing", through Sun Dec 20.
-//   'full'  $99, from Mon Dec 21 00:00 Central (SCREEN_RESET_SALE_ENDS).
+//   'sale'  $67 with $99 crossed out, "Holiday pricing", through Fri Dec 18.
+//   'full'  $99, from Sat Dec 19 00:00 Central (SCREEN_RESET_SALE_ENDS).
 // Any string that differs between the two is written as
 // { sale: '…', full: '…' }. In the 'full' state there is no crossed-out
 // price and no countdown. Everything else is the same in both states.
