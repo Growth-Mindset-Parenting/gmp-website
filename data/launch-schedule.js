@@ -54,34 +54,31 @@ export function phaseFrom(schedule, now = Date.now()) {
 
 // ── The Screen Reset (self-paced course, launched Nov 2026) ─────────────────
 //
-// All times are UTC. Late November is Central STANDARD time (CST = UTC-6),
+// All times are UTC. Late Nov and Dec are Central STANDARD time (CST = UTC-6),
 // NOT the UTC-5 used for the October dates above. Midnight in Texas is
 // 06:00 UTC.
 
-// IS THE SCREEN RESET ON SALE? The one switch for launch day.
-//   false  /screen-reset/ is live but every buy button says "Coming soon" and
-//          goes nowhere, there is no sticky buy bar, and the Screen Reset
-//          banner and popup are off.
-//   true   buy buttons go to Kajabi checkout; banner and popup follow the
-//          dates below.
-// Off since 2026-12-03 (Katie): the Kajabi course has no lessons in it yet.
-// To launch: set this to true and deploy.
-export const SCREEN_RESET_ON_SALE = false;
+// THE SCREEN RESET DATES (Katie, 2026-12-07, from the "Screen Time |
+// Emails / Popups / Banners" sheet, tab "modals / banners"). Everything
+// switches BY ITSELF at these two moments; no deploy needed on the day.
 
-// The $67 launch price starts: Sat Nov 21 2026, 00:00 Central. The site
-// banner and popup for The Screen Reset turn on at this moment.
-export const SCREEN_RESET_SALE_STARTS = Date.parse('2026-11-21T06:00:00Z');
+// On sale: Tue Dec 8 2026, 5:00am Central. Until then /screen-reset/ says
+// "Coming soon" instead of buy buttons, has no sticky buy bar, and the
+// Screen Reset banner and popup are off. From this moment the buy buttons go
+// to the $67 Kajabi checkout and the $67 banner and popup turn on.
+export const SCREEN_RESET_SALE_STARTS = Date.parse('2026-12-08T11:00:00Z');
 
-// The $67 price ends: NOT SET. The sale was first planned to end Mon Nov 30
-// 2026, but Katie extended it on 2026-12-01 with no end date yet ("we don't
-// know how long"). While this is null the site stays on $67, with $99
-// crossed out, "Holiday pricing", and no countdowns anywhere.
-//
-// To end the sale: set this to the moment the $99 price starts, e.g.
-//   Date.parse('2027-01-05T06:00:00Z')  // end of Mon Jan 4, Central (CST)
-// and deploy. From that moment the price is $99, the popup turns off, and
-// the banner switches to its plain "See the course" version.
-export const SCREEN_RESET_SALE_ENDS = null;
+// $67 ends: end of Sun Dec 20 2026, Central. $99 from Mon Dec 21, 00:00
+// Central. From this moment the page shows $99 and links to the $99
+// checkout, the popup turns off, and the banner switches to its plain "See
+// the course" version. Set to null for a sale with no end date.
+export const SCREEN_RESET_SALE_ENDS = Date.parse('2026-12-21T06:00:00Z');
+
+// Can people buy The Screen Reset at this moment? (Buy buttons vs "Coming
+// soon".)
+export function screenResetOpenAt(now = Date.now()) {
+  return now >= SCREEN_RESET_SALE_STARTS;
+}
 
 // Which price /screen-reset/ shows at a given moment: 'sale' ($67) or
 // 'full' ($99). Before the sale starts it is also 'sale', on purpose, so a

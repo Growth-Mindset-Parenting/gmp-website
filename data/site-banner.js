@@ -29,7 +29,6 @@ import {
   CART_CLOSES,
   DOORS_OPEN,
   PROMOS_OFF,
-  SCREEN_RESET_ON_SALE,
   SCREEN_RESET_SALE_ENDS,
   SCREEN_RESET_SALE_STARTS,
   phaseFrom,
@@ -39,9 +38,9 @@ import { PRICES } from './screen-reset-sales';
 // The Screen Reset (added 2026-11-17) owns the bar from its sale start, off
 // its own two dates in data/launch-schedule.js:
 //
-//   before Sat Nov 21, 00:00 Central   whatever Autopilot says (currently off)
-//   Nov 21 onward (no end date yet)    screenResetSale  ($67, "Holiday pricing")
-//   once SCREEN_RESET_SALE_ENDS is set  screenReset      (no price, stays on)
+//   before Tue Dec 8, 5:00am Central   whatever Autopilot says (currently off)
+//   Dec 8 5am to end of Sun Dec 20     screenResetSale  ($67, "Holiday pricing")
+//   from Mon Dec 21, 00:00 Central     screenReset      (no price, stays on)
 //
 // There are two switches. Both need a deploy to take effect.
 
@@ -54,7 +53,7 @@ export const OVERRIDE = null;
 // 2) The Autopilot banners only: 'waitlist', 'workshop', 'sales' or 'off'.
 // null = follow the Autopilot dates. This does not touch The Screen Reset.
 // Off since 2026-10-14 (Katie). The undated 'waitlist' version is ready if
-// it comes back: set this to 'waitlist' and deploy. (From Nov 21 the Screen
+// it comes back: set this to 'waitlist' and deploy. (From Dec 8 the Screen
 // Reset banner takes the bar; to show an Autopilot banner after that, use
 // OVERRIDE above.)
 export const AUTOPILOT_OVERRIDE = 'off';
@@ -72,11 +71,11 @@ const AUTOPILOT_SCHEDULE = AUTOPILOT_OVERRIDE
 // The end-of-sale row is left out while the sale has no end date (null).
 // It must be left out, not kept as [null, …]: phaseFrom treats null as 0,
 // which would switch to the plain banner straight away.
-// Nothing at all until the course is on sale (SCREEN_RESET_ON_SALE).
-const SCREEN_RESET_SCHEDULE = SCREEN_RESET_ON_SALE ? [
+// Nothing before SCREEN_RESET_SALE_STARTS (the course isn't on sale yet).
+const SCREEN_RESET_SCHEDULE = [
   [SCREEN_RESET_SALE_STARTS, 'screenResetSale'],
   ...(SCREEN_RESET_SALE_ENDS != null ? [[SCREEN_RESET_SALE_ENDS, 'screenReset']] : []),
-] : [];
+];
 
 // What the page actually follows: the dates, or the override. Autopilot's
 // part of the calendar stops where The Screen Reset's starts.
@@ -149,10 +148,9 @@ export const BANNERS = {
     href: '/autopilot/?utm_source=website&utm_medium=banner&utm_campaign=autopilot-sales',
   },
 
-  // The Screen Reset, $67 price: from Sat Nov 21 00:00 Central until
-  // SCREEN_RESET_SALE_ENDS (no end date yet; extended 2026-12-01). Once an
-  // end date is set, the countdown pill counts to it and this banner hands
-  // over to the one below.
+  // The Screen Reset, $67 price: from Tue Dec 8 5:00am Central until
+  // SCREEN_RESET_SALE_ENDS (Mon Dec 21 00:00 Central). The countdown pill
+  // counts to it, then this banner hands over to the one below.
   //
   // A banner with `price` shows, after its text: `priceAnchor` crossed out,
   // then `price`, then `priceSuffix`. So this one reads "… stop fighting over

@@ -9,9 +9,8 @@
 //
 // THE PAGE HAS TWO STATES, picked by the clock (screenResetPriceAt in
 // data/launch-schedule.js):
-//   'sale'  $67 with $99 crossed out, "Holiday pricing". No end date yet
-//           (extended 2026-12-01; see SCREEN_RESET_SALE_ENDS).
-//   'full'  $99, once SCREEN_RESET_SALE_ENDS is set and passes.
+//   'sale'  $67 with $99 crossed out, "Holiday pricing", through Sun Dec 20.
+//   'full'  $99, from Mon Dec 21 00:00 Central (SCREEN_RESET_SALE_ENDS).
 // Any string that differs between the two is written as
 // { sale: '…', full: '…' }. In the 'full' state there is no crossed-out
 // price and no countdown. Everything else is the same in both states.
@@ -69,7 +68,7 @@ export function forPhase(value, phase) {
 export const SCREEN_RESET = {
   logoAlt: 'Growth Mindset Parenting',
   cta: 'Get The Screen Reset',
-  // Shown in place of every buy button while SCREEN_RESET_ON_SALE is false
+  // Shown in place of every buy button before SCREEN_RESET_SALE_STARTS
   // (data/launch-schedule.js). Katie, 2026-12-03.
   comingSoon: 'Coming soon',
 
@@ -347,7 +346,7 @@ export const SCREEN_RESET = {
       },
     ],
     fine: 'Secure checkout · 14-day guarantee',
-    // Shown instead while SCREEN_RESET_ON_SALE is false (Katie, 2026-12-03).
+    // Shown instead before SCREEN_RESET_SALE_STARTS (Katie, 2026-12-03).
     fineSoon: '14-day guarantee',
   },
 
@@ -407,7 +406,7 @@ export const SCREEN_RESET = {
     headline: 'One weekend.',
     headlineAccent: 'A reset that lasts.',
     body: 'We have to help our kids learn to make screens part of their life, not all of their life. Start this weekend.',
-    // Shown instead while SCREEN_RESET_ON_SALE is false (Katie, 2026-12-03).
+    // Shown instead before SCREEN_RESET_SALE_STARTS (Katie, 2026-12-03).
     bodySoon: 'We have to help our kids learn to make screens part of their life, not all of their life.',
     fine: {
       // Sale state: the page shows $99 crossed out and $67 in front of this.

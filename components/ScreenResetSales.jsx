@@ -4,7 +4,7 @@ import {
   checkoutFor,
   forPhase,
 } from '../data/screen-reset-sales';
-import { SCREEN_RESET_ON_SALE, SCREEN_RESET_SALE_ENDS } from '../data/launch-schedule';
+import { SCREEN_RESET_SALE_ENDS, screenResetOpenAt } from '../data/launch-schedule';
 import CheckoutLink from './CheckoutLink';
 import StickyBuyBar from './StickyBuyBar';
 import SalesCountdown from './SalesCountdown';
@@ -52,7 +52,7 @@ function Mailto({ before, email, after }) {
   );
 }
 
-export default function ScreenResetSales({ phase = 'sale', open = SCREEN_RESET_ON_SALE }) {
+export default function ScreenResetSales({ phase = 'sale', open = screenResetOpenAt() }) {
   const s = SCREEN_RESET;
   const onSale = phase !== 'full';
   const checkout = checkoutFor(phase);
@@ -122,7 +122,7 @@ export default function ScreenResetSales({ phase = 'sale', open = SCREEN_RESET_O
             </ul>
           </div>
           <div className="srs-hero-media">
-            {onSale && SCREEN_RESET_SALE_ENDS != null && <SalesCountdown deadline={SCREEN_RESET_SALE_ENDS} labels={s.hero.countdown} />}
+            {open && onSale && SCREEN_RESET_SALE_ENDS != null && <SalesCountdown deadline={SCREEN_RESET_SALE_ENDS} labels={s.hero.countdown} />}
             <img
               src="/images/screen-reset/sean-studio.webp"
               alt={s.hero.photoAlt}

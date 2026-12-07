@@ -2,13 +2,12 @@
 // price on /screen-reset/, the checkout link the buy buttons use, the site
 // banner and the popup.
 //
-// Nobody presses anything when the $67 price starts (Sat Nov 21 2026, 00:00
-// Central) — the site reads the clock. Since 2026-12-01 the sale has NO end
-// date (SCREEN_RESET_SALE_ENDS = null), so the site must stay on $67 with no
-// countdown, however far in the future. When an end date is set again, the
-// "sale has an end date" checks below start running. So the
+// Nobody presses anything when the course goes on sale at $67 (Tue Dec 8
+// 2026, 5:00am Central) or when $99 starts (Mon Dec 21, 00:00 Central) — the
+// site reads the clock. If SCREEN_RESET_SALE_ENDS is ever set back to null,
+// the "no end date" checks below run instead. So the
 // only thing between a correct switch and a wrong one is this arithmetic,
-// and late November is Central STANDARD time (UTC-6), an hour different from
+// and December is Central STANDARD time (UTC-6), an hour different from
 // the October dates the Autopilot launch used.
 //
 // Run it with:
@@ -40,17 +39,19 @@ const check = (ok, label, detail = '') => {
 const at = (central) => Date.parse(central);
 
 console.log('— the two dates —');
-check(schedule.SCREEN_RESET_SALE_STARTS === at('2026-11-21T00:00:00-06:00'), 'sale starts Sat Nov 21 2026, 00:00 Central (UTC-6)', new Date(schedule.SCREEN_RESET_SALE_STARTS).toISOString());
+check(schedule.SCREEN_RESET_SALE_STARTS === at('2026-12-08T05:00:00-06:00'), 'on sale Tue Dec 8 2026, 5:00am Central (UTC-6)', new Date(schedule.SCREEN_RESET_SALE_STARTS).toISOString());
 const OPEN_ENDED = schedule.SCREEN_RESET_SALE_ENDS == null;
 check(OPEN_ENDED || schedule.SCREEN_RESET_SALE_ENDS > schedule.SCREEN_RESET_SALE_STARTS, 'sale end is either not set, or after the start', OPEN_ENDED ? 'not set (open-ended sale)' : new Date(schedule.SCREEN_RESET_SALE_ENDS).toISOString());
 const centralDay = (ms) => new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(ms);
+if (!OPEN_ENDED) check(schedule.SCREEN_RESET_SALE_ENDS === at('2026-12-21T00:00:00-06:00'), '$99 from Mon Dec 21 2026, 00:00 Central (UTC-6)', new Date(schedule.SCREEN_RESET_SALE_ENDS).toISOString());
 console.log(`      sale starts, in Texas: ${centralDay(schedule.SCREEN_RESET_SALE_STARTS)}`);
 if (!OPEN_ENDED) console.log(`      last minute of sale:   ${centralDay(schedule.SCREEN_RESET_SALE_ENDS - 60000)}`);
 
 // [moment in Central time, price, banner, popup, what it is]
 const CASES = [
-  ['2026-11-20T12:00:00-06:00', 'sale', null, null, 'Fri Nov 20, 12:00 CST (day before; page previews the sale)'],
-  ['2026-11-21T00:00:01-06:00', 'sale', 'screenResetSale', 'screenResetSale', 'Sat Nov 21, 00:00:01 CST (sale has just started)'],
+  ['2026-12-07T12:00:00-06:00', 'sale', null, null, 'Mon Dec 7, 12:00 CST (day before; page previews the sale)'],
+  ['2026-12-08T04:59:59-06:00', 'sale', null, null, 'Tue Dec 8, 4:59:59am CST (one second before launch)'],
+  ['2026-12-08T05:00:01-06:00', 'sale', 'screenResetSale', 'screenResetSale', 'Tue Dec 8, 5:00:01am CST (sale has just started)'],
   ...(OPEN_ENDED
     ? [
         ['2026-12-01T00:00:01-06:00', 'sale', 'screenResetSale', 'screenResetSale', 'Tue Dec 1, 00:00:01 CST (old end date passed; sale continues)'],
@@ -133,17 +134,14 @@ check(count(drawn(true), /data-checkout/g) === 7 && !/Coming soon/.test(drawn(tr
 check(!/Secure checkout|Start this weekend/.test(drawn(false)), 'not on sale: no "Secure checkout" or "Start this weekend"');
 check(/Holiday pricing/.test(drawn(false)) && /\$67/.test(drawn(false)) && /14-day guarantee/.test(drawn(false)), 'not on sale: $67, "Holiday pricing" and the guarantee still show');
 check(/Secure checkout/.test(drawn(true)) && /Start this weekend/.test(drawn(true)), 'on sale: "Secure checkout" and "Start this weekend" are back');
+check(!/ends in/.test(words(drawn(false))), 'not on sale: no countdown next to "Coming soon"');
 
-if (!schedule.SCREEN_RESET_ON_SALE) {
-  // Not on sale: no banner or popup at any time. The dated checks below only
-  // mean something once the switch is on, so stop here.
-  for (const day of ['2026-11-25', '2026-12-03', '2027-06-01']) {
-    const ms = at(`${day}T12:00:00-06:00`);
-    check(banner.phaseAt(ms) === null && popup.phaseAt(ms) === null && shownBy(runScript(ms, '/')) === null, `not on sale: no banner, no popup on ${day}`);
-  }
-  if (REQUIRE_LIVE) check(false, 'SCREEN_RESET_ON_SALE is false, so nobody can buy');
-  console.log(failed ? `\n${failed} check(s) wrong.` : '\nAll "Coming soon" checks correct.');
-  process.exit(failed ? 1 : 0);
+// Buy buttons switch on at the same moment as the banner and popup.
+const S0 = schedule.SCREEN_RESET_SALE_STARTS;
+check(!schedule.screenResetOpenAt(S0 - 1000) && schedule.screenResetOpenAt(S0), 'buy buttons: "Coming soon" until 5:00am Dec 8, buy links from then');
+for (const day of ['2026-12-03', '2026-12-07']) {
+  const ms = at(`${day}T12:00:00-06:00`);
+  check(!schedule.screenResetOpenAt(ms) && banner.phaseAt(ms) === null && popup.phaseAt(ms) === null && shownBy(runScript(ms, '/')) === null, `before launch: "Coming soon", no banner, no popup on ${day}`);
 }
 
 const overridden = banner.OVERRIDE || popup.OVERRIDE;
@@ -189,7 +187,7 @@ for (const [central, price, bannerPhase, popupPhase, label] of CASES) {
       const bp = everySalePriceIsAnchored(shownBanner);
       // Two lines in the HTML (wide screens and phones), one shown at a time.
       check(bp.ok && bp.count === 2, 'banner: $99 crossed out next to $67, on both lines', `count=${bp.count}`);
-      check(/^ ?Holiday pricing: The Screen Reset, a weekend course to help parents stop fighting over screens\. \$99 \$67 Holiday pricing: The Screen Reset, \$99 \$67 Get it now/.test(words(shownBanner)), 'banner: reads as approved', words(shownBanner).trim().slice(0, 90));
+      check(/^ ?Holiday pricing: The Screen Reset, a minicourse to help parents stop fighting over screens\. \$99 \$67 Holiday pricing: The Screen Reset, \$99 \$67 Get it now/.test(words(shownBanner)), 'banner: reads as approved', words(shownBanner).trim().slice(0, 90));
       check(!/Black Friday|Nov(ember)? 30/.test(words(shownBanner)), 'banner: no Black Friday, no Nov 30');
     } else {
       check(shownBanner === '', 'no banner yet');
@@ -252,7 +250,7 @@ check(!/\$|Nov|\d{4}/.test(eb.text + eb.textShort) && !eb.countdownTo, 'plain ba
 check(banner.BANNERS.screenResetSale.countdownTo === E && popup.POPUPS.screenResetSale.countdownTo === E, OPEN_ENDED ? 'sale banner and popup have no countdown (no end date)' : 'sale banner and popup count down to the sale end');
 
 console.log('\n— pages that hide the banner and popup —');
-const mid = at('2026-11-25T12:00:00-06:00');
+const mid = at('2026-12-10T12:00:00-06:00');
 // Four days after the sale ends, or Dec 5 2026 while there is no end date.
 const after = OPEN_ENDED ? at('2026-12-05T12:00:00-06:00') : schedule.SCREEN_RESET_SALE_ENDS + 4 * 86400000;
 for (const path of ['/screen-reset/', '/screen-reset/thank-you/', '/autopilot/', '/autopilot/thank-you/', '/autopilot/enroll-preview/', '/workshop/', '/workshop/thank-you/', '/workshop/replay/']) {
