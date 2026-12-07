@@ -259,8 +259,8 @@ export default function EssayPage({ params }) {
           {banner?.href && (
             <a href={banner.href} className="es-top-banner">
               <picture>
-                <source media="(max-width: 640px)" srcSet={banner.image.mobileSrc} width="750" height="640" />
-                <img src={banner.image.src} alt={banner.image.alt} width="1200" height="280" />
+                {banner.image.mobileSrc && <source media="(max-width: 640px)" srcSet={banner.image.mobileSrc} width="750" height="640" />}
+                <img src={banner.image.src} alt={banner.image.alt} width={banner.image.width} height={banner.image.height} />
               </picture>
             </a>
           )}

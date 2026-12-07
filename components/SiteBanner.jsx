@@ -70,10 +70,14 @@ function BannerPrice({ banner }) {
       {' '}
       {/* One unbreakable piece, so "$67 through Nov 30." never splits. */}
       <span className="gmp-banner-price">
-        <s className="gmp-banner-was">
-          <span className="gmp-banner-sr">Regular price </span>
-          {banner.priceAnchor}
-        </s>{' '}
+        {banner.priceAnchor && (
+          <>
+            <s className="gmp-banner-was">
+              <span className="gmp-banner-sr">Regular price </span>
+              {banner.priceAnchor}
+            </s>{' '}
+          </>
+        )}
         <strong className="gmp-banner-now">{banner.price}</strong>
         {banner.priceSuffix ? ` ${banner.priceSuffix}` : null}
       </span>

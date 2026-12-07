@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 // Checks that The Screen Reset switches itself at the right moments: the
 // price on /screen-reset/, the checkout link the buy buttons use, the site
 // banner and the popup.
@@ -276,6 +277,26 @@ for (const central of ['2026-11-17T12:00:00-06:00', '2026-11-20T12:00:00-06:00',
   check(!AUTOPILOT.includes(b) && !AUTOPILOT.includes(p), `no Autopilot banner or popup at ${central}`, `banner=${b} popup=${p}`);
 }
 check(schedule.autopilotPageAt(mid) === 'waitlist' && schedule.autopilotPageAt(after) === 'waitlist', '/autopilot/ is still the waitlist page');
+
+console.log('\n— freebie essay picture banner (all essays) —');
+const essayBanner = await import('../content/essays/autopilot-banner.js');
+const { ESSAYS } = await import('../content/essays/index.js');
+const slugs = Object.keys(ESSAYS);
+check(slugs.length === 8, 'there are 8 freebie essays', slugs.join(', '));
+for (const slug of slugs) {
+  const e = ESSAYS[slug];
+  const before = essayBanner.essayBannerAt(e, schedule.SCREEN_RESET_SALE_STARTS - 1000);
+  const start = essayBanner.essayBannerAt(e, schedule.SCREEN_RESET_SALE_STARTS);
+  const end = schedule.SCREEN_RESET_SALE_ENDS == null ? null : essayBanner.essayBannerAt(e, schedule.SCREEN_RESET_SALE_ENDS);
+  const lastSale = schedule.SCREEN_RESET_SALE_ENDS == null ? start : essayBanner.essayBannerAt(e, schedule.SCREEN_RESET_SALE_ENDS - 1000);
+  check(!before || !/screen-reset/.test(before.href), `${slug}: before launch, no Screen Reset banner`, before ? before.href.slice(0, 40) : 'none');
+  check(start.image.src.includes('holiday') && start.href === `/screen-reset/?utm_source=website&utm_medium=essay&utm_campaign=screen-reset-launch&utm_content=${slug}-essay-banner`, `${slug}: at launch, $67 holiday banner`);
+  check(lastSale.image.src.includes('holiday'), `${slug}: last second of sale, still $67 banner`);
+  if (end) check(end.image.src.includes('-99-') && end.href === `/screen-reset/?utm_source=website&utm_medium=essay&utm_campaign=screen-reset&utm_content=${slug}-essay-banner`, `${slug}: at sale end, $99 banner`);
+}
+for (const img of Object.values(essayBanner.SCREEN_RESET_ESSAY_BANNERS)) {
+  check(existsSync(new URL(`../public${img.src}`, import.meta.url)), `picture exists: ${img.src}`);
+}
 
 console.log('\n— checkout links —');
 const placeholders = [
