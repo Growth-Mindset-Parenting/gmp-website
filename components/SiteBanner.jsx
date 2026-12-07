@@ -41,7 +41,7 @@ function cookieSaysDismissed(version) {
   }
 }
 
-// Live "2d 14h 05m 33s left" for a banner with `countdownTo`. The site is
+// Live "2d 14h 05m left" for a banner with `countdownTo`. The site is
 // static HTML built days earlier, so it draws nothing until the browser has
 // its own clock — no stale numbers flash on first paint.
 function BannerCountdown({ to, suffix }) {
@@ -55,7 +55,8 @@ function BannerCountdown({ to, suffix }) {
   if (!left) return null;
   return (
     <span className="gmp-banner-countdown">
-      {left.d}d {pad2(left.h)}h {pad2(left.m)}m {pad2(left.s)}s {suffix}
+      {/* No seconds, ever (Katie, 2026-12-07). */}
+      {left.d}d {pad2(left.h)}h {pad2(left.m)}m {suffix}
     </span>
   );
 }
