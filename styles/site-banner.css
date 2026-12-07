@@ -225,6 +225,10 @@ html[data-banner-phase='screenReset']:not([data-banner='hidden']) .gmp-banner[da
 @media (max-width: 1000px) {
   .gmp-banner-sr-design .gmp-banner-text { display: none; }
 }
+/* With a countdown in the bar the sentence runs out of room sooner. */
+@media (max-width: 1240px) {
+  .gmp-banner-sr-design:has(.gmp-banner-countdown) .gmp-banner-text { display: none; }
+}
 
 /* Phones: mark, name, prices and a shorter button, in one line. */
 @media (max-width: 720px) {
@@ -247,5 +251,14 @@ html[data-banner-phase='screenReset']:not([data-banner='hidden']) .gmp-banner[da
     font-size: 12px;
   }
   .gmp-banner-sr-design .gmp-banner-cta:has(.gmp-banner-cta-short) .gmp-banner-cta-full { display: none; }
+  /* A countdown does not fit on the same line: it drops to a second line,
+     lined up under the course name. */
+  .gmp-banner-sr-design .gmp-banner-link { flex-wrap: wrap; row-gap: 6px; }
+  .gmp-banner-sr-design .gmp-banner-countdown {
+    order: 9;
+    margin-left: 33px;
+    margin-right: 40%;
+    font-size: 12px;
+  }
   .gmp-banner-cta-short { display: inline; }
 }
