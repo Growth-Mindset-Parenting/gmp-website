@@ -81,6 +81,54 @@ function BannerPrice({ banner }) {
   );
 }
 
+// The Screen Reset's small pie mark, for a banner with `design:
+// 'screenReset'`. Shapes copied exactly from Katie's design file "The Screen
+// Reset Kajabi Set" (symbol sr-mark-rev, the version for dark backgrounds) —
+// do not redraw them.
+function ScreenResetMark() {
+  return (
+    <svg className="gmp-banner-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+      <path
+        d="M 44 56 L 44 18 A 38 38 0 1 0 82 56 Z"
+        fill="var(--ink)"
+        stroke="var(--paper)"
+        strokeWidth="9"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M 56 44 L 56 6 A 38 38 0 0 1 94 44 Z"
+        fill="var(--accent)"
+        stroke="var(--paper)"
+        strokeWidth="9"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+// The inside of a `design: 'screenReset'` banner (see data/site-banner.js).
+function ScreenResetBannerBody({ banner }) {
+  return (
+    <>
+      <ScreenResetMark />
+      <span className="gmp-banner-name">
+        The Screen <span className="gmp-banner-name-accent">Reset</span>
+      </span>
+      {banner.tag && <span className="gmp-banner-tag">{banner.tag}</span>}
+      <span className="gmp-banner-text">{banner.text}</span>
+      <BannerPrice banner={banner} />
+      {banner.countdownTo && (
+        <BannerCountdown to={banner.countdownTo} suffix={banner.countdownSuffix} />
+      )}
+      <span className="gmp-banner-cta">
+        <span className="gmp-banner-cta-full">{banner.cta}</span>
+        {banner.ctaShort && <span className="gmp-banner-cta-short">{banner.ctaShort}</span>}{' '}
+        <span aria-hidden="true">&rarr;</span>
+      </span>
+    </>
+  );
+}
+
 export default function SiteBanner() {
   const pathname = usePathname();
   // The version the visitor closed this session (the cookie covers later ones).
@@ -129,7 +177,7 @@ export default function SiteBanner() {
       <aside
         key={phase}
         data-phase={phase}
-        className={`gmp-banner${banner.textShort ? '' : ' gmp-banner-single'}`}
+        className={`gmp-banner${banner.textShort ? '' : ' gmp-banner-single'}${banner.design === 'screenReset' ? ' gmp-banner-sr-design' : ''}`}
         aria-label="Announcement"
       >
         <Link
@@ -137,16 +185,22 @@ export default function SiteBanner() {
           className="gmp-banner-link"
           onClick={() => trackPromotion('select_promotion', banner)}
         >
-          <span className="gmp-banner-text">{banner.text}<BannerPrice banner={banner} /></span>
-          {banner.textShort && (
-            <span className="gmp-banner-text-short">{banner.textShort}<BannerPrice banner={banner} /></span>
+          {banner.design === 'screenReset' ? (
+            <ScreenResetBannerBody banner={banner} />
+          ) : (
+            <>
+              <span className="gmp-banner-text">{banner.text}<BannerPrice banner={banner} /></span>
+              {banner.textShort && (
+                <span className="gmp-banner-text-short">{banner.textShort}<BannerPrice banner={banner} /></span>
+              )}
+              {banner.countdownTo && (
+                <BannerCountdown to={banner.countdownTo} suffix={banner.countdownSuffix} />
+              )}
+              <span className="gmp-banner-cta">
+                {banner.cta} <span aria-hidden="true">&rarr;</span>
+              </span>
+            </>
           )}
-          {banner.countdownTo && (
-            <BannerCountdown to={banner.countdownTo} suffix={banner.countdownSuffix} />
-          )}
-          <span className="gmp-banner-cta">
-            {banner.cta} <span aria-hidden="true">&rarr;</span>
-          </span>
         </Link>
         <button
           type="button"

@@ -156,10 +156,18 @@ export const BANNERS = {
   // then `price`, then `priceSuffix`. So this one reads "… stop fighting over
   // screens. $99 (crossed out) $67." The two prices come from
   // PRICES in data/screen-reset-sales.js, never typed here.
+  //
+  // `design: 'screenReset'` (Katie picked "option B", 2026-12-07) draws the
+  // dark-brown bar: the pie mark, the course name with "Reset" in orange, the
+  // `tag` in an outlined pill, `text`, the prices, and `cta` as an orange
+  // button. Phones show the mark, the name, the prices and `ctaShort` only.
+  // Mockups: Screen_Reset/Outputs/2026-12-07-screen-reset-banner-options.html
   screenResetSale: {
-    version: 'screen-reset-sale-4',
-    text: 'Holiday pricing: The Screen Reset, a minicourse to help parents stop fighting over screens.',
-    textShort: 'Holiday pricing: The Screen Reset,',
+    version: 'screen-reset-sale-5',
+    design: 'screenReset',
+    tag: 'Holiday pricing',
+    text: 'A minicourse to help parents stop fighting over screens.',
+    ctaShort: 'Get it',
     priceAnchor: PRICES.full,
     price: PRICES.sale,
     cta: 'Get it now',
@@ -173,9 +181,9 @@ export const BANNERS = {
   // with no end date. No price and no dates in the copy, so it never goes
   // stale.
   screenReset: {
-    version: 'screen-reset-2',
-    text: 'The Screen Reset: a minicourse to help parents stop fighting over screens and teach their kid to put them down.',
-    textShort: 'The Screen Reset: a minicourse on screens.',
+    version: 'screen-reset-3',
+    design: 'screenReset',
+    text: 'A minicourse to help parents stop fighting over screens and teach their kid to put them down.',
     cta: 'See the course',
     href: '/screen-reset/?utm_source=website&utm_medium=banner&utm_campaign=screen-reset',
   },
