@@ -74,7 +74,7 @@ export const SCREEN_RESET = {
 
   // 1. Top of page
   hero: {
-    eyebrow: 'A minicourse for parents of kids 9 to 14',
+    eyebrow: 'A minicourse for parents of kids 9 to 15',
     headline: 'Screens should be part of your kid’s life.',
     headlineAccent: 'Not all of it.',
     subtitle:
@@ -365,7 +365,7 @@ export const SCREEN_RESET = {
     headline: 'Have questions?',
     headlineAccent: 'I’ve got answers.',
     items: [
-      { q: 'How old should my kid be?', a: 'Most of my work is built for parents of kids 9 to 14. It works from about 8 up to 16.' },
+      { q: 'How old should my kid be?', a: 'Most of my work is built for parents of kids 9 to 15. It works from about 8 up to 16.' },
       {
         q: 'What if my kid refuses?',
         a: 'Expect some of that. The class is designed to help kids design the system. Kids fight rules that get handed to them. They’re a lot more likely to keep ones they helped write. There’s a podcast to address that.',
