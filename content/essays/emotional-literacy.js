@@ -15,7 +15,7 @@
 
 // Tagged so waitlist joins from this page show up as their own row in the
 // "GMP Link Tracker" sheet (UTM tab).
-const WAITLIST_HREF = '/autopilot/?utm_source=website&utm_medium=essay&utm_campaign=autopilot-waitlist&utm_content=emotional-literacy-essay';
+const WAITLIST_HREF = '/autopilot/?src_medium=essay&src_campaign=autopilot-waitlist&src_content=emotional-literacy-essay';
 
 export const EMOTIONAL_LITERACY_ESSAY = {
   slug: 'emotional-literacy',
@@ -29,9 +29,9 @@ export const EMOTIONAL_LITERACY_ESSAY = {
   titleLead: 'Nobody can control everything they feel. But everyone can control',
   titleItalic: 'what they do with feelings.',
   dek: 'Your brain is under construction right now — literally. Here’s what’s actually going on in there, and what to do when your feelings get loud.',
-  bannerHref: '/autopilot/?utm_source=website&utm_medium=essay&utm_campaign=autopilot-waitlist&utm_content=emotional-literacy-essay-banner',
+  bannerHref: '/autopilot/?src_medium=essay&src_campaign=autopilot-waitlist&src_content=emotional-literacy-essay-banner',
   // From doors open: the Enroll now banner, tracked as a sales click.
-  salesBannerHref: '/autopilot/?utm_source=website&utm_medium=essay&utm_campaign=autopilot-sales&utm_content=emotional-literacy-essay-banner',
+  salesBannerHref: '/autopilot/?src_medium=essay&src_campaign=autopilot-sales&src_content=emotional-literacy-essay-banner',
   byline: 'Growth Mindset Parenting · Fourteen years in middle school classrooms · Three boys at home',
   metaTitle: 'Emotional Literacy for Kids: What to Do When Your Feelings Get Loud',
   metaDescription: 'A guide by Sean Kane, written for nine-to-thirteen-year-olds: what’s going on in your brain, the five feeling chemicals, the lizard and the wizard, and the questions that turn a reaction into a choice.',
@@ -195,7 +195,7 @@ export const EMOTIONAL_LITERACY_ESSAY = {
     ctaLead: 'The waitlist hears first when Autopilot opens again.',
     ctaLabel: 'Join the Autopilot waitlist',
     ctaHref: WAITLIST_HREF,
-    salesCtaHref: '/autopilot/?utm_source=website&utm_medium=essay&utm_campaign=autopilot-sales&utm_content=emotional-literacy-essay',
+    salesCtaHref: '/autopilot/?src_medium=essay&src_campaign=autopilot-sales&src_content=emotional-literacy-essay',
     signoffByline: 'Growth Mindset Parenting · Austin, TX',
     colophon: 'From Growth Mindset Parenting — the same practices Sean used in room 201, now at the kitchen table. Built on educational research, fourteen years in middle school classrooms, and three boys at home.',
   },

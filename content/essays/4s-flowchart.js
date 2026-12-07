@@ -12,7 +12,7 @@
 
 // Tagged so waitlist joins from this page show up as their own row in the
 // "GMP Link Tracker" sheet (UTM tab).
-const WAITLIST_HREF = '/autopilot/?utm_source=website&utm_medium=essay&utm_campaign=autopilot-waitlist&utm_content=4s-flowchart-essay';
+const WAITLIST_HREF = '/autopilot/?src_medium=essay&src_campaign=autopilot-waitlist&src_content=4s-flowchart-essay';
 
 export const FOUR_S_FLOWCHART_ESSAY = {
   slug: '4s-flowchart',
@@ -21,9 +21,9 @@ export const FOUR_S_FLOWCHART_ESSAY = {
   titleLead: 'The',
   titleItalic: '4S Flowchart.',
   dek: 'Your middle schooler’s complaining isn’t the problem to solve — it’s the raw material to teach. Here’s the four-step move that turns feelings into action, out loud, in real time.',
-  bannerHref: '/autopilot/?utm_source=website&utm_medium=essay&utm_campaign=autopilot-waitlist&utm_content=4s-flowchart-essay-banner',
+  bannerHref: '/autopilot/?src_medium=essay&src_campaign=autopilot-waitlist&src_content=4s-flowchart-essay-banner',
   // From doors open: the Enroll now banner, tracked as a sales click.
-  salesBannerHref: '/autopilot/?utm_source=website&utm_medium=essay&utm_campaign=autopilot-sales&utm_content=4s-flowchart-essay-banner',
+  salesBannerHref: '/autopilot/?src_medium=essay&src_campaign=autopilot-sales&src_content=4s-flowchart-essay-banner',
   inside: [
     'Stamp — Name it out loud',
     'Specify — Offer a precise word',
@@ -190,7 +190,7 @@ export const FOUR_S_FLOWCHART_ESSAY = {
     ctaLead: 'The waitlist hears first when Autopilot opens again.',
     ctaLabel: 'Join the Autopilot waitlist',
     ctaHref: WAITLIST_HREF,
-    salesCtaHref: '/autopilot/?utm_source=website&utm_medium=essay&utm_campaign=autopilot-sales&utm_content=4s-flowchart-essay',
+    salesCtaHref: '/autopilot/?src_medium=essay&src_campaign=autopilot-sales&src_content=4s-flowchart-essay',
     signoffByline: 'Growth Mindset Parenting · Austin, TX',
     colophon: 'From Growth Mindset Parenting — the same practices Sean used in room 201, now at the kitchen table. Built on educational research, fourteen years in middle school classrooms, and three boys at home.',
   },

@@ -10,7 +10,7 @@
 
 // Tagged so waitlist joins from this page show up as their own row in the
 // "GMP Link Tracker" sheet (UTM tab).
-const WAITLIST_HREF = '/autopilot/?utm_source=website&utm_medium=essay&utm_campaign=autopilot-waitlist&utm_content=six-middle-skills-essay';
+const WAITLIST_HREF = '/autopilot/?src_medium=essay&src_campaign=autopilot-waitlist&src_content=six-middle-skills-essay';
 
 // One skill's section, in the field guide's order: research paragraph,
 // before it's online, as it develops, why it matters.
@@ -37,9 +37,9 @@ export const SIX_MIDDLE_SKILLS_ESSAY = {
   titleLead: 'The six',
   titleItalic: 'middle skills.',
   dek: 'The strategies that worked when your kid was eight stop working around eleven or twelve. Here are the six skills middle schoolers are actually building — what each looks like before it’s online, as it develops, and where it leads.',
-  bannerHref: '/autopilot/?utm_source=website&utm_medium=essay&utm_campaign=autopilot-waitlist&utm_content=six-middle-skills-essay-banner',
+  bannerHref: '/autopilot/?src_medium=essay&src_campaign=autopilot-waitlist&src_content=six-middle-skills-essay-banner',
   // From doors open (Oct 3): the Enroll now banner, tracked as a sales click.
-  salesBannerHref: '/autopilot/?utm_source=website&utm_medium=essay&utm_campaign=autopilot-sales&utm_content=six-middle-skills-essay-banner',
+  salesBannerHref: '/autopilot/?src_medium=essay&src_campaign=autopilot-sales&src_content=six-middle-skills-essay-banner',
   byline: 'Growth Mindset Parenting · Fourteen years in middle school classrooms · Three boys at home',
   metaTitle: 'The Six Middle Skills: A Field Guide for Parents of Middle Schoolers',
   metaDescription: 'A field guide by Sean Kane: the six skills your middle schooler is still building, what each looks like before it’s online and as it develops, and where it leads.',
@@ -213,7 +213,7 @@ export const SIX_MIDDLE_SKILLS_ESSAY = {
     ctaLabel: 'Join the Autopilot waitlist',
     ctaHref: WAITLIST_HREF,
     // From doors open (Oct 3): the Enroll in Autopilot button, tracked as a sales click.
-    salesCtaHref: '/autopilot/?utm_source=website&utm_medium=essay&utm_campaign=autopilot-sales&utm_content=six-middle-skills-essay',
+    salesCtaHref: '/autopilot/?src_medium=essay&src_campaign=autopilot-sales&src_content=six-middle-skills-essay',
     signoffByline: 'Growth Mindset Parenting · Austin, TX',
     colophon: 'From Growth Mindset Parenting — the same practices Sean used in room 201, now at the kitchen table. Built on educational research, fourteen years in middle school classrooms, and three boys at home.',
   },

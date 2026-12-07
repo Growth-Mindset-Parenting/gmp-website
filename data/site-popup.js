@@ -125,7 +125,7 @@ export const POPUPS = {
     headlineAccent: 'responsibility.',
     body: 'A free, 60-minute live workshop on handing the load back to your kid, one system at a time.',
     cta: 'Save my seat',
-    href: '/workshop/?utm_source=website&utm_medium=popup&utm_campaign=autopilot-workshop',
+    href: '/workshop/?src_medium=popup&src_campaign=autopilot-workshop',
     dismiss: "No thanks, I'll keep reminding them myself",
   },
 
@@ -143,7 +143,7 @@ export const POPUPS = {
       after: " and develop their kids' executive function.",
     },
     cta: 'Join the waitlist',
-    href: '/autopilot/?utm_source=website&utm_medium=popup&utm_campaign=autopilot-waitlist',
+    href: '/autopilot/?src_medium=popup&src_campaign=autopilot-waitlist',
     dismiss: 'No thanks, the chore chart is working great',
   },
 
@@ -163,7 +163,7 @@ export const POPUPS = {
     // (Katie, 2026-10-09). The timer vanishes at zero; the popup stays until
     // PROMOS_OFF.
     countdownTo: CART_CLOSES,
-    href: '/autopilot/?utm_source=website&utm_medium=popup&utm_campaign=autopilot-sales',
+    href: '/autopilot/?src_medium=popup&src_campaign=autopilot-sales',
     dismiss: 'No thanks, the chore chart is working great',
   },
 
@@ -187,7 +187,7 @@ export const POPUPS = {
     // Days/hours/min/sec boxes counting to the end of the $67 price, once
     // it has an end date (null = no countdown). The popup turns off then.
     countdownTo: SCREEN_RESET_SALE_ENDS,
-    href: '/screen-reset/?utm_source=website&utm_medium=popup&utm_campaign=screen-reset-launch',
+    href: '/screen-reset/?src_medium=popup&src_campaign=screen-reset-launch',
     dismiss: 'No thanks, we’ll keep negotiating',
   },
 };

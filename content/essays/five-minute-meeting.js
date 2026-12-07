@@ -8,7 +8,7 @@
 
 // Tagged so waitlist joins from this page show up as their own row in the
 // "GMP Link Tracker" sheet (UTM tab).
-const WAITLIST_HREF = '/autopilot/?utm_source=website&utm_medium=essay&utm_campaign=autopilot-waitlist&utm_content=five-minute-meeting-essay';
+const WAITLIST_HREF = '/autopilot/?src_medium=essay&src_campaign=autopilot-waitlist&src_content=five-minute-meeting-essay';
 
 export const FIVE_MINUTE_MEETING_ESSAY = {
   slug: 'five-minute-meeting',
@@ -16,9 +16,9 @@ export const FIVE_MINUTE_MEETING_ESSAY = {
   titleLead: 'The five minute',
   titleItalic: 'meeting',
   dek: 'A simple, repeatable conversation that helps your kid build executive function, without taking over their afternoon.',
-  bannerHref: '/autopilot/?utm_source=website&utm_medium=essay&utm_campaign=autopilot-waitlist&utm_content=five-minute-meeting-essay-banner',
+  bannerHref: '/autopilot/?src_medium=essay&src_campaign=autopilot-waitlist&src_content=five-minute-meeting-essay-banner',
   // From doors open (Oct 3): the Enroll now banner, tracked as a sales click.
-  salesBannerHref: '/autopilot/?utm_source=website&utm_medium=essay&utm_campaign=autopilot-sales&utm_content=five-minute-meeting-essay-banner',
+  salesBannerHref: '/autopilot/?src_medium=essay&src_campaign=autopilot-sales&src_content=five-minute-meeting-essay-banner',
   inside: [
     'Why struggle is how executive function gets built',
     'The three questions, in order',
@@ -165,7 +165,7 @@ export const FIVE_MINUTE_MEETING_ESSAY = {
     ctaLabel: 'Join the Autopilot waitlist',
     ctaHref: WAITLIST_HREF,
     // From doors open (Oct 3): the Enroll in Autopilot button, tracked as a sales click.
-    salesCtaHref: '/autopilot/?utm_source=website&utm_medium=essay&utm_campaign=autopilot-sales&utm_content=five-minute-meeting-essay',
+    salesCtaHref: '/autopilot/?src_medium=essay&src_campaign=autopilot-sales&src_content=five-minute-meeting-essay',
     signoffByline: 'Growth Mindset Parenting · Austin, TX',
     colophon: 'From Growth Mindset Parenting — the same practices Sean used in room 201, now at the kitchen table. Built on educational research, fourteen years in middle school classrooms, and three boys at home.',
   },

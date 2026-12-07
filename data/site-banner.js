@@ -21,7 +21,8 @@
 // banner; the popup does that job. The site is static HTML, so every scheduled banner is in the page
 // and a tiny script picks the right one before paint (lib/banner-script.js).
 //
-// Every banner link carries utm_source=website (see lib/attribution.js).
+// Banner links carry src_* markers, NEVER utm_* (see lib/attribution.js):
+// utm_* on our own links steals credit from Instagram/email in Google Analytics.
 // Our own buttons never replace an outside source, so a visitor who arrived
 // from Instagram still counts as Instagram in Kit — the banner tags only
 // fill in for visitors whose source we don't already know.
@@ -119,7 +120,7 @@ export const BANNERS = {
     text: "Autopilot: five 75-minute classes to help parents stop over-functioning and develop their kid's executive function.",
     textShort: 'Autopilot: five 75-minute classes.',
     cta: 'Join the waitlist',
-    href: '/autopilot/?utm_source=website&utm_medium=banner&utm_campaign=autopilot-waitlist',
+    href: '/autopilot/?src_medium=banner&src_campaign=autopilot-waitlist',
   },
 
   // Not on the schedule (the popup covers the workshop). Only shows if
@@ -130,7 +131,7 @@ export const BANNERS = {
     text: "Free live workshop · Sunday, Oct 4 or Monday, Oct 5 — Stop being your kid's prefrontal cortex.",
     textShort: 'Free live workshop · Sun Oct 4 or Mon Oct 5',
     cta: 'Save my spot',
-    href: '/workshop/?utm_source=website&utm_medium=banner&utm_campaign=autopilot-workshop',
+    href: '/workshop/?src_medium=banner&src_campaign=autopilot-workshop',
   },
 
   // Sat Oct 3, 00:00 CT (doors open) until the cart closes Mon Oct 12 at
@@ -145,7 +146,7 @@ export const BANNERS = {
     // PROMOS_OFF.
     countdownTo: CART_CLOSES,
     countdownSuffix: 'left',
-    href: '/autopilot/?utm_source=website&utm_medium=banner&utm_campaign=autopilot-sales',
+    href: '/autopilot/?src_medium=banner&src_campaign=autopilot-sales',
   },
 
   // The Screen Reset, $67 price: from Tue Dec 8 5:00am Central until
@@ -174,7 +175,7 @@ export const BANNERS = {
     // Counts down only once the sale has an end date (null = no countdown).
     countdownTo: SCREEN_RESET_SALE_ENDS,
     countdownSuffix: 'left',
-    href: '/screen-reset/?utm_source=website&utm_medium=banner&utm_campaign=screen-reset-launch',
+    href: '/screen-reset/?src_medium=banner&src_campaign=screen-reset-launch',
   },
 
   // The Screen Reset, after the $67 price ends (SCREEN_RESET_SALE_ENDS), with
@@ -189,6 +190,6 @@ export const BANNERS = {
     cta: 'See the course',
     ctaShort: 'See it',
     // Same link as the $67 bar on purpose (Katie, 2026-12-07): one link per spot.
-    href: '/screen-reset/?utm_source=website&utm_medium=banner&utm_campaign=screen-reset-launch',
+    href: '/screen-reset/?src_medium=banner&src_campaign=screen-reset-launch',
   },
 };

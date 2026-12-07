@@ -51,11 +51,12 @@ export const SCREEN_RESET_ESSAY_BANNERS = {
   },
 };
 
-// The tagged link for an essay's Screen Reset banner. One row per essay on
-// the GMP Link Tracker sheet (UTM tab); the link is the same at both prices.
+// The link for an essay's Screen Reset banner. No utm_* tags (they steal
+// credit in Google Analytics); src_* markers tell Kit which essay it was, and
+// the click is counted by PromoLink. Same link at both prices.
 export function screenResetEssayHref(slug, phase) {
   const { campaign } = SCREEN_RESET_ESSAY_BANNERS[phase];
-  return `/screen-reset/?utm_source=website&utm_medium=essay&utm_campaign=${campaign}&utm_content=${slug}-essay-banner`;
+  return `/screen-reset/?src_medium=essay&src_campaign=${campaign}&src_content=${slug}-essay-banner`;
 }
 
 // Which banner an essay shows right now. Switches by itself at doors open

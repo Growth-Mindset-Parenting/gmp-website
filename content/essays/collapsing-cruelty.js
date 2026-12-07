@@ -15,9 +15,9 @@ export const COLLAPSING_CRUELTY_ESSAY = {
   titleLead: 'Collapsing',
   titleItalic: 'cruelty',
   dek: 'How parents can disrupt the function inside sibling cruelty and conflict.',
-  bannerHref: '/autopilot/?utm_source=website&utm_medium=essay&utm_campaign=autopilot-waitlist&utm_content=collapsing-cruelty-essay-banner',
+  bannerHref: '/autopilot/?src_medium=essay&src_campaign=autopilot-waitlist&src_content=collapsing-cruelty-essay-banner',
   // From doors open (Oct 3): the Enroll now banner, tracked as a sales click.
-  salesBannerHref: '/autopilot/?utm_source=website&utm_medium=essay&utm_campaign=autopilot-sales&utm_content=collapsing-cruelty-essay-banner',
+  salesBannerHref: '/autopilot/?src_medium=essay&src_campaign=autopilot-sales&src_content=collapsing-cruelty-essay-banner',
   inside: [
     'Why cruelty is rewarding, and why that reward can be collapsed',
     'How to interrupt, separate and follow through without escalating',
@@ -174,9 +174,9 @@ export const COLLAPSING_CRUELTY_ESSAY = {
     ctaLead: 'The waitlist hears first when Autopilot opens again.',
     ctaLabel: 'Join the Autopilot waitlist',
     // Tagged so waitlist joins from this page show up in the "GMP Link Tracker" sheet (UTM tab).
-    ctaHref: '/autopilot/?utm_source=website&utm_medium=essay&utm_campaign=autopilot-waitlist&utm_content=collapsing-cruelty-essay',
+    ctaHref: '/autopilot/?src_medium=essay&src_campaign=autopilot-waitlist&src_content=collapsing-cruelty-essay',
     // From doors open (Oct 3): the Enroll in Autopilot button, tracked as a sales click.
-    salesCtaHref: '/autopilot/?utm_source=website&utm_medium=essay&utm_campaign=autopilot-sales&utm_content=collapsing-cruelty-essay',
+    salesCtaHref: '/autopilot/?src_medium=essay&src_campaign=autopilot-sales&src_content=collapsing-cruelty-essay',
     signoffByline: 'Growth Mindset Parenting · Austin, TX',
     colophon: 'From Growth Mindset Parenting — the same practices Sean used in room 201, now at the kitchen table. Built on educational research, fourteen years in middle school classrooms, and three boys at home.',
   },

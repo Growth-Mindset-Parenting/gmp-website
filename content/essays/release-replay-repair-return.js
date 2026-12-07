@@ -9,7 +9,7 @@
 
 // Tagged so waitlist joins from this page show up as their own row in the
 // "GMP Link Tracker" sheet (UTM tab).
-const WAITLIST_HREF = '/autopilot/?utm_source=website&utm_medium=essay&utm_campaign=autopilot-waitlist&utm_content=release-replay-repair-return-essay';
+const WAITLIST_HREF = '/autopilot/?src_medium=essay&src_campaign=autopilot-waitlist&src_content=release-replay-repair-return-essay';
 
 export const RELEASE_REPLAY_REPAIR_RETURN_ESSAY = {
   slug: 'release-replay-repair-return',
@@ -17,9 +17,9 @@ export const RELEASE_REPLAY_REPAIR_RETURN_ESSAY = {
   titleLead: 'Release, replay, repair,',
   titleItalic: 'return.',
   dek: 'The strength of your relationship with your kid is not built in the fights. It’s built in the fix that comes after.',
-  bannerHref: '/autopilot/?utm_source=website&utm_medium=essay&utm_campaign=autopilot-waitlist&utm_content=release-replay-repair-return-essay-banner',
+  bannerHref: '/autopilot/?src_medium=essay&src_campaign=autopilot-waitlist&src_content=release-replay-repair-return-essay-banner',
   // From doors open: the Enroll now banner, tracked as a sales click.
-  salesBannerHref: '/autopilot/?utm_source=website&utm_medium=essay&utm_campaign=autopilot-sales&utm_content=release-replay-repair-return-essay-banner',
+  salesBannerHref: '/autopilot/?src_medium=essay&src_campaign=autopilot-sales&src_content=release-replay-repair-return-essay-banner',
   byline: 'Growth Mindset Parenting · Fourteen years in middle school classrooms · Three boys at home',
   metaTitle: 'Release, Replay, Repair, Return: The 4-Step Conversation That Repairs Rupture',
   metaDescription: 'A guide by Sean Kane for parents of middle schoolers: why the repair after a fight matters more than the fight, and a four-step conversation for after the blowup.',
@@ -130,7 +130,7 @@ export const RELEASE_REPLAY_REPAIR_RETURN_ESSAY = {
     ctaLead: 'The waitlist hears first when Autopilot opens again.',
     ctaLabel: 'Join the Autopilot waitlist',
     ctaHref: WAITLIST_HREF,
-    salesCtaHref: '/autopilot/?utm_source=website&utm_medium=essay&utm_campaign=autopilot-sales&utm_content=release-replay-repair-return-essay',
+    salesCtaHref: '/autopilot/?src_medium=essay&src_campaign=autopilot-sales&src_content=release-replay-repair-return-essay',
     signoffByline: 'Growth Mindset Parenting · Austin, TX',
     colophon: 'From Growth Mindset Parenting — the same practices Sean used in room 201, now at the kitchen table. Built on educational research, fourteen years in middle school classrooms, and three boys at home.',
   },

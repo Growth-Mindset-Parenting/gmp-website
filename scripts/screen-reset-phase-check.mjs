@@ -290,9 +290,9 @@ for (const slug of slugs) {
   const end = schedule.SCREEN_RESET_SALE_ENDS == null ? null : essayBanner.essayBannerAt(e, schedule.SCREEN_RESET_SALE_ENDS);
   const lastSale = schedule.SCREEN_RESET_SALE_ENDS == null ? start : essayBanner.essayBannerAt(e, schedule.SCREEN_RESET_SALE_ENDS - 1000);
   check(!before || !/screen-reset/.test(before.href), `${slug}: before launch, no Screen Reset banner`, before ? before.href.slice(0, 40) : 'none');
-  check(start.image.src.includes('holiday') && start.href === `/screen-reset/?utm_source=website&utm_medium=essay&utm_campaign=screen-reset-launch&utm_content=${slug}-essay-banner`, `${slug}: at launch, $67 holiday banner`);
+  check(start.image.src.includes('holiday') && start.href === `/screen-reset/?src_medium=essay&src_campaign=screen-reset-launch&src_content=${slug}-essay-banner`, `${slug}: at launch, $67 holiday banner`);
   check(lastSale.image.src.includes('holiday'), `${slug}: last second of sale, still $67 banner`);
-  if (end) check(end.image.src.includes('-99-') && end.href === `/screen-reset/?utm_source=website&utm_medium=essay&utm_campaign=screen-reset-launch&utm_content=${slug}-essay-banner`, `${slug}: at sale end, $99 banner, same link`);
+  if (end) check(end.image.src.includes('-99-') && end.href === `/screen-reset/?src_medium=essay&src_campaign=screen-reset-launch&src_content=${slug}-essay-banner`, `${slug}: at sale end, $99 banner, same link`);
 }
 for (const img of Object.values(essayBanner.SCREEN_RESET_ESSAY_BANNERS)) {
   check(existsSync(new URL(`../public${img.src}`, import.meta.url)), `picture exists: ${img.src}`);

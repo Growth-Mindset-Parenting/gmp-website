@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { essayBannerAt, essayCtaAt } from '../../../../content/essays/autopilot-banner';
+import PromoLink from '../../../../components/PromoLink';
 import { ESSAYS, readMinutes } from '../../../../content/essays';
 import '../../../../styles/essay.css';
 
@@ -257,12 +258,12 @@ export default function EssayPage({ params }) {
           )}
           <Author byline={e.byline} />
           {banner?.href && (
-            <a href={banner.href} className="es-top-banner">
+            <PromoLink href={banner.href} className="es-top-banner" promoId={params.slug} creative="essay-banner">
               <picture>
                 {banner.image.mobileSrc && <source media="(max-width: 640px)" srcSet={banner.image.mobileSrc} width="750" height="640" />}
                 <img src={banner.image.src} alt={banner.image.alt} width={banner.image.width} height={banner.image.height} />
               </picture>
-            </a>
+            </PromoLink>
           )}
           <div className="es-head-rule" aria-hidden="true" />
         </div>
@@ -283,9 +284,9 @@ export default function EssayPage({ params }) {
             {n.blocks.map((b, i) => <Block key={i} b={b} />)}
             {cta.lead && <p className="es-cta-lead">{cta.lead}</p>}
             {cta.href && (
-              <a href={cta.href} className="gmp-btn gmp-btn-primary es-cta">
+              <PromoLink href={cta.href} className="gmp-btn gmp-btn-primary es-cta" promoId={params.slug} creative="essay-button">
                 {cta.label} <span aria-hidden="true">→</span>
-              </a>
+              </PromoLink>
             )}
             <hr className="es-rule" />
             <Author byline={n.signoffByline} />
