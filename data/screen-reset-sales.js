@@ -233,7 +233,7 @@ export const SCREEN_RESET = {
       // they are the doc's lines word for word.
       items: [
         { icon: 'worksheet', title: 'The family agreement worksheet', body: 'To fill in together while you watch.' },
-        { icon: 'guide', title: 'A parent resource guide', body: 'Covering settings, tools and where to go for more help.' },
+        { icon: 'guide', title: 'Scenarios and scripts', body: 'For the hard moments, with words you can use.' },
         { icon: 'podcast', title: '3 parent-only podcast episodes', body: 'On the harder conversations and how to make the agreement stick.' },
       ],
     },
@@ -342,8 +342,8 @@ export const SCREEN_RESET = {
         body: 'These cover the harder conversations and the research that’s too heavy for kids, plus how to make the agreement stick.',
       },
       {
-        title: 'The parent resource guide.',
-        body: 'It covers device settings, tools that help, and where to go for more support.',
+        title: 'Scenarios and scripts.',
+        body: 'Common hard moments, with the words to say when they come up.',
       },
     ],
     fine: 'Secure checkout · 14-day guarantee',
