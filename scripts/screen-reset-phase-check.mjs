@@ -3,8 +3,8 @@ import { existsSync } from 'node:fs';
 // price on /screen-reset/, the checkout link the buy buttons use, the site
 // banner and the popup.
 //
-// Nobody presses anything when the course goes on sale at $67 (Tue Dec 8
-// 2026, 5:00am Central) or when $99 starts (Mon Dec 21, 00:00 Central) — the
+// Nobody presses anything when the course goes on sale at $67 (Mon Dec 7
+// 2026, 2:00pm Central) or when $99 starts (Mon Dec 21, 00:00 Central) — the
 // site reads the clock. If SCREEN_RESET_SALE_ENDS is ever set back to null,
 // the "no end date" checks below run instead. So the
 // only thing between a correct switch and a wrong one is this arithmetic,
@@ -40,7 +40,7 @@ const check = (ok, label, detail = '') => {
 const at = (central) => Date.parse(central);
 
 console.log('— the two dates —');
-check(schedule.SCREEN_RESET_SALE_STARTS === at('2026-12-08T05:00:00-06:00'), 'on sale Tue Dec 8 2026, 5:00am Central (UTC-6)', new Date(schedule.SCREEN_RESET_SALE_STARTS).toISOString());
+check(schedule.SCREEN_RESET_SALE_STARTS === at('2026-12-07T14:00:00-06:00'), 'on sale Mon Dec 7 2026, 2:00pm Central (UTC-6)', new Date(schedule.SCREEN_RESET_SALE_STARTS).toISOString());
 const OPEN_ENDED = schedule.SCREEN_RESET_SALE_ENDS == null;
 check(OPEN_ENDED || schedule.SCREEN_RESET_SALE_ENDS > schedule.SCREEN_RESET_SALE_STARTS, 'sale end is either not set, or after the start', OPEN_ENDED ? 'not set (open-ended sale)' : new Date(schedule.SCREEN_RESET_SALE_ENDS).toISOString());
 const centralDay = (ms) => new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(ms);
@@ -51,8 +51,8 @@ if (!OPEN_ENDED) console.log(`      last minute of sale:   ${centralDay(schedule
 // [moment in Central time, price, banner, popup, what it is]
 const CASES = [
   ['2026-12-07T12:00:00-06:00', 'sale', null, null, 'Mon Dec 7, 12:00 CST (day before; page previews the sale)'],
-  ['2026-12-08T04:59:59-06:00', 'sale', null, null, 'Tue Dec 8, 4:59:59am CST (one second before launch)'],
-  ['2026-12-08T05:00:01-06:00', 'sale', 'screenResetSale', 'screenResetSale', 'Tue Dec 8, 5:00:01am CST (sale has just started)'],
+  ['2026-12-07T13:59:59-06:00', 'sale', null, null, 'Mon Dec 7, 1:59:59pm CST (one second before launch)'],
+  ['2026-12-07T14:00:01-06:00', 'sale', 'screenResetSale', 'screenResetSale', 'Mon Dec 7, 2:00:01pm CST (sale has just started)'],
   ...(OPEN_ENDED
     ? [
         ['2026-12-01T00:00:01-06:00', 'sale', 'screenResetSale', 'screenResetSale', 'Tue Dec 1, 00:00:01 CST (old end date passed; sale continues)'],
@@ -139,7 +139,7 @@ check(!/ends in/.test(words(drawn(false))), 'not on sale: no countdown next to "
 
 // Buy buttons switch on at the same moment as the banner and popup.
 const S0 = schedule.SCREEN_RESET_SALE_STARTS;
-check(!schedule.screenResetOpenAt(S0 - 1000) && schedule.screenResetOpenAt(S0), 'buy buttons: "Coming soon" until 5:00am Dec 8, buy links from then');
+check(!schedule.screenResetOpenAt(S0 - 1000) && schedule.screenResetOpenAt(S0), 'buy buttons: "Coming soon" until 2:00pm Dec 7, buy links from then');
 for (const day of ['2026-12-03', '2026-12-07']) {
   const ms = at(`${day}T12:00:00-06:00`);
   check(!schedule.screenResetOpenAt(ms) && banner.phaseAt(ms) === null && popup.phaseAt(ms) === null && shownBy(runScript(ms, '/')) === null, `before launch: "Coming soon", no banner, no popup on ${day}`);

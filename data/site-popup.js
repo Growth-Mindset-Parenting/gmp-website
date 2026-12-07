@@ -28,8 +28,8 @@ import { PRICES } from './screen-reset-sales';
 // The Screen Reset (added 2026-11-17) has one popup, for its launch price
 // only, off its own two dates in data/launch-schedule.js:
 //
-//   before Tue Dec 8, 5:00am Central   whatever Autopilot says (currently off)
-//   Dec 8 5am to end of Sun Dec 20     screenResetSale  ($67, "Holiday pricing")
+//   before Mon Dec 7, 2:00pm Central   whatever Autopilot says (currently off)
+//   Dec 7 2pm to end of Sun Dec 20     screenResetSale  ($67, "Holiday pricing")
 //   from Mon Dec 21, 00:00 Central     nothing
 //
 // There are two switches. Both need a deploy to take effect.
@@ -42,7 +42,7 @@ export const OVERRIDE = null;
 // 2) The Autopilot popups only: 'workshop', 'sales', 'waitlist' or 'off'.
 // null = follow the Autopilot dates. This does not touch The Screen Reset.
 // Off since 2026-10-14 (Katie). The undated 'waitlist' version is ready if
-// it comes back: set this to 'waitlist' and deploy. (From Dec 8 the Screen
+// it comes back: set this to 'waitlist' and deploy. (From Dec 7 the Screen
 // Reset dates take over; to show an Autopilot popup after that, use
 // OVERRIDE above.)
 export const AUTOPILOT_OVERRIDE = 'off';
@@ -167,7 +167,7 @@ export const POPUPS = {
     dismiss: 'No thanks, the chore chart is working great',
   },
 
-  // The Screen Reset $67 price (Dec 8 5am to end of Dec 20, Central). Same
+  // The Screen Reset $67 price (Dec 7 2pm to end of Dec 20, Central). Same
   // trigger and once-per-visit rules as the others.
   screenResetSale: {
     seenKey: 'gmp_popup_screen_reset_sale_seen_2',

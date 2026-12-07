@@ -28,7 +28,7 @@ export const AUTOPILOT_SALES_BANNER = {
 
 // The Screen Reset banners (Katie, 2026-12-07). They replace the Autopilot
 // banner on EVERY freebie essay from the moment The Screen Reset goes on sale
-// (SCREEN_RESET_SALE_STARTS, Tue Dec 8 2026 5:00am Central): the $67
+// (SCREEN_RESET_SALE_STARTS, Mon Dec 7 2026 2:00pm Central): the $67
 // "Holiday pricing" picture until SCREEN_RESET_SALE_ENDS, the $99 picture
 // after. Same clock as the site banner, popup and /screen-reset/. One wide
 // picture only (no tall phone version was made).

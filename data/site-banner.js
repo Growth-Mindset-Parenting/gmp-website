@@ -39,8 +39,8 @@ import { PRICES } from './screen-reset-sales';
 // The Screen Reset (added 2026-11-17) owns the bar from its sale start, off
 // its own two dates in data/launch-schedule.js:
 //
-//   before Tue Dec 8, 5:00am Central   whatever Autopilot says (currently off)
-//   Dec 8 5am to end of Sun Dec 20     screenResetSale  ($67, "Holiday pricing")
+//   before Mon Dec 7, 2:00pm Central   whatever Autopilot says (currently off)
+//   Dec 7 2pm to end of Sun Dec 20     screenResetSale  ($67, "Holiday pricing")
 //   from Mon Dec 21, 00:00 Central     screenReset      (no price, stays on)
 //
 // There are two switches. Both need a deploy to take effect.
@@ -54,7 +54,7 @@ export const OVERRIDE = null;
 // 2) The Autopilot banners only: 'waitlist', 'workshop', 'sales' or 'off'.
 // null = follow the Autopilot dates. This does not touch The Screen Reset.
 // Off since 2026-10-14 (Katie). The undated 'waitlist' version is ready if
-// it comes back: set this to 'waitlist' and deploy. (From Dec 8 the Screen
+// it comes back: set this to 'waitlist' and deploy. (From Dec 7 the Screen
 // Reset banner takes the bar; to show an Autopilot banner after that, use
 // OVERRIDE above.)
 export const AUTOPILOT_OVERRIDE = 'off';
@@ -149,7 +149,7 @@ export const BANNERS = {
     href: '/autopilot/?src_medium=banner&src_campaign=autopilot-sales',
   },
 
-  // The Screen Reset, $67 price: from Tue Dec 8 5:00am Central until
+  // The Screen Reset, $67 price: from Mon Dec 7 2:00pm Central until
   // SCREEN_RESET_SALE_ENDS (Mon Dec 21 00:00 Central). The countdown pill
   // counts to it, then this banner hands over to the one below.
   //

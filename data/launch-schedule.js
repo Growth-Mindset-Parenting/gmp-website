@@ -62,11 +62,12 @@ export function phaseFrom(schedule, now = Date.now()) {
 // Emails / Popups / Banners" sheet, tab "modals / banners"). Everything
 // switches BY ITSELF at these two moments; no deploy needed on the day.
 
-// On sale: Tue Dec 8 2026, 5:00am Central. Until then /screen-reset/ says
+// On sale: Mon Dec 7 2026, 2:00pm Central (Katie, 2026-12-07: "just do it
+// now"; it was going to be Tue Dec 8 5:00am). Until then /screen-reset/ says
 // "Coming soon" instead of buy buttons, has no sticky buy bar, and the
 // Screen Reset banner and popup are off. From this moment the buy buttons go
 // to the $67 Kajabi checkout and the $67 banner and popup turn on.
-export const SCREEN_RESET_SALE_STARTS = Date.parse('2026-12-08T11:00:00Z');
+export const SCREEN_RESET_SALE_STARTS = Date.parse('2026-12-07T20:00:00Z');
 
 // $67 ends: end of Sun Dec 20 2026, Central. $99 from Mon Dec 21, 00:00
 // Central. From this moment the page shows $99 and links to the $99
