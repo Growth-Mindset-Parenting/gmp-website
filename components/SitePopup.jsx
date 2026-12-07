@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 import { HIDDEN_PATHS, POPUPS, TRIGGER, VISIT_GAP_MINUTES, phaseAt } from '../data/site-popup';
 import { trackPromotion } from '../lib/analytics';
 import PaperPlane from './PaperPlane';
+import ScreenResetPie from './ScreenResetPie';
 import { pad2, timeLeft } from '../lib/countdown';
 
 // Site-wide promotional popup. Copy, links and dates: data/site-popup.js
@@ -240,7 +241,10 @@ export default function SitePopup() {
         tabIndex={-1}
         ref={dialogRef}
       >
-        <PaperPlane variant={popup.variant} />
+        {/* Each popup's own drawing: `art` in data/site-popup.js. */}
+        {popup.art === 'pie'
+          ? <ScreenResetPie variant={popup.variant} />
+          : <PaperPlane variant={popup.variant} />}
 
         <button
           type="button"

@@ -354,10 +354,20 @@
 
 /* The Screen Reset popup: its title is three words on two lines ("The
    Screen" / "Reset."), not the single word "Autopilot", so it is set a size
-   down and the aeroplane drops by the extra line. */
+   down. */
 .gmp-popup[data-phase='screenResetSale'] .gmp-popup-title { font-size: 74px; }
-.gmp-popup-ink[data-phase='screenResetSale']:has(.gmp-popup-timer) .gmp-popup-plane-wide {
-  top: 232px;
+
+/* --- The Screen Reset pie mark (components/ScreenResetPie.jsx) ---------- */
+
+/* Sits in the empty bottom-right corner, beside the price and the button. */
+.gmp-popup-pie {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  right: 36px;
+  bottom: 40px;
+  width: 172px;
+  height: 172px;
 }
 
 /* --- mobile: bottom sheet ----------------------------------------------- */
@@ -437,11 +447,12 @@
   .gmp-popup[data-phase='screenResetSale'] .gmp-popup-title { font-size: 56px; }
   /* Its top line is long enough to wrap: keep it clear of the close button. */
   .gmp-popup[data-phase='screenResetSale'] .gmp-popup-eyebrow { padding-right: 44px; }
-  /* The aeroplane flies beside the price. Measured up from the bottom of
-     the sheet, so it stays there however many lines the text above takes. */
-  .gmp-popup-ink[data-phase='screenResetSale'] .gmp-popup-plane-narrow {
-    top: auto;
-    bottom: 164px;
-    left: -58px;
+  /* The pie sits beside the price. Measured up from the bottom of the
+     sheet, so it stays there however many lines the text above takes. */
+  .gmp-popup-pie {
+    right: 24px;
+    bottom: 150px;
+    width: 78px;
+    height: 78px;
   }
 }

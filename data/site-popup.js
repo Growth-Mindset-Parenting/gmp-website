@@ -174,6 +174,9 @@ export const POPUPS = {
   screenResetSale: {
     seenKey: 'gmp_popup_screen_reset_sale_seen_2',
     variant: 'ink',
+    // The drawing behind the copy: The Screen Reset's pie mark, not the
+    // paper aeroplane the other popups use (Katie, 2026-12-07).
+    art: 'pie',
     eyebrow: 'Holiday pricing',
     headline: 'The Screen',
     headlineAccent: 'Reset.',
