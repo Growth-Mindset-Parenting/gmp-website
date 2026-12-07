@@ -96,6 +96,8 @@ export default function ScreenResetSales({ phase = 'sale', open = screenResetOpe
 
   return (
     <div className="aps srs">
+      {/* Slim countdown bar, only while the sale has an end date. */}
+      {open && onSale && SCREEN_RESET_SALE_ENDS != null && <SalesCountdown deadline={SCREEN_RESET_SALE_ENDS} labels={s.hero.countdown} />}
       {/* Nav */}
       <header className="aps-nav">
         <img src="/images/autopilot/gmp-logo.png" alt={s.logoAlt} width="600" height="74" className="aps-logo" />
@@ -122,7 +124,6 @@ export default function ScreenResetSales({ phase = 'sale', open = screenResetOpe
             </ul>
           </div>
           <div className="srs-hero-media">
-            {open && onSale && SCREEN_RESET_SALE_ENDS != null && <SalesCountdown deadline={SCREEN_RESET_SALE_ENDS} labels={s.hero.countdown} />}
             <img
               src="/images/screen-reset/sean-studio.webp"
               alt={s.hero.photoAlt}

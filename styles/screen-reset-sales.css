@@ -736,3 +736,23 @@
 /* "Coming soon" in place of a buy button (before SCREEN_RESET_SALE_STARTS). It
    keeps the button's shape but is not a link, so no hover or pointer. */
 .srs .srs-soon { cursor: default; pointer-events: none; }
+
+/* ── Slim countdown bar across the top (components/SalesCountdown.jsx) ──
+   One thin dark-brown line above the logo, so the hero isn't pushed down.
+   No seconds, ever (Katie, 2026-12-07). */
+.aps-pencil {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.35;
+  text-align: center;
+  padding: 9px 16px;
+}
+.aps-pencil-title { font-weight: 500; }
+.aps-pencil-time {
+  font-weight: 800;
+  white-space: nowrap;
+  margin-left: 4px;
+  font-variant-numeric: tabular-nums;
+}

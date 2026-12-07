@@ -15,8 +15,8 @@
 // { sale: '…', full: '…' }. In the 'full' state there is no crossed-out
 // price and no countdown. Everything else is the same in both states.
 //
-// Copy re-synced 2026-12-01 from Sean's revised doc "Screen Time | Copy +
-// Email Series", tab "Sales Page".
+// Copy re-synced 2026-12-07 from Sean's edits in the "SOT: GMP Website"
+// sheet (tabs "Screen Reset – Sales" and "Screen Reset – Thank You").
 
 // Kajabi checkout links, one offer per price (created 2026-11-17):
 //   $67 launch offer  YESaXwFZ  (Kajabi offer id 2151520627)
@@ -93,12 +93,11 @@ export const SCREEN_RESET = {
     // Shown only while the sale has an end date (SCREEN_RESET_SALE_ENDS in
     // data/launch-schedule.js). The doc's label was "The Black Friday price
     // ends in"; with the sale extended (2026-12-01) it says "sale price".
+    // Drawn as a slim bar across the very top of the page, as
+    // "The sale price ends in 13d 09h 54m". No seconds, ever (Katie,
+    // 2026-12-07).
     countdown: {
       title: 'The sale price ends in',
-      days: 'Days',
-      hours: 'Hours',
-      minutes: 'Min',
-      seconds: 'Sec',
     },
   },
 
@@ -109,7 +108,7 @@ export const SCREEN_RESET = {
     paragraphs: [
       'It rained for like 16 hours the other day. I have 3 boys under 12.',
       'By 4:30, we were trapped in a screen vortex. My oldest was doing “one more thing” on his iPad. My wife gave three, four different reminders. “Hey, put that down, please.” All she got back was “wait” and “Mom, hold on.”',
-      'Eventually, after a series of hollow threats, reminders and escalations, he tossed the iPad and walked away. Searching the pantry for Halloween candy. It’s happening in all of our homes.',
+      'Eventually, after a series of threats, reminders and escalations, he tossed the iPad and walked away. He and my wife, depleted, defeated and defensive. It’s happening in all of our homes. That’s why I built this course.',
     ],
     rowsLead: 'Maybe your version looks like this:',
     rows: [
@@ -120,7 +119,7 @@ export const SCREEN_RESET = {
       { title: 'Your own phone.', body: 'You’re on it more than you want to be, and your kid has noticed.' },
     ],
     closing:
-      'We already know screens are a problem. Nobody has to convince you. What nobody has shown you is how to get parents and kids on the same page.',
+      'We already know screens are a problem. Nobody has to convince you. What nobody has shown kids is how they work, what no one has shown parents is how to create boundaries that work.',
   },
 
   // 3. What's actually happening
@@ -128,19 +127,20 @@ export const SCREEN_RESET = {
     // The section's name in Sean's doc, shown as the small label.
     eyebrow: 'What’s actually happening',
     headline: 'Your kid isn’t the problem.',
-    headlineAccent: 'They’re a target.',
+    headlineAccent: 'Their attention is a product.',
     paragraphs: [
-      'The games and apps your kids use are built on the same principle as a slot machine: unpredictable rewards. The next round, the next unlock, or the next message in the group chat might be the good one. That’s the hardest kind of habit to break, and it’s built in on purpose. As Facebook’s founding president put it, the goal was to “consume as much of your time and conscious attention as possible.”',
+      'The games and apps your kids use are built on the same principle as a slot machine: variable rewards. The next round, the next unlock, or the next message in the group chat might be the good one. That’s the hardest kind of habit to break, and it’s built in on purpose. As Facebook’s founding president put it, the goal was to “consume as much of your time and conscious attention as possible.”',
       'It’s working. Teens now average nearly 9 hours of entertainment screen time a day and get around 237 notifications daily. Meanwhile the part of their brain that handles impulse control won’t finish developing until their mid-20s.',
       'So when we leave the screens on the table and rely on willpower plus reminders, we’re asking kids to win a fight that’s rigged against them.',
       'That’s a design problem, and you can redesign it. You don’t need to throw the PlayStation in the trash. You and your kid can build agreements, routines and systems together that put them in control of the screen, instead of the other way around.',
     ],
-    // The three numbers from paragraph 2, pulled out large (design review,
-    // 2026-12-01). Same facts and wording as the paragraph; keep in step.
+    // Three numbers pulled out large (design review, 2026-12-01). The first
+    // two repeat paragraph 2; keep them in step. The third is Sean's
+    // (sheet, 2026-12-07).
     stats: [
       { num: '9 hours', label: 'of entertainment screen time a day, on average, for teens' },
       { num: '237', label: 'notifications a day, give or take' },
-      { num: 'Mid-20s', label: 'when the brain’s impulse control finishes developing' },
+      { num: '$11B', label: 'in Social Media ad revenue for users under 18' },
     ],
   },
 
@@ -150,7 +150,7 @@ export const SCREEN_RESET = {
     name: 'The Screen Reset',
     tagline: 'Give screens a container.',
     paragraphs: [
-      'The Screen Reset is a self-paced course for parents and kids. You can finish it in one weekend.',
+      'The Screen Reset is a self-paced minicourse for parents and kids. You can finish it in one weekend.',
       'First you get clear on what screens are doing in your kid’s brain and where the real risks start. Then you sit down with your kid and build a family agreement together, one that says how screens will and won’t be used in your house.',
       'This is not a ban. This isn’t a consequence system. This is an evidence based course to build awareness, monitoring, and systems for self-control.',
       'Screens get a container, so they’re part of family life and not the thing running it.',
@@ -169,12 +169,12 @@ export const SCREEN_RESET = {
   inside: {
     eyebrow: 'What’s inside',
     headline: 'One lesson, two parts.',
-    headlineAccent: 'Understand it, then do it.',
+    headlineAccent: 'Awareness, then agreement.',
     subhead: 'You and your kid watch it together, so you both hear the same thing at the same time.',
     parts: [
       {
         label: 'Part 1',
-        title: 'Understand',
+        title: 'Awareness',
         intro:
           'You and your kid go from a vague “screens are bad” to knowing exactly what you’re up against. Nobody gets lectured, because you’re both learning it at the same time.',
         rows: [
@@ -191,8 +191,8 @@ export const SCREEN_RESET = {
             body: 'What screens do to sleep, school and friendships, why the type of use matters more than total hours, and why a kid’s brain is especially exposed.',
           },
           {
-            title: 'The part that’s about us',
-            body: 'A parent’s own screen use is one of the strongest predictors of a kid’s. Kids notice when we’re on our phones, so the reset includes parents too.',
+            title: 'What we do about it',
+            body: 'What developmental psychology has taught us about collaborative troubleshooting and building boundaries we can practice.',
           },
         ],
       },
@@ -219,8 +219,8 @@ export const SCREEN_RESET = {
             body: 'Decide ahead of time what happens when someone breaks the agreement, whether it’s a kid or a parent. The goal is to fix the problem, not just take the device.',
           },
           {
-            title: 'Sign it and track it',
-            body: 'You finish with a one-page family agreement that everyone signs and a 10-day tracker to see if it’s holding. If it isn’t holding, the course covers what to do next.',
+            title: 'Track it and practice',
+            body: 'You finish with a one-page family agreement that everyone signs and a 10-day tracker to see if it works. Real goals we can really practice.',
           },
         ],
       },
@@ -249,12 +249,12 @@ export const SCREEN_RESET = {
         body: 'Start with the 3 parent podcasts. They cover the harder material and the “what if” scenarios, so you’re ready before you sit down with your kid.',
       },
       {
-        title: 'Watch with your kid',
-        body: 'Sit down together with the lesson and the worksheet. When the video says pause, you each fill in your answers side by side.',
+        title: 'Build awareness',
+        body: 'Sit down together with lesson one. You’ll learn some illuminating things, have some conversations and build a shared understanding.',
       },
       {
-        title: 'Sign your agreement',
-        body: 'By the end of the lesson you have one written family agreement. It’s specific, you built it together, and everyone signs it.',
+        title: 'Build your agreement',
+        body: 'Start lesson two with a pen in hand. I’ll lead you through forming an agreement with concrete and practical goals.',
       },
       {
         title: 'Practice',
@@ -291,7 +291,7 @@ export const SCREEN_RESET = {
     paragraphs: [
       'Your kid might still say “wait, one minute.” But right after that, we want a kid who says “okay, sorry, done.”',
       'That’s the muscle we’re building. The logging-off muscle has to get just as strong as the one that taught them to pick it up.',
-      'And here’s the long game. One day your kid will have a phone with no limits and nobody checking. College. A first job. Their own apartment. The point of doing this now is a kid who knows the warning signs and has already practiced what to do about them.',
+      'We’re playing the long game. In a few years, your kid will have a phone with no limits and nobody checking. Can they learn to prioritize college? Their job? A clean apartment? Real life? We do this now, so we can help them learn the self-control that screens demand.',
     ],
   },
 
@@ -301,7 +301,7 @@ export const SCREEN_RESET = {
     headline: 'I’m Sean Kane.',
     paragraphs: [
       'I taught middle school for 14 years. Now I’m a dad of three boys in Austin, Texas, and we have this fight at my house too.',
-      'My kids told me once, “Dad, you know we’re like the worst gamers in the grade, right?” I felt bad. I apologized, straight up. And they said, “Dad, for real, it’s no big deal. We get it. We know why.”',
+      'My kids told me once, “Dad, you know we’re like the worst gamers in the grade, right?” I felt bad. I apologized, and they said, “It’s no big deal. We get it. We know why. Screens aren’t the most important thing.”',
       'That’s what I want for your house. Not kids who love the rules. Kids who know why.',
     ],
     photoAlt: 'Sean Kane speaking on stage',
@@ -325,8 +325,8 @@ export const SCREEN_RESET = {
     // Each item: the name (bold) and what it is.
     checklist: [
       {
-        title: 'The Screen Reset video lesson.',
-        body: 'One lesson made for parents and kids to watch together. Part 1 explains what screens are doing and why this is so hard. Part 2 walks you through building your plan.',
+        title: 'The Screen Reset video lessons.',
+        body: 'Two short lessons made for parents and kids to watch together. Part 1 explains what screens are doing and why this is so hard. Part 2 walks you through building your plan.',
       },
       {
         title: 'The family agreement worksheet.',
@@ -372,7 +372,7 @@ export const SCREEN_RESET = {
       },
       {
         q: 'Is this just about phones?',
-        a: 'No. It covers smartphones, tablets, Roblox and Minecraft, Xbox and PlayStation, PC gaming, and streaming on their own device.',
+        a: 'No. It covers smartphones, tablets, Roblox and Minecraft, PC gaming, and streaming. Anything with a screen.',
       },
       {
         q: 'Do I have to take everything away?',
@@ -404,7 +404,7 @@ export const SCREEN_RESET = {
   // 12. Bottom of page
   final: {
     headline: 'One weekend.',
-    headlineAccent: 'A reset that lasts.',
+    headlineAccent: 'Skills that last.',
     body: 'We have to help our kids learn to make screens part of their life, not all of their life. Start this weekend.',
     // Shown instead before SCREEN_RESET_SALE_STARTS (Katie, 2026-12-03).
     bodySoon: 'We have to help our kids learn to make screens part of their life, not all of their life.',
@@ -444,8 +444,8 @@ export const THANK_YOU = {
       body: 'The course lives on Kajabi, the site we use to host our courses. So the login page and the emails may say “Kajabi” on them. That’s us, and it’s safe to click.',
     },
     {
-      title: 'Start with Part 1',
-      body: 'Watch it on your own first, on your phone, tablet or computer. Then you’ll be ready to sit down with your kid.',
+      title: 'Start with Podcasts',
+      body: 'The podcasts will help you get a head start on the science, the pushback and how to use the course. The parents get a warmup before the kids jump in.',
     },
   ],
   loginLead: 'Already set your password?',
@@ -462,7 +462,7 @@ export const THANK_YOU = {
     email: 'hello@growthmindsetparenting.com',
     after: ' and we’ll get you in.',
   },
-  second: 'This weekend you and your kid are going to build something together. I’m glad you’re doing it.',
+  second: 'I’m glad you’re doing it. I’m happy to help, email me if you need anything.',
   signature: 'Sean',
   copyright: '© 2026 Growth Mindset Parenting',
 };
