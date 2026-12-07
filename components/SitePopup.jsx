@@ -92,7 +92,7 @@ function PopupCountdown({ to }) {
     [left.d, 'Days'],
     [pad2(left.h), 'Hours'],
     [pad2(left.m), 'Min'],
-    [pad2(left.s), 'Sec'],
+    // No seconds box, ever (Katie, 2026-12-07).
   ];
   return (
     <div className="gmp-popup-timer" role="timer">
