@@ -159,8 +159,8 @@ export const BANNERS = {
   // screens. $99 (crossed out) $67." The two prices come from
   // PRICES in data/screen-reset-sales.js, never typed here.
   screenResetSale: {
-    version: 'screen-reset-sale-3',
-    text: 'Holiday pricing: The Screen Reset, a weekend course to help parents stop fighting over screens.',
+    version: 'screen-reset-sale-4',
+    text: 'Holiday pricing: The Screen Reset, a minicourse to help parents stop fighting over screens.',
     textShort: 'Holiday pricing: The Screen Reset,',
     priceAnchor: PRICES.full,
     price: PRICES.sale,
@@ -175,9 +175,9 @@ export const BANNERS = {
   // with no end date. No price and no dates in the copy, so it never goes
   // stale.
   screenReset: {
-    version: 'screen-reset-1',
-    text: 'The Screen Reset: a weekend course to help parents stop fighting over screens and teach their kid to put them down.',
-    textShort: 'The Screen Reset: a weekend course on screens.',
+    version: 'screen-reset-2',
+    text: 'The Screen Reset: a minicourse to help parents stop fighting over screens and teach their kid to put them down.',
+    textShort: 'The Screen Reset: a minicourse on screens.',
     cta: 'See the course',
     href: '/screen-reset/?utm_source=website&utm_medium=banner&utm_campaign=screen-reset',
   },

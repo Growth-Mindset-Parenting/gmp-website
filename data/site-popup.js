@@ -177,7 +177,7 @@ export const POPUPS = {
     eyebrow: 'Holiday pricing',
     headline: 'The Screen',
     headlineAccent: 'Reset.',
-    body: 'A weekend course, built to help parents stop fighting over screens and teach their kid to put them down on their own.',
+    body: 'Built to help parents stop fighting over screens and teach their kid to put them down on their own.',
     cta: 'Get The Screen Reset',
     // A popup with `price` shows `priceAnchor` crossed out next to `price`,
     // above the button. Both come from PRICES in data/screen-reset-sales.js.
