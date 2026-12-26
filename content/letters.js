@@ -4,6 +4,31 @@
 
 export const LETTERS = [
   {
+    slug: 'men-have-mental-load-too',
+    title: "“Men have mental load, too.",
+    date: '2026-12-26',
+    type: 'essay',
+    topic: 'reflection',
+    tag: 'Newsletter · 2 min read',
+    readTime: '2 min read',
+    excerpt: "He’s gotten millions of views and comments, but deleted the video because of the backlash from female viewers calling out his use of the phrase as tone-deaf and",
+    dek: "He’s gotten millions of views and comments, but deleted the video because of the backlash from female viewers calling out his use of the phrase as tone-deaf and",
+    img: null,
+    featured: false,
+    related: [],
+    body: [
+    "“Men have mental load, too.” A recent video, by a men’s coach and creator went viral for some of the wrong reasons in the last few weeks. I’ve watched the internet sound off with opinions about his intentions, the larger conversation around partnership and his use of the phrase.",
+    "He’s gotten millions of views and comments, but deleted the video because of the backlash from female viewers calling out his use of the phrase as tone-deaf and insensitive to women carrying the lion's share of domestic responsibilities.",
+    "I have no interest in stepping into a geopolitical position about the way marriages should work except that they should work for both parties. I don’t have any commentary on his video except to say - I know the laundry list of questions that a parent asks themselves is oppressive and anxiety ridden.",
+    "But I think this is a more interesting and instructive lesson about vulnerability. Social media is an intensely vulnerable place. People build accounts about their divorce, their life with complex diseases, and certainly their own mental health. They do sily things like try to learn to dance, and hard things like lose weight.",
+    "So much of this sharing can be therapeutic and empowering. People gain a lot of support and resources from putting themselves out there. And being vulnerable is a great exercise in self-trust, but the truth is that it requires someone to meet you safely.",
+    "Vulnerability met with derision, met with anger, met with questions teaches us to protect ourselves. We may say, “That’s not helpful. People should be allowed to be vulnerable.”",
+    "I agree, generally, but my personal vulnerability isn’t for everyone, for everyday, for all platforms. That list of questions that man shared online may have sparked a “useful conversation” but at what cost?",
+    "We’ve equated vulnerability with strength, and in many ways, that’s true. Being vulnerable requires self-compassion and self-awareness. It requires you are okay with your imperfections. That’s a useful form of strength.",
+    "But there is strength is discretion too. In the ability to be quiet and not share.",
+    ],
+  },
+  {
     slug: 'it-actually-got-a-little-cold-in-texas',
     title: "It actually got a little cold in Texas.",
     date: '2026-12-19',
